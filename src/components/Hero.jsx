@@ -1,124 +1,101 @@
-import { FORT } from '../data.js'
-import { useCountUp, useInView, useScrollProgress, useTilt } from '../hooks.jsx'
+import { useScrollProgress } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 
-/* Decorative animated candlesticks in the hero background (not market data). */
-const CANDLES = Array.from({ length: 28 }, (_, i) => {
-  const base = 60 + i * 4 + Math.sin(i * 1.3) * 18
-  const up = Math.sin(i * 2.1) > -0.35
-  return { x: i * 52 + 10, y: 300 - base, h: 18 + Math.abs(Math.cos(i * 1.7)) * 34, up }
-})
-function Candles() {
-  return (
-    <svg className="candles" viewBox="0 0 1460 320" preserveAspectRatio="none" aria-hidden="true">
-      {CANDLES.map((c, i) => (
-        <g key={i} className={c.up ? 'up' : 'down'} style={{ '--i': i }}>
-          <line x1={c.x + 9} x2={c.x + 9} y1={c.y - 14} y2={c.y + c.h + 14} />
-          <rect x={c.x} y={c.y} width="18" height={c.h} rx="2" />
-        </g>
-      ))}
-    </svg>
-  )
-}
+/* Full-width hero: one centred column over an animated market line that sweeps
+   across the whole section. The line is decorative, not market data. */
+const LINE =
+  'M0,520 C80,515 120,470 200,480 S320,430 400,445 S520,380 600,400 S720,330 800,350 S920,270 1000,290 S1120,210 1200,220 S1320,140 1400,120 L1440,110'
 
-const STATS = [
-  { value: 4, label: 'Research walls' },
-  { value: 24, label: 'Parameters checked' },
-  { value: 3, label: 'Research services' },
-  { value: 5, label: 'Simple steps to join' },
+const NOT = ['Tips', 'Hype', 'Guesswork']
+
+const WALLS = [
+  { k: 'F', name: 'Fundamental', tone: 'cyan' },
+  { k: 'O', name: 'Overview', tone: 'green' },
+  { k: 'R', name: 'Risk', tone: 'orange' },
+  { k: 'T', name: 'Trigger', tone: 'gold' },
 ]
 
-const TOWER_HEIGHTS = [48, 62, 76, 92]
+const TICKER = [
+  'Research first', 'Rule-based', 'Risk before return', 'Long-term thinking', 'Disciplined process',
+  'Transparent', 'SEBI-registered', 'No tips, only research',
+]
 
-function Stat({ value, label, start }) {
-  const n = useCountUp(value, start)
-  return (
-    <div className="hero-stat">
-      <strong>{n}</strong>
-      <span>{label}</span>
-    </div>
-  )
-}
-
-export default function Hero({ active, onSelect }) {
-  const [statsRef, statsIn] = useInView(0)
+export default function Hero() {
   const sectionRef = useScrollProgress('exit')
-  const cardRef = useTilt(5.6)
-  const current = FORT.find((f) => f.key === active)
 
   return (
-    <section id="home" className="hero" ref={sectionRef}>
-      <Candles />
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <span className="pill">
-            <Icon name="shield" size={16} /> SEBI-Registered Research Analyst
-          </span>
-          <h1>
-            Every stock must pass <span className="hl">four walls.</span>
-          </h1>
-          <p className="lead">
-            Investo Research studies every company through the FORT framework: <b>Fundamental</b>, <b>Overview</b>,{' '}
-            <b>Risk</b> and <b>Trigger</b>. Only businesses that clear all four walls make it to our research list for
-            Indian investors.
-          </p>
-          <div className="hero-actions">
-            <a href="#services" className="btn btn-gold">
-              Explore services <Icon name="arrow" size={18} />
-            </a>
-            <a href="#framework" className="btn btn-outline-light">
-              How we research
-            </a>
-          </div>
-          <div ref={statsRef} className="hero-stats">
-            {STATS.map((s) => (
-              <Stat key={s.label} {...s} start={statsIn} />
-            ))}
-          </div>
+    <section id="home" className="hero hero-full hero-c" ref={sectionRef}>
+      <svg className="hf-bg" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hfFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#feb709" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#feb709" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="hfStroke" x1="0" x2="1">
+            <stop offset="0%" stopColor="#feb709" stopOpacity="0" />
+            <stop offset="30%" stopColor="#feb709" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#ffd76a" />
+          </linearGradient>
+        </defs>
+        <path className="hf-area" d={`${LINE} L1440,600 L0,600 Z`} fill="url(#hfFill)" />
+        <path className="hf-line" d={LINE} stroke="url(#hfStroke)" pathLength="1" />
+        <circle className="hf-dot" cx="1400" cy="120" r="6" />
+        <circle className="hf-dot-ring" cx="1400" cy="120" r="6" />
+      </svg>
+      <div className="hf-grid" aria-hidden="true" />
+      <div className="hc-halo" aria-hidden="true" />
+
+      <div className="container hf-copy">
+        <span className="pill">
+          <Icon name="shield" size={15} /> SEBI-Registered Research Analyst
+        </span>
+        <h1>
+          Invest with <span className="hl">research</span>, not noise.
+        </h1>
+        <ul className="hc-not" aria-label="What we don't do">
+          {NOT.map((w) => (
+            <li key={w}>
+              <Icon name="x" size={13} /> No {w.toLowerCase()}
+            </li>
+          ))}
+          <li className="hc-yes">
+            <Icon name="check" size={13} /> Only research
+          </li>
+        </ul>
+        <p className="lead">
+          Disciplined, rule-based equity research. Every idea is tested against four walls of research before it
+          reaches you, so you invest on evidence, not on noise.
+        </p>
+        <div className="hero-actions">
+          <a href="#services" className="btn btn-gold">
+            Explore services <Icon name="arrow" size={18} />
+          </a>
+          <a href="#framework" className="btn btn-outline-light">
+            How we research
+          </a>
         </div>
+        <a href="#framework" className="hc-walls" aria-label="The FORT framework: Fundamental, Overview, Risk, Trigger">
+          {WALLS.map((w, i) => (
+            <span key={w.k} className={`hc-wall tone-${w.tone}`} style={{ '--n': i }}>
+              <b>{w.k}</b>
+              {w.name}
+              {i < WALLS.length - 1 && <i className="hc-sep" aria-hidden="true" />}
+            </span>
+          ))}
+        </a>
+      </div>
 
-        <div className="hero-visual">
-          <div ref={cardRef} className="fort-card">
-            <div className="fort-card-head">
-              <span>FORT research checklist</span>
-              <span className="muted-light">Select a wall</span>
-            </div>
-
-            <div className="towers">
-              <svg className="towers-line" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,180 C60,170 80,150 120,140 S190,120 220,95 S300,70 330,40 S380,20 400,10" pathLength="1" />
-              </svg>
-              {FORT.map((f, i) => (
-                <button
-                  key={f.key}
-                  className={`tower ${active === f.key ? 'is-active' : ''}`}
-                  style={{ '--h': `${TOWER_HEIGHTS[i]}%`, '--i': i }}
-                  onClick={() => onSelect(f.key)}
-                  aria-pressed={active === f.key}
-                  aria-label={`${f.name} wall`}
-                >
-                  <span className="tower-letter">{f.key}</span>
-                </button>
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[0, 1].map((k) => (
+            <span key={k}>
+              {TICKER.map((t) => (
+                <em key={t}>
+                  <i /> {t}
+                </em>
               ))}
-            </div>
-            <div className="tower-labels">
-              {FORT.map((f) => (
-                <span key={f.key} className={active === f.key ? 'is-active' : ''}>
-                  {f.name}
-                </span>
-              ))}
-            </div>
-
-            <div className="fort-card-detail" key={current.key}>
-              <span className={`badge tone-${current.color}`}>{current.key}</span>
-              <div>
-                <strong>{current.question}</strong>
-                <a href="#framework" className="link-light">
-                  View all 6 parameters <Icon name="arrow" size={14} />
-                </a>
-              </div>
-            </div>
-          </div>
+            </span>
+          ))}
         </div>
       </div>
     </section>

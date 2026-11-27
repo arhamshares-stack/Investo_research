@@ -7,14 +7,11 @@ export default function FAQ() {
   const [open, setOpen] = useState(0)
   return (
     <section id="faq" className="section">
-      <div className="container faq-layout">
-        <Reveal className="section-head left">
+      <div className="container">
+        <Reveal className="section-head">
           <span className="eyebrow">FAQ</span>
           <h2>Frequently asked questions</h2>
-          <p>Still unsure about something? Our team is happy to explain our process before you sign up.</p>
-          <a href="#contact" className="btn btn-outline">
-            Ask us directly <Icon name="arrow" size={16} />
-          </a>
+          <p>Still unsure? <a href="#contact" className="link">Ask us directly</a>. Our team is happy to help.</p>
         </Reveal>
         <div className="faq-list">
           {FAQS.map((f, i) => {

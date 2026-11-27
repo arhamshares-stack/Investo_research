@@ -101,46 +101,93 @@ export const FORT = [
   },
 ]
 
-// [EDIT] Review the service copy and adjust details (pricing, coverage) as needed.
+// The three research products. Each has its own page at #/product/<id>.
 export const SERVICES = [
   {
-    id: 'alphashift',
-    name: 'Alpha Shift',
-    tag: 'ETF research',
-    color: 'cyan',
-    text: 'Research on Exchange Traded Funds (ETFs) launched by Indian mutual fund houses and listed on NSE and BSE. We help you decide which ETFs to hold and when to shift between them.',
-    features: [
-      'Index, sector, gold and international ETFs covered',
-      'Expense ratio, tracking error and liquidity checked',
-      'Allocation shift alerts when conditions change',
-      'Suited to low-cost, diversified investing',
+    id: 'sankalp',
+    name: 'SANKALP SIP',
+    tag: 'Disciplined, research-driven stock investing',
+    color: 'green',
+    text: 'A research-driven equity strategy that builds long-term wealth through disciplined, monthly investing in a concentrated portfolio of high-conviction stocks.',
+    about: [
+      'SANKALP SIP is a research-driven equity investment strategy designed to build long-term wealth through disciplined investing in a concentrated portfolio of high-conviction stocks.',
+      'The strategy identifies promising businesses by analysing their fundamentals, growth potential and sectoral opportunities. It follows a systematic investment approach with a 36-month commitment, focusing on cost averaging, valuation discipline and selective stock allocation.',
+      'One of its key features is capital recycling: partial exits are made when stocks achieve predefined targets, allowing the recovered capital to be deployed into new opportunities while profits remain invested for potential long-term compounding. SANKALP combines a business-owner mindset with rigorous research and portfolio discipline.',
     ],
-    visual: ['Index ETFs', 'Sector ETFs', 'Gold & Silver ETFs', 'International ETFs'],
+    features: [
+      'Concentrated portfolio of high-conviction stocks',
+      'Systematic 36-month investment commitment',
+      'Cost averaging with valuation discipline',
+      'Capital recycling through partial exits at targets',
+    ],
+    stats: [
+      { k: '36', v: 'Month commitment' },
+      { k: 'SIP', v: 'Monthly, cost-averaged' },
+      { k: 'Recycle', v: 'Partial exits at targets' },
+    ],
+    process: [
+      { t: 'Business research', d: 'Fundamentals, growth potential and sectoral opportunities are analysed for every company.' },
+      { t: 'Selective allocation', d: 'Only high-conviction businesses enter a concentrated portfolio, with valuation discipline.' },
+      { t: 'Monthly accumulation', d: 'A systematic SIP over 36 months averages cost across market cycles.' },
+      { t: 'Capital recycling', d: 'Partial exits at predefined targets redeploy capital while profits stay invested.' },
+    ],
   },
   {
     id: 'edge',
-    name: 'Edge',
-    tag: 'Multibagger stock research',
+    name: 'EDGE',
+    tag: 'Growth identification through technical & fundamental analysis',
     color: 'gold',
-    text: 'Research on fundamentally strong small and mid-sized companies that we believe have the potential to grow many times over the long term. Every idea must clear all four FORT walls.',
+    text: 'A growth-oriented strategy that combines market-strength indicators with detailed fundamental evaluation to find companies with strong growth potential.',
+    about: [
+      'EDGE is a growth-oriented equity investment strategy that combines market indicators with detailed fundamental business evaluation to identify companies with strong growth potential.',
+      'Stocks are evaluated on market strength, including 52-week highs, multi-year breakouts, trading volumes and relative performance against the Nifty 500. These indicators are further supported by fundamental analysis covering sales and profit growth, improving profitability, liquidity and reasonable valuations.',
+      'EDGE follows a selective portfolio approach with exposure to up to 15 stocks, supported by continuous market assessment, fundamental reviews, gradual allocation and defined exit discipline. Its objective is to identify emerging opportunities while maintaining a structured and disciplined investment process.',
+    ],
     features: [
-      'Focus on emerging small and mid-cap businesses',
-      'Detailed FORT report for every idea',
-      'Entry zone, review and exit rules defined',
-      'Higher risk: suggested allocation limits included',
+      '52-week highs, multi-year breakouts & volumes',
+      'Relative strength vs the Nifty 500',
+      'Growth, profitability & valuation checks',
+      'Up to 15 stocks with defined exit discipline',
+    ],
+    stats: [
+      { k: '15', v: 'Stocks, maximum' },
+      { k: 'Nifty 500', v: 'Relative-strength benchmark' },
+      { k: '2-way', v: 'Technical + fundamental' },
+    ],
+    process: [
+      { t: 'Market strength scan', d: '52-week highs, multi-year breakouts, volumes and relative performance against the Nifty 500.' },
+      { t: 'Fundamental check', d: 'Sales and profit growth, improving profitability, liquidity and reasonable valuations.' },
+      { t: 'Gradual allocation', d: 'A selective portfolio of up to 15 stocks, built step by step.' },
+      { t: 'Review & exit', d: 'Continuous market assessment, fundamental reviews and defined exit discipline.' },
     ],
   },
   {
-    id: 'sankalp',
-    name: 'Sankalp',
-    tag: 'Stock SIP research',
-    color: 'green',
-    text: 'A disciplined way to build a portfolio of quality stocks by investing a fixed amount every month, just like a mutual fund SIP, but directly in shares through your own demat account.',
+    id: 'alphashift',
+    name: 'AlphaShift',
+    tag: 'Data-driven sector rotation through ETFs',
+    color: 'cyan',
+    text: 'A data-driven sector rotation strategy that captures changing sector leadership by dynamically reallocating capital across sector ETFs.',
+    about: [
+      'AlphaShift is a data-driven sector rotation investment strategy designed to capture emerging market trends and changing sector leadership through Exchange Traded Funds (ETFs).',
+      'Instead of maintaining exposure to the same sectors throughout the market cycle, AlphaShift identifies sectors showing early signs of strength and dynamically reallocates capital towards them.',
+      'By investing through ETFs, the strategy provides diversified exposure to selected sectors while reducing dependence on individual stocks. AlphaShift aims to capture sectoral opportunities through systematic research, disciplined allocation and continuous monitoring of changing market trends.',
+    ],
     features: [
-      'Monthly Stock SIP basket of FORT-cleared stocks',
-      'Suggested amount split across stocks',
-      'Quarterly review and rebalancing updates',
-      'Start small and build wealth step by step',
+      'Spots sectors showing early signs of strength',
+      'Diversified exposure through sector ETFs',
+      'Lower dependence on individual stocks',
+      'Continuous monitoring and dynamic rotation',
+    ],
+    stats: [
+      { k: '4', v: 'Stage process' },
+      { k: 'ETF', v: 'Diversified vehicle' },
+      { k: 'Dynamic', v: 'Capital rotation' },
+    ],
+    process: [
+      { t: 'Theme mapping', d: 'Emerging market themes and trends are mapped across the economy.' },
+      { t: 'Sector leadership ranking', d: 'Sectors are ranked on data to find early signs of strength.' },
+      { t: 'ETF-based exposure', d: 'Capital is deployed through sector ETFs for diversified exposure.' },
+      { t: 'Dynamic capital rotation', d: 'Allocation shifts as sector leadership changes through the cycle.' },
     ],
   },
 ]
@@ -204,42 +251,26 @@ export const ONBOARDING = [
 export const FAQS = [
   {
     q: 'Is Investo Research registered with SEBI?',
-    a: `Yes. We are registered with SEBI as a Research Analyst and enlisted with BSE. Our registration and enlistment numbers are shown in the Contact & Regulatory Information section. Registration with SEBI and enlistment with BSE do not guarantee performance or returns.`,
-  },
-  {
-    q: 'What exactly do your research services provide?',
-    a: 'We provide stock market research and analysis: research reports, quarterly updates, entry and exit alerts, a monthly market outlook and analyst Q&A. Every company in our universe has passed all four stages of the FORT framework.',
+    a: 'Yes. We are registered with SEBI as a Research Analyst and enlisted with BSE. Registration numbers are listed in the Contact section. Registration does not guarantee performance or returns.',
   },
   {
     q: 'Do you manage my money or trade on my behalf?',
-    a: 'No. We do not manage money, operate trading accounts or execute trades. All investment decisions and trades are made by you, through your own broker and account.',
+    a: 'No. We provide research only. All investment decisions and trades are made by you, through your own broker and demat account.',
   },
   {
     q: 'Are returns guaranteed?',
-    a: 'No. Investments in the securities market are subject to market risks and returns are never guaranteed. Our research is designed to help you make informed decisions, but losses are possible.',
+    a: 'No. Investments in the securities market are subject to market risks and returns are never guaranteed. Losses are possible.',
   },
   {
-    q: 'What is a Stock SIP (Sankalp)?',
-    a: 'A Stock SIP means investing a fixed amount at regular intervals, usually monthly, directly in selected shares instead of a mutual fund. Under Sankalp we provide the research and the suggested stock basket. You place the orders yourself through your own broker and demat account.',
+    q: 'Which service is right for me?',
+    a: 'SANKALP suits disciplined, long-term monthly investors. EDGE suits investors looking for growth stocks who accept higher risk. AlphaShift suits those who prefer diversified, sector-level exposure through ETFs.',
   },
   {
-    q: 'Why ETFs for Alpha Shift?',
-    a: 'ETFs are low-cost funds launched by mutual fund houses and traded on NSE and BSE like shares. They give diversified exposure to an index, sector, gold or international markets. Alpha Shift research helps you choose suitable ETFs and decide when to shift allocation between them.',
+    q: 'How are reports and alerts delivered?',
+    a: 'Through our official registered channels, such as email, to the contact details verified during onboarding.',
   },
   {
-    q: 'Does Edge guarantee multibagger returns?',
-    a: 'No. Edge focuses on researching companies we believe have long-term multibagger potential, but small and mid-cap stocks carry higher risk and many ideas may not perform as expected. Allocation limits are suggested for every idea, and returns are never guaranteed.',
-  },
-  {
-    q: 'How are research reports and alerts delivered?',
-    a: 'Reports, updates and alerts are delivered through our official registered communication channels, such as email, to the contact details verified during onboarding.',
-  },
-  {
-    q: 'What investment horizon do your ideas follow?',
-    a: 'Each report states its own investment horizon in the Trigger stage. Horizons vary by idea and service, and are reviewed when review conditions are met.',
-  },
-  {
-    q: 'How do I raise a complaint or grievance?',
-    a: 'Contact our grievance officer first. If your complaint is not resolved satisfactorily, you can escalate it on SEBI SCORES and then pursue online dispute resolution through the SMART ODR portal.',
+    q: 'How do I raise a complaint?',
+    a: 'Contact our grievance officer first. If unresolved, escalate on SEBI SCORES and then the SMART ODR portal.',
   },
 ]

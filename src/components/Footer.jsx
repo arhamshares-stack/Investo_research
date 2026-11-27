@@ -12,15 +12,15 @@ export default function Footer() {
           <div className="footer-brand">
             <Logo height={52} />
             <p>
-              SEBI-registered research for Indian investors. Every idea passes four walls: Fundamental, Overview, Risk
+              SEBI-registered equity research. Every idea passes four walls: Fundamental, Overview, Risk
               and Trigger. We provide research. Investment decisions and trading remain under your control.
             </p>
           </div>
           <div className="footer-col">
             <h4>Services</h4>
             {SERVICES.map((s) => (
-              <a key={s.id} href="#services">
-                {s.name} <span>· {s.tag}</span>
+              <a key={s.id} href={`#/product/${s.id}`}>
+                {s.name}
               </a>
             ))}
           </div>

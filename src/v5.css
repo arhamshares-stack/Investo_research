@@ -1,0 +1,56 @@
+/* ═════════════ v5: teaser hero + FORT card fit fix ═════════════ */
+
+/* Hero is now copy-light: centre the visual vertically, a bit more air */
+.hero { padding-top: 80px; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 72px); }
+.hero .lead { max-width: 520px; }
+
+.desk-top { margin-bottom: 8px; }
+.desk-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #4ade80; }
+.desk-live i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: fs-pulse 1.6s infinite; }
+@keyframes fs-pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); } 100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
+
+.desk-chart { color: var(--gold); height: 170px; }
+.desk-line { stroke: var(--gold); animation: desk-redraw 6s var(--ease) infinite; }
+@keyframes desk-redraw {
+  0% { stroke-dashoffset: 1; }
+  35%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.desk-scan { stroke: rgba(56, 189, 248, 0.7); stroke-width: 2; vector-effect: non-scaling-stroke; animation: desk-scan 6s linear infinite; }
+@keyframes desk-scan { from { transform: translateX(0); } to { transform: translateX(440px); } }
+
+.desk-locked { display: grid; gap: 8px; }
+.desk-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+  font-size: 13px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.06);
+  animation: rise 0.6s var(--ease) both; animation-delay: calc(var(--n) * 140ms + 500ms);
+}
+.desk-row-name { flex: none; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+.desk-row > .icon { flex: none; color: var(--gold); }
+.desk-blur { flex: 1; height: 10px; }
+.desk-blur i {
+  display: block; height: 100%; border-radius: 6px; filter: blur(1.5px);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.12));
+  background-size: 200% 100%;
+  animation: desk-shimmer 1.8s linear infinite;
+}
+@keyframes desk-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.desk-cta {
+  display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; padding: 10px;
+  border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--gold);
+  border: 1px dashed rgba(254, 183, 9, 0.4); transition: background 0.25s;
+}
+.desk-cta:hover { background: rgba(254, 183, 9, 0.08); }
+.desk-down { display: inline-block; animation: desk-bounce 1.4s ease-in-out infinite; }
+@keyframes desk-bounce { 50% { transform: translateY(4px); } }
+
+/* ---- FORT cards: size each card to fit its hover panel so nothing touches the edge ---- */
+.fort-wall-inner { display: grid; min-height: 0; }
+.fort-front, .fort-back { grid-area: 1 / 1; }
+.fort-back { position: relative; inset: auto; padding: 22px; }
+.fort-back ul { margin: 14px 0 16px; }
+.fort-pass { margin-top: auto; }
+@media (hover: none) {
+  .fort-front, .fort-back { grid-area: auto; }
+}

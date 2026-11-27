@@ -36,8 +36,7 @@ export default function SampleReport() {
           <span className="eyebrow">Sample Research Report</span>
           <h2>What you receive for every stock</h2>
           <p>
-            Each report scores the company on all four walls and clearly sets out the risk rating, holding period,
-            suggested allocation, entry zone, and review and exit conditions.
+            FORT scores, risk rating, horizon, allocation, entry zone and exit rules, on one page.
           </p>
         </Reveal>
 
@@ -45,8 +44,7 @@ export default function SampleReport() {
           <div className="report-warning">
             <Icon name="alert" size={18} />
             <span>
-              <b>Sample only.</b> The company, scores, prices and all figures below are hypothetical and shown only to
-              explain our report format. This is not a recommendation to buy or sell any security.
+              <b>Sample only.</b> All figures are hypothetical, shown only to explain our report format. Not a recommendation.
             </span>
           </div>
 
@@ -86,9 +84,7 @@ export default function SampleReport() {
                 ]}
               />
             </div>
-          </div>
-
-          <div className="kpi-row">
+            <div className="kpi-row">
             <div className="kpi">
               <span>Risk rating</span>
               <strong>{R.risk}</strong>
@@ -111,6 +107,7 @@ export default function SampleReport() {
               <strong>
                 {inr(R.entry.from)} – {inr(R.entry.to)}
               </strong>
+            </div>
             </div>
           </div>
 
