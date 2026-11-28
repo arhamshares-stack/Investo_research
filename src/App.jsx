@@ -16,9 +16,6 @@ import { POPULAR } from './stocks.js'
 
 const productFromHash = () => (window.location.hash.match(/^#\/product\/([\w-]+)/) || [])[1] || null
 const analyserFromHash = () => window.location.hash.startsWith('#/analyser')
-const toScorecard = () =>
-  requestAnimationFrame(() => document.getElementById('scorecard')?.scrollIntoView({ behavior: 'smooth' }))
-
 export default function App() {
   const [service, setService] = useState('')
   const [product, setProduct] = useState(productFromHash)
@@ -26,16 +23,13 @@ export default function App() {
   const [stock, setStock] = useState(POPULAR[0])
   const [missed, setMissed] = useState('')
 
-  // `scroll` is true when the search happens outside the Stock Score section (e.g. the hero).
-  const pickStock = (symbol, scroll) => {
+  const pickStock = (symbol) => {
     setStock(symbol)
     setMissed('')
-    if (scroll) toScorecard()
   }
-  const requestStock = (query, scroll) => {
+  const requestStock = (query) => {
     setMissed(query)
     setService(`Coverage request: ${query}`)
-    if (scroll) toScorecard()
   }
 
   // Tiny hash router: #/product/<id> shows a product page; any other hash is a homepage section.
@@ -65,11 +59,11 @@ export default function App() {
           <ProductPage id={product} onEnquire={setService} />
         ) : (
           <>
-            <Hero onPick={(s) => pickStock(s, true)} onRequest={(q) => requestStock(q, true)} />
+            <Hero />
             <TrustStrip />
             <Approach />
             <Services onEnquire={setService} />
-            <Scorecard symbol={stock} missed={missed} onPick={(s) => pickStock(s)} onRequest={(q) => requestStock(q)} />
+            <Scorecard symbol={stock} missed={missed} onPick={pickStock} onRequest={requestStock} />
             <Deliverables />
             <Expectations />
             <FAQ />

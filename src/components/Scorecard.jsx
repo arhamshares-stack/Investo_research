@@ -64,7 +64,7 @@ export default function Scorecard({ symbol, onPick, onRequest, missed }) {
   const sorted = result ? [...FACTORS].sort((a, b) => result.factors[b.key].score - result.factors[a.key].score) : []
 
   return (
-    <section id="scorecard" className="section section-navy">
+    <section id="scorecard" className="section section-sky">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">Stock Score</span>
