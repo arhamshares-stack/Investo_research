@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import TrustStrip from './components/TrustStrip.jsx'
-import Calculator from './components/Calculator.jsx'
-import Framework from './components/Framework.jsx'
+import Approach from './components/Approach.jsx'
 import Services from './components/Services.jsx'
-import SampleReport from './components/SampleReport.jsx'
+import Scorecard from './components/Scorecard.jsx'
 import ProductPage from './components/ProductPage.jsx'
 import { Deliverables, Expectations, Grievances } from './components/Sections.jsx'
 import FAQ from './components/FAQ.jsx'
@@ -13,22 +12,31 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import Analyser from './components/Analyser.jsx'
 import PortfolioCta from './components/PortfolioCta.jsx'
-import './App.css'
-import './v2.css'
-import './v3.css'
-import './v4.css'
-import './v5.css'
-import './v6.css'
-import './v7.css'
-import './v8.css'
+import { POPULAR } from './stocks.js'
 
 const productFromHash = () => (window.location.hash.match(/^#\/product\/([\w-]+)/) || [])[1] || null
 const analyserFromHash = () => window.location.hash.startsWith('#/analyser')
+const toScorecard = () =>
+  requestAnimationFrame(() => document.getElementById('scorecard')?.scrollIntoView({ behavior: 'smooth' }))
 
 export default function App() {
   const [service, setService] = useState('')
   const [product, setProduct] = useState(productFromHash)
   const [analyser, setAnalyser] = useState(analyserFromHash)
+  const [stock, setStock] = useState(POPULAR[0])
+  const [missed, setMissed] = useState('')
+
+  // `scroll` is true when the search happens outside the Stock Score section (e.g. the hero).
+  const pickStock = (symbol, scroll) => {
+    setStock(symbol)
+    setMissed('')
+    if (scroll) toScorecard()
+  }
+  const requestStock = (query, scroll) => {
+    setMissed(query)
+    setService(`Coverage request: ${query}`)
+    if (scroll) toScorecard()
+  }
 
   // Tiny hash router: #/product/<id> shows a product page; any other hash is a homepage section.
   useEffect(() => {
@@ -54,17 +62,14 @@ export default function App() {
         {analyser ? (
           <Analyser />
         ) : product ? (
-          <>
-            <ProductPage id={product} onEnquire={setService} />
-          </>
+          <ProductPage id={product} onEnquire={setService} />
         ) : (
           <>
-            <Hero />
+            <Hero onPick={(s) => pickStock(s, true)} onRequest={(q) => requestStock(q, true)} />
             <TrustStrip />
-            <Framework />
+            <Approach />
             <Services onEnquire={setService} />
-            <SampleReport />
-            <Calculator />
+            <Scorecard symbol={stock} missed={missed} onPick={(s) => pickStock(s)} onRequest={(q) => requestStock(q)} />
             <Deliverables />
             <Expectations />
             <FAQ />

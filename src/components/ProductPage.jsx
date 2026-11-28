@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { SERVICES } from '../data.js'
+import { FIRM, SERVICES } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 
@@ -10,9 +10,9 @@ export default function ProductPage({ id, onEnquire }) {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = `${s.name} · Investo Research`
+    document.title = `${s.name} · ${FIRM.brand}`
     return () => {
-      document.title = 'Investo Research'
+      document.title = `${FIRM.brand} | ${FIRM.tagline}`
     }
   }, [s])
 
@@ -20,7 +20,7 @@ export default function ProductPage({ id, onEnquire }) {
     <div className={`product tone-${s.color}`}>
       <section className="product-hero">
         <div className="container">
-          <a href="#services" className="link-light product-back">
+          <a href="#services" className="product-back">
             ← All services
           </a>
           <span className="pill">{s.tag}</span>
@@ -55,7 +55,7 @@ export default function ProductPage({ id, onEnquire }) {
                 </li>
               ))}
             </ul>
-            <a href="#contact" className="btn btn-gold" onClick={() => onEnquire(s.name)}>
+            <a href="#contact" className="btn btn-primary" onClick={() => onEnquire(s.name)}>
               Enquire about {s.name} <Icon name="arrow" size={16} />
             </a>
           </Reveal>

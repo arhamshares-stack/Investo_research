@@ -1,16 +1,23 @@
-import { useEffect, useRef, useState } from 'react'
-import { NAV } from '../data.js'
+import { useEffect, useState } from 'react'
+import { FIRM, NAV } from '../data.js'
 import { useScrollSpy } from '../hooks.jsx'
-import logo from '../assets/investo-logo.png'
+import logo from '../assets/arham-quant-logo.png'
+import logoWhite from '../assets/arham-quant-logo-white.png'
 import Icon from './Icon.jsx'
-import './Header.css'
 
 const IDS = NAV.map((n) => n.id)
+// Source images are 1015 × 160.
+const RATIO = 1015 / 160
 
-export function Logo({ height = 44 }) {
+export function Logo({ height = 40, light = false }) {
   return (
-    <a href="#home" className="logo" aria-label="Investo Research home">
-      <img src={logo} alt="Investo Research" height={height} width={Math.round((height * 473) / 144)} />
+    <a href="#home" className="logo" aria-label={`${FIRM.brand} home`}>
+      <img
+        src={light ? logoWhite : logo}
+        alt={`${FIRM.brand} – ${FIRM.tagline}`}
+        height={height}
+        width={Math.round(height * RATIO)}
+      />
     </a>
   )
 }
@@ -18,26 +25,13 @@ export function Logo({ height = 44 }) {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const barRef = useRef(null)
   const active = useScrollSpy(IDS)
 
   useEffect(() => {
-    let raf = 0
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const h = document.documentElement
-        setScrolled(h.scrollTop > 10) // React skips re-render when the value is unchanged
-        const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)
-        if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
-      })
-    }
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
@@ -56,19 +50,13 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a href="#contact" className="btn btn-gold btn-sm header-cta">
-          Get Started
+        <a href="#contact" className="btn btn-primary btn-sm header-cta">
+          Get in touch
         </a>
-        <button
-          className="menu-btn"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
+        <button className="menu-btn" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <Icon name={open ? 'x' : 'menu'} />
         </button>
       </div>
-      <span ref={barRef} className="scroll-progress" />
     </header>
   )
 }

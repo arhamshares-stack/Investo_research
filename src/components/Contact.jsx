@@ -46,13 +46,13 @@ function CopyRow({ icon, label, value, href }) {
 }
 
 export default function Contact({ service, onService }) {
-  const subject = encodeURIComponent(`Enquiry: ${service || 'Investo Research services'}`)
+  const subject = encodeURIComponent(`Enquiry: ${service || `${FIRM.brand} services`}`)
   const body = encodeURIComponent(
-    `Hello Investo Research team,\n\nI would like to know more about ${service || 'your research services'}.\n\nName:\nPhone:\nCity:\n`,
+    `Hello ${FIRM.brand} team,\n\nI would like to know more about ${service || 'your research services'}.\n\nName:\nPhone:\nCity:\n`,
   )
 
   return (
-    <section id="contact" className="section section-soft">
+    <section id="contact" className="section">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">Contact & Regulatory Information</span>
@@ -79,7 +79,7 @@ export default function Contact({ service, onService }) {
                   </button>
                 ))}
               </div>
-              <a className="btn btn-gold" href={`mailto:${FIRM.email}?subject=${subject}&body=${body}`}>
+              <a className="btn btn-primary" href={`mailto:${FIRM.email}?subject=${subject}&body=${body}`}>
                 <Icon name="mail" size={18} /> Send enquiry{service ? ` for ${service}` : ''}
               </a>
             </div>

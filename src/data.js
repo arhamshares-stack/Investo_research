@@ -4,7 +4,8 @@
 // ─────────────────────────────────────────────────────────────
 
 export const FIRM = {
-  brand: 'Investo Research',
+  brand: 'Arham Quant',
+  tagline: 'Research that earns trust',
   email: 'research@example.com', // [EDIT]
   phone: '+91 00000 00000', // [EDIT]
   hours: 'Mon – Fri, 9:30 AM – 6:00 PM IST', // [EDIT]
@@ -17,87 +18,34 @@ export const FIRM = {
 }
 
 export const NAV = [
-  { id: 'framework', label: 'Our Process' },
-  { id: 'services', label: 'Services' },
-  { id: 'report', label: 'Sample Report' },
-  { id: 'calculator', label: 'SIP Calculator' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'services', label: 'Strategies' },
+  { id: 'scorecard', label: 'Stock Score' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ]
 
-// The FORT Research Framework — four sequential walls, six parameters each.
-export const FORT = [
+// How we research: a data-first pipeline, shown in the "Approach" section.
+export const APPROACH = [
   {
-    key: 'F',
-    name: 'Fundamental',
-    color: 'cyan',
-    question: 'Is the business financially strong?',
-    summary:
-      'We start with the numbers. A company must show real, cash-backed growth, efficient use of capital, a manageable balance sheet and a sensible price.',
-    params: [
-      { name: 'Revenue & profit growth', criteria: 'Consistent multi-year growth in sales and net profit that is not driven by one-off gains.' },
-      { name: 'Operating cash flow', criteria: 'Reported profits are backed by cash, with operating cash flow tracking earnings over time.' },
-      { name: 'ROCE', criteria: 'Return on capital employed is assessed against the cost of capital and industry peers.' },
-      { name: 'Debt-to-equity', criteria: 'Leverage the business can comfortably service through a full economic cycle.' },
-      { name: 'Working capital', criteria: 'Receivable, inventory and payable cycles are stable or improving, not stretching.' },
-      { name: 'Fair valuation', criteria: 'Market price is compared with intrinsic value estimates and historical and peer multiples.' },
-    ],
-    pass:
-      'Sustained growth backed by operating cash flow, healthy ROCE, manageable debt, efficient working capital and a price at or below our fair-value range.',
+    icon: 'filter',
+    title: 'Screen',
+    text: 'The listed universe is filtered on liquidity, governance red flags and data quality, so we only spend time on investable companies.',
   },
   {
-    key: 'O',
-    name: 'Overview',
-    color: 'green',
-    question: 'Is the business well placed to win?',
-    summary:
-      'Strong numbers need a strong story. We study the industry, the moat, the people running the company and the wider economy before writing a thesis.',
-    params: [
-      { name: 'Industry growth', criteria: 'Size, growth runway and structural tailwinds or headwinds of the industry.' },
-      { name: 'Competitive advantage', criteria: 'Durability of the moat: brand, cost, network, switching costs or regulation.' },
-      { name: 'Management quality', criteria: 'Track record, capital allocation decisions, disclosures and alignment with shareholders.' },
-      { name: 'Macroeconomic factors', criteria: 'Sensitivity to interest rates, inflation, commodity prices, currency and policy.' },
-      { name: 'Market share', criteria: 'Position within the industry and the direction of market share over time.' },
-      { name: 'Investment thesis', criteria: 'A clear, written reason why the company can create value, and what would prove it wrong.' },
-    ],
-    pass:
-      'A growing industry, a durable competitive edge, credible management and a clear written investment thesis that holds under current macro conditions.',
+    icon: 'chart',
+    title: 'Score',
+    text: 'Every company is scored on five measurable factors: quality, growth, valuation, financial strength and momentum.',
   },
   {
-    key: 'R',
-    name: 'Risk',
-    color: 'gold',
-    question: 'What could go wrong, and how badly?',
-    summary:
-      'Before any upside, we look for what can hurt. Governance, pledges, liquidity, valuation and regulation are stress-tested and a downside case is written.',
-    params: [
-      { name: 'Corporate governance', criteria: 'Related-party transactions, auditor remarks, board independence and disclosure quality.' },
-      { name: 'Promoter pledging', criteria: 'Level and trend of pledged promoter holding and the risk of forced selling.' },
-      { name: 'Liquidity', criteria: 'Trading volumes and free float, so positions can be entered and exited sensibly.' },
-      { name: 'Valuation & regulatory risk', criteria: 'Risk of de-rating from stretched valuations, and exposure to regulatory or policy changes.' },
-      { name: 'Downside potential', criteria: 'A written bear case estimating how far the price could fall if the thesis fails.' },
-      { name: 'Portfolio allocation', criteria: 'A suggested maximum allocation that reflects the risk identified above.' },
-    ],
-    pass:
-      'No material governance red flags or concerning promoter pledge, adequate liquidity, an acceptable downside case and a defined maximum allocation.',
+    icon: 'report',
+    title: 'Research',
+    text: 'High scorers get a full analyst review of the business, management and risks before anything reaches a client.',
   },
   {
-    key: 'T',
-    name: 'Trigger',
-    color: 'orange',
-    question: 'When to act, and when to step away?',
-    summary:
-      'A good company at the wrong time can still be a poor idea. The final wall defines the catalyst, the entry zone and the rules for review and exit.',
-    params: [
-      { name: 'Catalysts', criteria: 'Identifiable events such as capacity additions, margin recovery or sector re-rating.' },
-      { name: 'Entry price zone', criteria: 'A defined price range where the risk-reward is considered attractive.' },
-      { name: 'Technical confirmation', criteria: 'Price trend, volume and structure supporting the fundamental view.' },
-      { name: 'Review conditions', criteria: 'Pre-defined events that prompt a re-assessment of the thesis.' },
-      { name: 'Exit rules', criteria: 'Written conditions for exiting, whether the thesis plays out or breaks.' },
-      { name: 'Target range & horizon', criteria: 'An expected value range and the investment horizon over which it is assessed.' },
-    ],
-    pass:
-      'An identifiable catalyst, a defined entry zone with technical confirmation, and pre-written review and exit rules with a target range and investment horizon.',
+    icon: 'refresh',
+    title: 'Monitor',
+    text: 'Scores are refreshed as results and prices change, with pre-defined review and exit rules for every idea.',
   },
 ]
 
@@ -136,7 +84,7 @@ export const SERVICES = [
     id: 'edge',
     name: 'EDGE',
     tag: 'Growth identification through technical & fundamental analysis',
-    color: 'gold',
+    color: 'teal',
     text: 'A growth-oriented strategy that combines market-strength indicators with detailed fundamental evaluation to find companies with strong growth potential.',
     about: [
       'EDGE is a growth-oriented equity investment strategy that combines market indicators with detailed fundamental business evaluation to identify companies with strong growth potential.',
@@ -165,7 +113,7 @@ export const SERVICES = [
     id: 'alphashift',
     name: 'AlphaShift',
     tag: 'Data-driven sector rotation through ETFs',
-    color: 'cyan',
+    color: 'lime',
     text: 'A data-driven sector rotation strategy that captures changing sector leadership by dynamically reallocating capital across sector ETFs.',
     about: [
       'AlphaShift is a data-driven sector rotation investment strategy designed to capture emerging market trends and changing sector leadership through Exchange Traded Funds (ETFs).',
@@ -192,31 +140,8 @@ export const SERVICES = [
   },
 ]
 
-export const SAMPLE_REPORT = {
-  company: 'Hypothetical Industries Ltd.',
-  sector: 'Industrial Manufacturing',
-  scores: { F: 82, O: 76, R: 71, T: 68 },
-  risk: 'Moderate',
-  horizon: '18 – 36 months',
-  allocation: 'Up to 4% of equity portfolio',
-  entry: { from: 820, to: 870 },
-  target: { from: 1050, to: 1150 },
-  review: [
-    'Two consecutive quarters of revenue growth below 10%',
-    'Operating cash flow falls below 70% of net profit',
-    'Any increase in promoter pledge',
-    'Change in key management personnel',
-  ],
-  exit: [
-    'Price reaches the upper end of the target range',
-    'The investment thesis is broken by a structural change',
-    'Material governance concern is identified',
-    'Price closes below the defined invalidation level',
-  ],
-}
-
 export const DELIVERABLES = [
-  { icon: 'report', title: 'Complete research reports', text: 'Detailed reports covering all four FORT walls, with scores, thesis, risks and trigger levels.' },
+  { icon: 'report', title: 'Complete research reports', text: 'Detailed reports with factor scores, investment thesis, key risks, entry zones and exit rules.' },
   { icon: 'refresh', title: 'Quarterly company updates', text: 'Every covered company is reviewed after its quarterly results against the original thesis.' },
   { icon: 'bell', title: 'Entry & exit alerts', text: 'Timely alerts when a stock enters its entry zone or meets a review or exit condition.' },
   { icon: 'chart', title: 'Monthly market outlook', text: 'A monthly view of the market, sectors and macro factors that matter to our coverage.' },
@@ -225,7 +150,7 @@ export const DELIVERABLES = [
 
 export const EXPECT = {
   can: [
-    'Independent, process-driven research using the FORT framework',
+    'Independent, data-driven research with a clear, repeatable process',
     'Clear reasoning behind every idea, including risks and downside',
     'Defined entry zones, review conditions and exit rules',
     'Regular updates as results and conditions change',
@@ -250,7 +175,7 @@ export const ONBOARDING = [
 
 export const FAQS = [
   {
-    q: 'Is Investo Research registered with SEBI?',
+    q: 'Is Arham Quant registered with SEBI?',
     a: 'Yes. We are registered with SEBI as a Research Analyst and enlisted with BSE. Registration numbers are listed in the Contact section. Registration does not guarantee performance or returns.',
   },
   {
@@ -272,5 +197,9 @@ export const FAQS = [
   {
     q: 'How do I raise a complaint?',
     a: 'Contact our grievance officer first. If unresolved, escalate on SEBI SCORES and then the SMART ODR portal.',
+  },
+  {
+    q: 'How is the Stock Score calculated?',
+    a: 'Each stock is scored from 0 to 100 on five factors (quality, growth, valuation, financial strength and momentum) using reported financials and price data. The overall score is a weighted average. It is a research screen, not a buy or sell recommendation.',
   },
 ]

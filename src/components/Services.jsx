@@ -17,7 +17,7 @@ function ServiceCard({ s, i, onEnquire }) {
         ))}
       </ul>
       <div className="svc-actions">
-        <a href={`#/product/${s.id}`} className="btn btn-navy btn-sm">
+        <a href={`#/product/${s.id}`} className="btn btn-dark btn-sm">
           Explore {s.name} <Icon name="arrow" size={16} />
         </a>
         <a href="#contact" className="link" onClick={() => onEnquire(s.name)}>
@@ -30,7 +30,7 @@ function ServiceCard({ s, i, onEnquire }) {
 
 export default function Services({ onEnquire }) {
   return (
-    <section id="services" className="section">
+    <section id="services" className="section section-soft">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">Our Services</span>

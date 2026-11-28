@@ -55,7 +55,7 @@ export default function SignIn({ onSignedIn }) {
           <Icon name="alert" size={15} /> {error}
         </p>
       )}
-      <button type="submit" className="btn btn-gold si-btn">
+      <button type="submit" className="btn btn-primary si-btn">
         Open the analyser <Icon name="arrow" size={18} />
       </button>
     </form>

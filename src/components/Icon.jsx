@@ -20,6 +20,9 @@ const PATHS = {
   alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
   scale: 'M12 3v18M5 21h14M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z',
   menu: 'M4 6h16M4 12h16M4 18h16',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35',
+  filter: 'M3 4h18l-7 8.5V19l-4 2v-8.5z',
+  trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
 }
 
 export default function Icon({ name, size = 20, className = '' }) {
