@@ -142,3 +142,84 @@ export function searchStocks(q, limit = 7) {
 }
 
 export const POPULAR = ['RELIANCE', 'TCS', 'HDFCBANK', 'INFY', 'ITC', 'BEL']
+
+// ── Report helpers ──────────────────────────────────────────────
+// Deterministic pseudo-random numbers seeded by a string, so a stock's chart is stable between visits.
+function seeded(str) {
+  let h = 2166136261
+  for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507)
+    h = Math.imul(h ^ (h >>> 13), 3266489909)
+    h ^= h >>> 16
+    return (h >>> 0) / 4294967296
+  }
+}
+
+/**
+ * An indicative 1-year weekly price path, indexed to 100 a year ago.
+ * Only three points come from the data: the year-ago level (100), today's level
+ * (from ret1y) and the 52-week high (from offHigh). The wiggles in between are a sketch.
+ */
+export function pricePath(s, n = 52) {
+  const rnd = seeded(s.symbol)
+  const start = 100
+  const end = 100 * (1 + s.ret1y / 100)
+  const high = Math.max(end / (1 - s.offHigh / 100), start * 1.01, end)
+  const iHigh = s.offHigh <= 3 ? n - 3 : s.offHigh <= 8 ? n - 6 - Math.floor(rnd() * 5) : 12 + Math.floor(rnd() * (n - 26))
+  const anchors = [{ i: 0, v: start }]
+  if (iHigh > 10) anchors.push({ i: Math.floor(iHigh * (0.3 + rnd() * 0.3)), v: Math.min(start, end) * (0.95 - rnd() * 0.04) })
+  anchors.push({ i: iHigh, v: high }, { i: n - 1, v: end })
+  const ph1 = rnd() * 6
+  const ph2 = rnd() * 6
+  const pts = []
+  for (let i = 0; i < n; i++) {
+    const k = anchors.findIndex((a) => a.i >= i)
+    const b = anchors[k]
+    const a = anchors[Math.max(0, k - 1)]
+    const t = b.i === a.i ? 0 : (i - a.i) / (b.i - a.i)
+    const base = a.v + (b.v - a.v) * t * t * (3 - 2 * t)
+    const wave = Math.sin(i * 0.9 + ph1) * 0.6 + Math.sin(i * 0.37 + ph2) + (rnd() - 0.5) * 0.8
+    pts.push(Math.min(high, base + wave * 0.018 * base * Math.sin(Math.PI * t)))
+  }
+  return { pts, start, end, high, iHigh }
+}
+
+/** Risk screen from balance-sheet strength and price momentum. */
+export function riskLevel(r) {
+  const v = Math.round(r.factors.strength.score * 0.6 + r.factors.momentum.score * 0.4)
+  if (v >= 70) return { label: 'Low', n: 1 }
+  if (v >= 45) return { label: 'Moderate', n: 2 }
+  return { label: 'Elevated', n: 3 }
+}
+
+/** Plain-English strengths and watch-points derived from the same data as the score. */
+export function reportNotes(s) {
+  const good = []
+  const watch = []
+  const relPe = s.pe && s.sectorPe ? s.pe / s.sectorPe : null
+  if (s.fin) {
+    if (s.roe >= 15) good.push(`Return on equity of ${s.roe}% with ROA of ${s.roa}%`)
+    else watch.push(`Return on equity of ${s.roe}% is modest for a lender`)
+    if (s.gnpa <= 1.5) good.push(`Gross NPA contained at ${s.gnpa}%`)
+    else if (s.gnpa > 3) watch.push(`Gross NPA of ${s.gnpa}% needs monitoring`)
+  } else {
+    if (s.roce >= 20) good.push(`ROCE of ${s.roce}% shows efficient use of capital`)
+    else if (s.roce < 12) watch.push(`ROCE of ${s.roce}% is below a 12% comfort level`)
+    if (s.de <= 0.1) good.push('Practically debt-free balance sheet')
+    else if (s.de >= 1) watch.push(`Debt-to-equity of ${s.de}x is on the higher side`)
+  }
+  if (s.profit3y == null) watch.push('Profits too small yet for a meaningful 3-year growth rate')
+  else if (s.profit3y >= 20) good.push(`Profit has compounded ${s.profit3y}% a year over 3 years`)
+  else if (s.profit3y < 5) watch.push(`3-year profit growth of ${s.profit3y}% is weak`)
+  if (s.sales3y >= 18) good.push(`Sales growing ${s.sales3y}% a year (3-year CAGR)`)
+  if (relPe != null && relPe <= 0.85) good.push(`P/E of ${s.pe}x is ${Math.round((1 - relPe) * 100)}% below the sector's ${s.sectorPe}x`)
+  else if (relPe != null && relPe >= 1.3) watch.push(`P/E of ${s.pe}x is ${Math.round((relPe - 1) * 100)}% above the sector's ${s.sectorPe}x`)
+  if (s.pledge > 0) watch.push(`${s.pledge}% of promoter holding is pledged`)
+  if (s.ret1y >= 15) good.push(`Up ${s.ret1y}% over the past year`)
+  if (s.offHigh >= 20) watch.push(`Trading ${s.offHigh}% below its 52-week high`)
+  return {
+    good: good.length ? good.slice(0, 4) : ['No standout strength on our screens'],
+    watch: watch.length ? watch.slice(0, 4) : ['No red flags on our screens'],
+  }
+}

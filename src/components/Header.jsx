@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FIRM, NAV } from '../data.js'
-import { useScrollSpy } from '../hooks.jsx'
+import { useScrollSpy, useTheme } from '../hooks.jsx'
 import logo from '../assets/arham-quant-logo.png'
 import logoWhite from '../assets/arham-quant-logo-white.png'
 import Icon from './Icon.jsx'
@@ -26,6 +26,8 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useScrollSpy(IDS)
+  const [theme, toggleTheme] = useTheme()
+  const dark = theme === 'dark'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -37,7 +39,7 @@ export default function Header() {
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <Logo />
+        <Logo light={dark} />
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
           {NAV.map((n) => (
             <a
@@ -50,6 +52,20 @@ export default function Header() {
             </a>
           ))}
         </nav>
+        <button
+          type="button"
+          className={`theme-tg ${dark ? 'is-dark' : ''}`}
+          onClick={toggleTheme}
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={dark}
+          title={dark ? 'Light mode' : 'Dark mode'}
+        >
+          <Icon name="sun" size={14} className="tg-sun" />
+          <Icon name="moon" size={14} className="tg-moon" />
+          <span className="tg-knob">
+            <Icon name={dark ? 'moon' : 'sun'} size={14} />
+          </span>
+        </button>
         <a href="#contact" className="btn btn-primary btn-sm header-cta">
           Get in touch
         </a>

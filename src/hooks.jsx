@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -172,4 +173,38 @@ export function useScrollSpy(ids) {
     return () => io.disconnect()
   }, [ids])
   return active
+}
+
+/* ── Light / dark theme ─────────────────────────────────────────────
+   index.html sets data-theme before first paint (saved choice, default light).
+   Toggling reveals the new theme as a circle growing from the button. */
+export function useTheme() {
+  const [theme, setTheme] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+  )
+  const toggle = (e) => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    const apply = () => {
+      document.documentElement.dataset.theme = next
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#07111d' : '#042f47')
+      try {
+        localStorage.setItem('theme', next)
+      } catch {
+        /* storage blocked: theme still applies for this visit */
+      }
+      flushSync(() => setTheme(next))
+    }
+    if (!document.startViewTransition || prefersReduced()) return apply()
+    const r = e?.currentTarget?.getBoundingClientRect()
+    const x = r ? r.left + r.width / 2 : window.innerWidth - 60
+    const y = r ? r.top + r.height / 2 : 40
+    const end = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+    document.startViewTransition(apply).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' },
+      )
+    })
+  }
+  return [theme, toggle]
 }
