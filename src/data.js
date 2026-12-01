@@ -53,12 +53,12 @@ export const APPROACH = [
 export const SERVICES = [
   {
     id: 'sankalp',
-    name: 'SANKALP SIP',
+    name: 'SANKALP',
     tag: 'Disciplined, research-driven stock investing',
     color: 'green',
     text: 'A research-driven equity strategy that builds long-term wealth through disciplined, monthly investing in a concentrated portfolio of high-conviction stocks.',
     about: [
-      'SANKALP SIP is a research-driven equity investment strategy designed to build long-term wealth through disciplined investing in a concentrated portfolio of high-conviction stocks.',
+      'SANKALP is a research-driven equity investment strategy designed to build long-term wealth through disciplined investing in a concentrated portfolio of high-conviction stocks.',
       'The strategy identifies promising businesses by analysing their fundamentals, growth potential and sectoral opportunities. It follows a systematic investment approach with a 36-month commitment, focusing on cost averaging, valuation discipline and selective stock allocation.',
       'One of its key features is capital recycling: partial exits are made when stocks achieve predefined targets, allowing the recovered capital to be deployed into new opportunities while profits remain invested for potential long-term compounding. SANKALP combines a business-owner mindset with rigorous research and portfolio discipline.',
     ],
@@ -111,14 +111,14 @@ export const SERVICES = [
   },
   {
     id: 'alphashift',
-    name: 'AlphaShift',
+    name: 'SHIFT',
     tag: 'Data-driven sector rotation through ETFs',
     color: 'lime',
     text: 'A data-driven sector rotation strategy that captures changing sector leadership by dynamically reallocating capital across sector ETFs.',
     about: [
-      'AlphaShift is a data-driven sector rotation investment strategy designed to capture emerging market trends and changing sector leadership through Exchange Traded Funds (ETFs).',
-      'Instead of maintaining exposure to the same sectors throughout the market cycle, AlphaShift identifies sectors showing early signs of strength and dynamically reallocates capital towards them.',
-      'By investing through ETFs, the strategy provides diversified exposure to selected sectors while reducing dependence on individual stocks. AlphaShift aims to capture sectoral opportunities through systematic research, disciplined allocation and continuous monitoring of changing market trends.',
+      'SHIFT is a data-driven sector rotation investment strategy designed to capture emerging market trends and changing sector leadership through Exchange Traded Funds (ETFs).',
+      'Instead of maintaining exposure to the same sectors throughout the market cycle, SHIFT identifies sectors showing early signs of strength and dynamically reallocates capital towards them.',
+      'By investing through ETFs, the strategy provides diversified exposure to selected sectors while reducing dependence on individual stocks. SHIFT aims to capture sectoral opportunities through systematic research, disciplined allocation and continuous monitoring of changing market trends.',
     ],
     features: [
       'Spots sectors showing early signs of strength',
@@ -188,7 +188,7 @@ export const FAQS = [
   },
   {
     q: 'Which service is right for me?',
-    a: 'SANKALP suits disciplined, long-term monthly investors. EDGE suits investors looking for growth stocks who accept higher risk. AlphaShift suits those who prefer diversified, sector-level exposure through ETFs.',
+    a: 'SANKALP suits disciplined, long-term monthly investors. EDGE suits investors looking for growth stocks who accept higher risk. SHIFT suits those who prefer diversified, sector-level exposure through ETFs.',
   },
   {
     q: 'How are reports and alerts delivered?',
