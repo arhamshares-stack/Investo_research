@@ -1,0 +1,31 @@
+# Refreshes src/data/stocks.json (the Stock Score data) every Saturday morning IST
+# and commits it, which makes Vercel redeploy the site with fresh numbers.
+name: Refresh stock data
+
+on:
+  schedule:
+    - cron: '30 1 * * 6' # 07:00 IST every Saturday
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run data:stocks
+      - name: Commit if changed
+        run: |
+          if git diff --quiet src/data/stocks.json; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add src/data/stocks.json
+          git commit -m "Refresh stock score data"
+          git push

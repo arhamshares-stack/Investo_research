@@ -1,7 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { DATA_AS_OF, FACTORS, POPULAR, STOCKS, band, pricePath, reportNotes, riskLevel, scoreStock } from '../stocks.js'
 import { Reveal, useCountUp, useInView, useScrollProgress } from '../hooks.jsx'
+import { useUser } from '../auth.js'
 import StockSearch from './StockSearch.jsx'
+import LoginModal from './LoginModal.jsx'
 import Icon from './Icon.jsx'
 
 const sign = (v) => (v > 0 ? `+${v}` : `${v}`)
@@ -155,6 +157,57 @@ function FactorBar({ f, data, start }) {
   )
 }
 
+const crore = (v) => (v == null ? 'n/a' : `₹${v.toLocaleString('en-IN')} Cr`)
+const growth = (now, then) => (now > 0 && then > 0 ? `${sign(Math.round((now / then - 1) * 1000) / 10)}%` : '–')
+
+/* The reported numbers behind the score, so every rating can be traced back to the accounts. */
+function Financials({ stock }) {
+  const rows = [
+    ['Revenue', stock.revenue],
+    ['Net profit', stock.profit],
+  ]
+  return (
+    <section className="rp-panel rp-fin">
+      <div className="rp-chart-head">
+        <h4>Reported financials</h4>
+        <span className="rp-flag">Last 2 financial years</span>
+      </div>
+      <div className="rp-fin-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">₹ crore</th>
+              {stock.fy.map((y) => (
+                <th scope="col" key={y}>
+                  {y}
+                </th>
+              ))}
+              <th scope="col">Latest YoY</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, v]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {v.map((n, i) => (
+                  <td key={i} className={n < 0 ? 'neg' : ''}>
+                    {crore(n)}
+                  </td>
+                ))}
+                <td>{growth(v[2], v[1])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="rp-foot">
+        Consolidated figures. ROE, {stock.fin ? 'ROA and capital ratio' : 'ROCE, debt and interest cover'} use the{' '}
+        {stock.fy[2]} accounts; growth rates compare {stock.fy[2]} with {stock.fy[0]}.
+      </p>
+    </section>
+  )
+}
+
 function Report({ stock }) {
   const result = useMemo(() => scoreStock(stock), [stock])
   const notes = useMemo(() => reportNotes(stock), [stock])
@@ -216,8 +269,8 @@ function Report({ stock }) {
           </div>
           <div className="rp-stat">
             <span>Valuation</span>
-            <strong>{stock.pe}x P/E</strong>
-            <small>Sector median {stock.sectorPe}x</small>
+            <strong>{stock.pe ? `${stock.pe}x P/E` : 'n/a'}</strong>
+            <small>{stock.pe ? `Peer median ${stock.sectorPe}x` : 'Loss-making, P/E not meaningful'}</small>
           </div>
           <div className="rp-stat">
             <span>1-year return</span>
@@ -226,11 +279,13 @@ function Report({ stock }) {
           </div>
           <div className="rp-stat">
             <span>Promoter holding</span>
-            <strong>{stock.promoter ? `${stock.promoter}%` : 'Professionally run'}</strong>
-            <small>{stock.pledge ? `${stock.pledge}% pledged` : 'No pledge'}</small>
+            <strong>{stock.promoter >= 1 ? `${stock.promoter}%` : 'Professionally run'}</strong>
+            <small>Last price ₹{stock.price.toLocaleString('en-IN')}</small>
           </div>
         </div>
       </div>
+
+      <Financials stock={stock} />
 
       <div className="rp-notes">
         <section className="rp-panel rp-note good">
@@ -261,6 +316,20 @@ function Report({ stock }) {
 export default function Scorecard({ symbol, onPick, onRequest, missed }) {
   const stock = STOCKS.find((s) => s.symbol === symbol)
   const sectionRef = useScrollProgress()
+  const user = useUser()
+  const [login, setLogin] = useState(false)
+  const pending = useRef(null)
+  const closeLogin = useCallback(() => {
+    pending.current = null
+    setLogin(false)
+  }, [])
+  // Stock search is for logged-in visitors: anything else opens the "please log in" popup,
+  // then carries on with what the visitor was trying to do.
+  const gate = (action) => {
+    if (user) return action?.()
+    pending.current = action
+    setLogin(true)
+  }
 
   return (
     <section id="scorecard" className="section section-sky sc-section" ref={sectionRef}>
@@ -270,22 +339,43 @@ export default function Scorecard({ symbol, onPick, onRequest, missed }) {
           <span className="eyebrow">Stock Score</span>
           <h2>Search a stock. See how it scores.</h2>
           <p>
-            Every stock is rated 0–100 on five factors our analysts use to shortlist ideas. Search by company name or
-            NSE symbol.
+            {STOCKS.length} NSE stocks, each rated 0–100 on five factors our analysts use to shortlist ideas, built from
+            the company’s last two years of reported financials. Search by company name or NSE symbol.
           </p>
         </Reveal>
 
         <Reveal className="sc-search">
-          <StockSearch onPick={onPick} onMiss={onRequest} />
+          <StockSearch onPick={onPick} onMiss={onRequest} locked={!user} onLocked={() => gate()} />
           <div className="sc-popular">
             <span>Popular:</span>
             {POPULAR.map((p) => (
-              <button key={p} className={`chip ${p === symbol ? 'is-active' : ''}`} onClick={() => onPick(p)}>
+              <button key={p} className={`chip ${p === symbol ? 'is-active' : ''}`} onClick={() => gate(() => onPick(p))}>
                 {p}
               </button>
             ))}
           </div>
         </Reveal>
+
+        <LoginModal
+          open={login}
+          onClose={closeLogin}
+          icon="search"
+          title="Please log in to search stocks"
+          subtitle={`Get the Arham Quant score for ${STOCKS.length} NSE stocks, built from each company's last two years of reported financials.`}
+          stats={[
+            [String(STOCKS.length), 'stocks scored'],
+            ['5', 'factors'],
+            ['2 yrs', 'of financials'],
+          ]}
+          source="Stock search"
+          cta="Search stocks"
+          onSignedIn={() => {
+            const next = pending.current
+            pending.current = null
+            setLogin(false)
+            next?.()
+          }}
+        />
 
         {missed && (
           <div className="sc-miss" role="status">

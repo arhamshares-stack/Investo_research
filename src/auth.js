@@ -7,6 +7,10 @@ import { useEffect, useState } from 'react'
 
 export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
+/* Web-app URL of the Google Apps Script attached to the "arhamquant_inquiry" sheet
+   (see google-apps-script/README.md). Every sign-in is appended there as a row. */
+export const INQUIRY_URL = import.meta.env.VITE_INQUIRY_URL || ''
+
 const KEY = 'ir-google-user'
 const EVENT = 'ir-auth-change'
 
@@ -64,21 +68,47 @@ export function signInWithCredential(credential) {
   return user
 }
 
-export const isGmail = (email) => /^[a-z0-9](?:[a-z0-9._+-]*[a-z0-9])?@(gmail|googlemail)\.com$/i.test(email.trim())
+export const isEmail = (email) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim())
+/** Indian mobile number: 10 digits starting 6–9, optional +91 / 0 prefix. Returns the 10 digits or ''. */
+export const cleanPhone = (v) => {
+  const d = v.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '')
+  return /^[6-9]\d{9}$/.test(d) ? d : ''
+}
 
-/* Fallback when no Google Client ID is set: the visitor types their Gmail address.
+/* Fallback when no Google Client ID is set: the visitor types their details.
    The address is not verified with Google in this mode. */
-export function signInWithEmail(email, name) {
+export function signInWithEmail(email, name, phone = '') {
   const e = email.trim().toLowerCase()
   const user = {
     name: name.trim() || e.split('@')[0],
     email: e,
+    phone,
     picture: '',
     until: Date.now() + 7 * 24 * 3600 * 1000,
   }
   localStorage.setItem(KEY, JSON.stringify(user))
   window.dispatchEvent(new Event(EVENT))
   return user
+}
+
+/* Appends the sign-in to the "arhamquant_inquiry" Google Sheet. Fire-and-forget:
+   a failure here never blocks the visitor. Apps Script web apps don't send CORS
+   headers, so the request is sent as a "simple" no-cors POST with a text body. */
+export function logInquiry(user, { source = '', method = '' } = {}) {
+  if (!INQUIRY_URL || !user) return
+  const body = JSON.stringify({
+    name: user.name,
+    email: user.email,
+    phone: user.phone || '',
+    method,
+    source,
+    page: window.location.href,
+  })
+  try {
+    fetch(INQUIRY_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: true }).catch(() => {})
+  } catch {
+    /* ignore */
+  }
 }
 
 export function signOut() {

@@ -18,7 +18,7 @@ export default function Analyser() {
             <p>Sign in with your Gmail to open the PMS Fund Comparison Analyser.</p>
           </div>
           <div className="lm-body">
-            <SignIn />
+            <SignIn source="Portfolio analyser" cta="Open the analyser" />
             <a href="#home" className="an-home">
               ← Back to home
             </a>

@@ -107,3 +107,23 @@
   .cs .cs-text { font-size: 15px; }
   .cs .cs-title { letter-spacing: -0.5px; }
 }
+
+.cs-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-pillars li {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dbe5ec;
+  font-size: 13.5px;
+  font-weight: 500;
+}

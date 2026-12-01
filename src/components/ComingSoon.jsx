@@ -12,17 +12,23 @@ export default function ComingSoon() {
           className="cs-logo"
         />
 
-        <span className="cs-label">Coming Soon</span>
+        <span className="cs-label">Launching soon</span>
 
         <h1 className="cs-title">
-          Something thoughtful
-          <span>is taking shape.</span>
+          Our research is ready.
+          <span>Our platform is almost here.</span>
         </h1>
 
         <p className="cs-text">
-          We are building a smarter way to understand the markets.
-          Our website will be launching soon.
+          Arham Quant brings years of hands-on market experience online: data-backed stock scores, PMS fund
+          comparisons and portfolio reviews, built on the same research process we use every day.
         </p>
+
+        <ul className="cs-pillars">
+          <li>Stock Scores</li>
+          <li>PMS Analyser</li>
+          <li>Portfolio Reviews</li>
+        </ul>
 
         <div className="cs-line" />
         <small className="cs-foot">Research &middot; Clarity &middot; Conviction</small>

@@ -3,8 +3,16 @@ import { searchStocks } from '../stocks.js'
 import Icon from './Icon.jsx'
 
 /* Search box with a keyboard-friendly suggestion list (combobox pattern).
-   Calls onPick(symbol) when a stock is chosen, or onMiss(query) when nothing matches. */
-export default function StockSearch({ onPick, onMiss, placeholder = 'Search a stock, e.g. Infosys or TCS', size = 'lg' }) {
+   Calls onPick(symbol) when a stock is chosen, or onMiss(query) when nothing matches.
+   When `locked` is set (visitor not logged in), any attempt to use it calls onLocked() instead. */
+export default function StockSearch({
+  onPick,
+  onMiss,
+  locked = false,
+  onLocked,
+  placeholder = 'Search a stock, e.g. Infosys or TCS',
+  size = 'lg',
+}) {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [hi, setHi] = useState(0)
@@ -20,6 +28,13 @@ export default function StockSearch({ onPick, onMiss, placeholder = 'Search a st
   }
 
   const onKey = (e) => {
+    if (locked) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        onLocked?.()
+      }
+      return
+    }
     if (e.key === 'ArrowDown') {
       e.preventDefault()
       setOpen(true)
@@ -57,15 +72,29 @@ export default function StockSearch({ onPick, onMiss, placeholder = 'Search a st
             setHi(0)
             setOpen(true)
           }}
-          onFocus={() => setOpen(true)}
+          readOnly={locked}
+          onMouseDown={(e) => {
+            if (!locked) return
+            e.preventDefault()
+            onLocked?.()
+          }}
+          onFocus={(e) => {
+            if (locked) {
+              e.target.blur()
+              onLocked?.()
+              return
+            }
+            setOpen(true)
+          }}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={onKey}
         />
         <button
           type="button"
           className="ss-go"
-          onClick={() => (results[hi] ? pick(results[hi]) : q.trim() && onMiss?.(q.trim()))}
+          onClick={() => (locked ? onLocked?.() : results[hi] ? pick(results[hi]) : q.trim() && onMiss?.(q.trim()))}
         >
+          {locked && <Icon name="lock" size={15} />}
           Get score
         </button>
       </div>

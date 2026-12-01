@@ -1,0 +1,3407 @@
+{
+ "asOf": "2026-12-01",
+ "source": "Yahoo Finance (reported annual financials, NSE prices)",
+ "count": 100,
+ "stocks": [
+  {
+   "symbol": "HDFCBANK",
+   "name": "HDFC Bank",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    198693,
+    237151,
+    249562
+   ],
+   "profit": [
+    62266,
+    67351,
+    70479
+   ],
+   "roe": 8.9,
+   "roa": 1.4,
+   "eqAssets": 15.5,
+   "sales2y": 12.1,
+   "profit2y": 6.4,
+   "lossMaking": false,
+   "pe": 19,
+   "promoter": 0.3,
+   "price": 868.1,
+   "ret1y": -11.7,
+   "offHigh": 13.9,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "ICICIBANK",
+   "name": "ICICI Bank",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    161210,
+    204715,
+    223407
+   ],
+   "profit": [
+    44256,
+    51029,
+    54208
+   ],
+   "roe": 16,
+   "roa": 1.95,
+   "eqAssets": 12.5,
+   "sales2y": 17.7,
+   "profit2y": 10.7,
+   "lossMaking": false,
+   "pe": 20.2,
+   "promoter": 3.7,
+   "price": 1646,
+   "ret1y": 22.7,
+   "offHigh": 2.3,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "SBIN",
+   "name": "State Bank of India",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    226914,
+    245869,
+    260245
+   ],
+   "profit": [
+    67085,
+    77561,
+    83299
+   ],
+   "roe": 15.4,
+   "roa": 1.07,
+   "eqAssets": 7.2,
+   "sales2y": 7.1,
+   "profit2y": 11.4,
+   "lossMaking": false,
+   "pe": 11.6,
+   "promoter": 57.3,
+   "price": 1135.7,
+   "ret1y": 20.4,
+   "offHigh": 8,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "name": "Kotak Mahindra Bank",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    61838,
+    67523,
+    66919
+   ],
+   "profit": [
+    18213,
+    22126,
+    19288
+   ],
+   "roe": 11.4,
+   "roa": 2.05,
+   "eqAssets": 18.1,
+   "sales2y": 4,
+   "profit2y": 2.9,
+   "lossMaking": false,
+   "pe": 24.1,
+   "promoter": 28.5,
+   "price": 519.7,
+   "ret1y": 19.4,
+   "offHigh": 1,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "AXISBANK",
+   "name": "Axis Bank",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    76603,
+    84668,
+    88067
+   ],
+   "profit": [
+    26386,
+    28055,
+    26385
+   ],
+   "roe": 13.1,
+   "roa": 1.46,
+   "eqAssets": 11,
+   "sales2y": 7.2,
+   "profit2y": 0,
+   "lossMaking": false,
+   "pe": 14.7,
+   "promoter": 3.6,
+   "price": 1410.4,
+   "ret1y": 10.6,
+   "offHigh": 3.3,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "INDUSINDBK",
+   "name": "IndusInd Bank",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    29465,
+    26497,
+    25128
+   ],
+   "profit": [
+    8977,
+    2576,
+    889
+   ],
+   "roe": 1.4,
+   "roa": 0.16,
+   "eqAssets": 12.1,
+   "sales2y": -7.7,
+   "profit2y": -68.6,
+   "lossMaking": false,
+   "pe": 25,
+   "promoter": 16.3,
+   "price": 961.1,
+   "ret1y": 11.7,
+   "offHigh": 10.8,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BANKBARODA",
+   "name": "Bank of Baroda",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    67901,
+    74547,
+    74870
+   ],
+   "profit": [
+    18767,
+    20716,
+    19846
+   ],
+   "roe": 12.7,
+   "roa": 1,
+   "eqAssets": 7.9,
+   "sales2y": 5,
+   "profit2y": 2.8,
+   "lossMaking": false,
+   "pe": 7.3,
+   "promoter": 66.2,
+   "price": 277.5,
+   "ret1y": -4.7,
+   "offHigh": 14.7,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "PNB",
+   "name": "Punjab National Bank",
+   "sector": "Banking",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    55261,
+    59761,
+    62620
+   ],
+   "profit": [
+    9107,
+    18480,
+    18393
+   ],
+   "roe": 13,
+   "roa": 0.95,
+   "eqAssets": 7.4,
+   "sales2y": 6.5,
+   "profit2y": 42.1,
+   "lossMaking": false,
+   "pe": 7.6,
+   "promoter": 70.1,
+   "price": 150.1,
+   "ret1y": 19.3,
+   "offHigh": 4.1,
+   "sectorPe": 16.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BAJFINANCE",
+   "name": "Bajaj Finance",
+   "sector": "NBFC",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    34326,
+    41480,
+    49665
+   ],
+   "profit": [
+    14451,
+    16638,
+    19017
+   ],
+   "roe": 18.1,
+   "roa": 3.71,
+   "eqAssets": 20.4,
+   "sales2y": 20.3,
+   "profit2y": 14.7,
+   "lossMaking": false,
+   "pe": 31.2,
+   "promoter": 55.5,
+   "price": 1086,
+   "ret1y": 7,
+   "offHigh": 7.7,
+   "sectorPe": 15.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BAJAJFINSV",
+   "name": "Bajaj Finserv",
+   "sector": "NBFC",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    99880,
+    120701,
+    137148
+   ],
+   "profit": [
+    8148,
+    8872,
+    9801
+   ],
+   "roe": 13,
+   "roa": 1.39,
+   "eqAssets": 10.3,
+   "sales2y": 17.2,
+   "profit2y": 9.7,
+   "lossMaking": false,
+   "pe": 27.8,
+   "promoter": 63.9,
+   "price": 1839.1,
+   "ret1y": -8.8,
+   "offHigh": 13.2,
+   "sectorPe": 15.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "name": "Cholamandalam Investment & Finance",
+   "sector": "NBFC",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    9939,
+    13411,
+    16752
+   ],
+   "profit": [
+    3420,
+    4263,
+    5233
+   ],
+   "roe": 19.3,
+   "roa": 2.34,
+   "eqAssets": 12.4,
+   "sales2y": 29.9,
+   "profit2y": 23.7,
+   "lossMaking": false,
+   "pe": 24.7,
+   "promoter": 51.7,
+   "price": 1801.8,
+   "ret1y": 5.4,
+   "offHigh": 7.7,
+   "sectorPe": 15.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "SHRIRAMFIN",
+   "name": "Shriram Finance",
+   "sector": "NBFC",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    19083,
+    21987,
+    25034
+   ],
+   "profit": [
+    7366,
+    9554,
+    10024
+   ],
+   "roe": 16.4,
+   "roa": 3.26,
+   "eqAssets": 20.5,
+   "sales2y": 14.5,
+   "profit2y": 16.7,
+   "lossMaking": false,
+   "pe": 15.3,
+   "promoter": 22.1,
+   "price": 920.6,
+   "ret1y": 11.4,
+   "offHigh": 20.2,
+   "sectorPe": 15.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "MUTHOOTFIN",
+   "name": "Muthoot Finance",
+   "sector": "NBFC",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    9656,
+    12853,
+    20265
+   ],
+   "profit": [
+    4324,
+    5333,
+    10590
+   ],
+   "roe": 30.9,
+   "roa": 6.45,
+   "eqAssets": 20,
+   "sales2y": 44.9,
+   "profit2y": 56.5,
+   "lossMaking": false,
+   "pe": 8.3,
+   "promoter": 73.4,
+   "price": 2515,
+   "ret1y": -32.9,
+   "offHigh": 39.4,
+   "sectorPe": 15.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "RECLTD",
+   "name": "REC",
+   "sector": "NBFC",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    17241,
+    21900,
+    21834
+   ],
+   "profit": [
+    14145,
+    15884,
+    16308
+   ],
+   "roe": 20,
+   "roa": 2.6,
+   "eqAssets": 13.3,
+   "sales2y": 12.5,
+   "profit2y": 7.4,
+   "lossMaking": false,
+   "pe": 5.2,
+   "promoter": 52.6,
+   "price": 300.1,
+   "ret1y": -14.7,
+   "offHigh": 22.6,
+   "sectorPe": 15.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "PFC",
+   "name": "Power Finance Corporation",
+   "sector": "NBFC",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    33566,
+    41678,
+    43200
+   ],
+   "profit": [
+    19761,
+    22991,
+    25901
+   ],
+   "roe": 20.7,
+   "roa": 2.14,
+   "eqAssets": 10.7,
+   "sales2y": 13.5,
+   "profit2y": 14.5,
+   "lossMaking": false,
+   "pe": 4.1,
+   "promoter": 56,
+   "price": 330.5,
+   "ret1y": -5.8,
+   "offHigh": 32.1,
+   "sectorPe": 15.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "HDFCLIFE",
+   "name": "HDFC Life Insurance",
+   "sector": "Insurance",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    95823,
+    90069,
+    91606
+   ],
+   "profit": [
+    1574,
+    1811,
+    1912
+   ],
+   "roe": 11.3,
+   "roa": 0.52,
+   "eqAssets": 4.5,
+   "sales2y": -2.2,
+   "profit2y": 10.2,
+   "lossMaking": false,
+   "pe": 62.5,
+   "promoter": 57.5,
+   "price": 592.3,
+   "ret1y": -21,
+   "offHigh": 24.3,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "SBILIFE",
+   "name": "SBI Life Insurance",
+   "sector": "Insurance",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    130926,
+    115412,
+    110478
+   ],
+   "profit": [
+    1894,
+    2413,
+    2470
+   ],
+   "roe": 13.7,
+   "roa": 0.52,
+   "eqAssets": 3.8,
+   "sales2y": -8.1,
+   "profit2y": 14.2,
+   "lossMaking": false,
+   "pe": 71.2,
+   "promoter": 59,
+   "price": 1885,
+   "ret1y": -4.8,
+   "offHigh": 11.6,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "ICICIGI",
+   "name": "ICICI Lombard General Insurance",
+   "sector": "Insurance",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    21768,
+    24901,
+    28141
+   ],
+   "profit": [
+    1919,
+    2508,
+    2772
+   ],
+   "roe": 17.8,
+   "roa": 3.82,
+   "eqAssets": 21.9,
+   "sales2y": 13.7,
+   "profit2y": 20.2,
+   "lossMaking": false,
+   "pe": 34,
+   "promoter": 2.5,
+   "price": 1730.4,
+   "ret1y": -12.3,
+   "offHigh": 14.4,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "LICI",
+   "name": "Life Insurance Corporation of India",
+   "sector": "Insurance",
+   "fin": true,
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    849031,
+    891125,
+    968825
+   ],
+   "profit": [
+    40916,
+    48320,
+    57453
+   ],
+   "roe": 37.8,
+   "roa": 0.99,
+   "eqAssets": 3,
+   "sales2y": 6.8,
+   "profit2y": 18.5,
+   "lossMaking": false,
+   "pe": 8.4,
+   "promoter": 90,
+   "price": 411,
+   "ret1y": -7.2,
+   "offHigh": 9.5,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "HDFCAMC",
+   "name": "HDFC Asset Management",
+   "sector": "Capital Markets",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    2584,
+    3498,
+    4122
+   ],
+   "profit": [
+    1943,
+    2460,
+    2858
+   ],
+   "roe": 32.9,
+   "roce": 41,
+   "de": 0,
+   "icr": 99,
+   "sales2y": 26.3,
+   "profit2y": 21.3,
+   "lossMaking": false,
+   "pe": 38.4,
+   "promoter": 56.5,
+   "price": 2641,
+   "ret1y": -0.3,
+   "offHigh": 9,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "TCS",
+   "name": "Tata Consultancy Services",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    240893,
+    255324,
+    267021
+   ],
+   "profit": [
+    45908,
+    48553,
+    49210
+   ],
+   "roe": 48.7,
+   "roce": 58.5,
+   "de": 0.11,
+   "icr": 54.4,
+   "sales2y": 5.3,
+   "profit2y": 3.5,
+   "lossMaking": false,
+   "pe": 18.4,
+   "promoter": 71.8,
+   "price": 2625.1,
+   "ret1y": -17.1,
+   "offHigh": 21.6,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "INFY",
+   "name": "Infosys",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    1856,
+    1928,
+    2016
+   ],
+   "profit": [
+    317,
+    316,
+    331
+   ],
+   "roe": 31.6,
+   "roce": 39,
+   "de": 0.1,
+   "icr": 96.9,
+   "sales2y": 4.2,
+   "profit2y": 2.3,
+   "lossMaking": false,
+   "pe": 15.7,
+   "promoter": 16.1,
+   "price": 1176.7,
+   "ret1y": -24.1,
+   "offHigh": 31.9,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "HCLTECH",
+   "name": "HCL Technologies",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    109913,
+    117055,
+    130144
+   ],
+   "profit": [
+    15702,
+    17390,
+    16642
+   ],
+   "roe": 23,
+   "roce": 28.4,
+   "de": 0.07,
+   "icr": 26.4,
+   "sales2y": 8.8,
+   "profit2y": 3,
+   "lossMaking": false,
+   "pe": 21.2,
+   "promoter": 62.8,
+   "price": 1433.6,
+   "ret1y": -12.3,
+   "offHigh": 19.5,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "WIPRO",
+   "name": "Wipro",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    89760,
+    89088,
+    92624
+   ],
+   "profit": [
+    11045,
+    13135,
+    13197
+   ],
+   "roe": 15.4,
+   "roce": 18,
+   "de": 0.23,
+   "icr": 22.9,
+   "sales2y": 1.6,
+   "profit2y": 9.3,
+   "lossMaking": false,
+   "pe": 15.4,
+   "promoter": 72.7,
+   "price": 195.7,
+   "ret1y": -22.6,
+   "offHigh": 28.3,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "TECHM",
+   "name": "Tech Mahindra",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    51996,
+    52988,
+    56815
+   ],
+   "profit": [
+    2358,
+    4252,
+    4811
+   ],
+   "roe": 16.9,
+   "roce": 20.7,
+   "de": 0.07,
+   "icr": 20.5,
+   "sales2y": 4.5,
+   "profit2y": 42.9,
+   "lossMaking": false,
+   "pe": 29.7,
+   "promoter": 37.1,
+   "price": 924.5,
+   "ret1y": 23.7,
+   "offHigh": 2.9,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "PERSISTENT",
+   "name": "Persistent Systems",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    9822,
+    11939,
+    14748
+   ],
+   "profit": [
+    1093,
+    1400,
+    1865
+   ],
+   "roe": 26.3,
+   "roce": 33,
+   "de": 0.06,
+   "icr": 34.2,
+   "sales2y": 22.6,
+   "profit2y": 30.6,
+   "lossMaking": false,
+   "pe": 55,
+   "promoter": 31.7,
+   "price": 6290,
+   "ret1y": 0.8,
+   "offHigh": 4.7,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "COFORGE",
+   "name": "Coforge",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    9009,
+    12073,
+    16391
+   ],
+   "profit": [
+    808,
+    812,
+    1556
+   ],
+   "roe": 19.5,
+   "roce": 20,
+   "de": 0.08,
+   "icr": 13.2,
+   "sales2y": 34.9,
+   "profit2y": 38.8,
+   "lossMaking": false,
+   "pe": 40.8,
+   "promoter": 21.3,
+   "price": 2082,
+   "ret1y": 9.7,
+   "offHigh": 4.7,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "TATAELXSI",
+   "name": "Tata Elxsi",
+   "sector": "IT Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    3552,
+    3729,
+    3757
+   ],
+   "profit": [
+    792,
+    785,
+    628
+   ],
+   "roe": 21.3,
+   "roce": 26.9,
+   "de": 0.05,
+   "icr": 51.8,
+   "sales2y": 2.9,
+   "profit2y": -10.9,
+   "lossMaking": false,
+   "pe": 36,
+   "promoter": 44.9,
+   "price": 3870,
+   "ret1y": -23.8,
+   "offHigh": 35,
+   "sectorPe": 25.5,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "NAUKRI",
+   "name": "Info Edge (Naukri)",
+   "sector": "Internet",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    2536,
+    2850,
+    3285
+   ],
+   "profit": [
+    575,
+    962,
+    1450
+   ],
+   "roe": 4,
+   "roce": 5,
+   "de": 0.01,
+   "icr": 78.4,
+   "sales2y": 13.8,
+   "profit2y": 58.8,
+   "lossMaking": false,
+   "pe": 44.9,
+   "promoter": 47,
+   "price": 1220,
+   "ret1y": -12.7,
+   "offHigh": 13,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "ETERNAL",
+   "name": "Eternal (Zomato)",
+   "sector": "Internet",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    12114,
+    20243,
+    54364
+   ],
+   "profit": [
+    351,
+    527,
+    366
+   ],
+   "roe": 1.2,
+   "roce": 3,
+   "de": 0.15,
+   "icr": 2.6,
+   "sales2y": 112,
+   "profit2y": 2.1,
+   "lossMaking": false,
+   "pe": 704.9,
+   "promoter": 26.6,
+   "price": 373.6,
+   "ret1y": 27,
+   "offHigh": 2.2,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "ITC",
+   "name": "ITC",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    67391,
+    74653,
+    78213
+   ],
+   "profit": [
+    20459,
+    34747,
+    20689
+   ],
+   "roe": 29,
+   "roce": 37.3,
+   "de": 0.03,
+   "icr": 99,
+   "sales2y": 7.7,
+   "profit2y": 0.6,
+   "lossMaking": false,
+   "pe": 20.5,
+   "promoter": 27,
+   "price": 308.3,
+   "ret1y": -22.5,
+   "offHigh": 24.7,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "HINDUNILVR",
+   "name": "Hindustan Unilever",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    60966,
+    60573,
+    63763
+   ],
+   "profit": [
+    10277,
+    10649,
+    15040
+   ],
+   "roe": 30.7,
+   "roce": 22.3,
+   "de": 0.03,
+   "icr": 34.7,
+   "sales2y": 2.3,
+   "profit2y": 21,
+   "lossMaking": false,
+   "pe": 48.3,
+   "promoter": 62.3,
+   "price": 2176,
+   "ret1y": -13.4,
+   "offHigh": 12.4,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "NESTLEIND",
+   "name": "Nestle India",
+   "sector": "FMCG",
+   "fy": [
+    "FY22",
+    "FY23",
+    "FY25"
+   ],
+   "revenue": [
+    14665,
+    16790,
+    20078
+   ],
+   "profit": [
+    2118,
+    2391,
+    3208
+   ],
+   "roe": 99.2,
+   "roce": 66.4,
+   "de": 0.29,
+   "icr": 32.7,
+   "sales2y": 10.2,
+   "profit2y": 13.6,
+   "lossMaking": false,
+   "pe": 61.6,
+   "promoter": 62.8,
+   "price": 1302.6,
+   "ret1y": 5.2,
+   "offHigh": 16.1,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BRITANNIA",
+   "name": "Britannia Industries",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    16546,
+    17535,
+    18858
+   ],
+   "profit": [
+    2140,
+    2179,
+    2533
+   ],
+   "roe": 53.5,
+   "roce": 63.1,
+   "de": 0.27,
+   "icr": 31,
+   "sales2y": 6.8,
+   "profit2y": 8.8,
+   "lossMaking": false,
+   "pe": 45.2,
+   "promoter": 51.2,
+   "price": 5007.6,
+   "ret1y": -15,
+   "offHigh": 20.1,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "DABUR",
+   "name": "Dabur India",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    12262,
+    12400,
+    13042
+   ],
+   "profit": [
+    1843,
+    1768,
+    1895
+   ],
+   "roe": 17.1,
+   "roce": 21.1,
+   "de": 0.11,
+   "icr": 20.3,
+   "sales2y": 3.1,
+   "profit2y": 1.4,
+   "lossMaking": false,
+   "pe": 36.7,
+   "promoter": 67.6,
+   "price": 417.5,
+   "ret1y": -20.1,
+   "offHigh": 21.8,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "MARICO",
+   "name": "Marico",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    9573,
+    10733,
+    13548
+   ],
+   "profit": [
+    1481,
+    1629,
+    1762
+   ],
+   "roe": 43.1,
+   "roce": 39.1,
+   "de": 0.13,
+   "icr": 60.9,
+   "sales2y": 19,
+   "profit2y": 9.1,
+   "lossMaking": false,
+   "pe": 60.6,
+   "promoter": 59,
+   "price": 942.7,
+   "ret1y": 27.7,
+   "offHigh": 0,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "GODREJCP",
+   "name": "Godrej Consumer Products",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    13974,
+    13917,
+    15100
+   ],
+   "profit": [
+    -561,
+    1852,
+    1861
+   ],
+   "roe": 15.1,
+   "roce": 22,
+   "de": 0.35,
+   "icr": 9.3,
+   "sales2y": 4,
+   "profit2y": null,
+   "lossMaking": false,
+   "pe": 48.3,
+   "promoter": 64.3,
+   "price": 934.4,
+   "ret1y": -19,
+   "offHigh": 26.7,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "COLPAL",
+   "name": "Colgate-Palmolive (India)",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    5644,
+    5999,
+    5984
+   ],
+   "profit": [
+    1324,
+    1437,
+    1325
+   ],
+   "roe": 81.6,
+   "roce": 105,
+   "de": 0.03,
+   "icr": 99,
+   "sales2y": 3,
+   "profit2y": 0.1,
+   "lossMaking": false,
+   "pe": 36,
+   "promoter": 51.4,
+   "price": 1802,
+   "ret1y": -15.7,
+   "offHigh": 21.7,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "TATACONSUM",
+   "name": "Tata Consumer Products",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    15099,
+    17508,
+    20171
+   ],
+   "profit": [
+    1150,
+    1278,
+    1542
+   ],
+   "roe": 7.4,
+   "roce": 8.6,
+   "de": 0.13,
+   "icr": 16.9,
+   "sales2y": 15.6,
+   "profit2y": 15.8,
+   "lossMaking": false,
+   "pe": 66,
+   "promoter": 34.4,
+   "price": 1133.4,
+   "ret1y": -4.3,
+   "offHigh": 11.6,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "VBL",
+   "name": "Varun Beverages",
+   "sector": "FMCG",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    15622,
+    19445,
+    20835
+   ],
+   "profit": [
+    2056,
+    2595,
+    3036
+   ],
+   "roe": 16.8,
+   "roce": 20.8,
+   "de": 0.13,
+   "icr": 24.8,
+   "sales2y": 15.5,
+   "profit2y": 21.5,
+   "lossMaking": false,
+   "pe": 149.5,
+   "promoter": 60.7,
+   "price": 432.1,
+   "ret1y": -8.6,
+   "offHigh": 22.3,
+   "sectorPe": 48.3,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "ASIANPAINT",
+   "name": "Asian Paints",
+   "sector": "Paints",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    35395,
+    33815,
+    35541
+   ],
+   "profit": [
+    5460,
+    3667,
+    4325
+   ],
+   "roe": 21.2,
+   "roce": 26,
+   "de": 0.18,
+   "icr": 31.7,
+   "sales2y": 0.2,
+   "profit2y": -11,
+   "lossMaking": false,
+   "pe": 51.3,
+   "promoter": 52.9,
+   "price": 2586.4,
+   "ret1y": -13.8,
+   "offHigh": 13.4,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "TITAN",
+   "name": "Titan Company",
+   "sector": "Consumer Durables",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    50936,
+    60298,
+    87305
+   ],
+   "profit": [
+    3496,
+    3337,
+    5073
+   ],
+   "roe": 37.1,
+   "roce": 44.8,
+   "de": 1.95,
+   "icr": 6.8,
+   "sales2y": 30.9,
+   "profit2y": 20.5,
+   "lossMaking": false,
+   "pe": 60,
+   "promoter": 60.6,
+   "price": 4710,
+   "ret1y": 21.3,
+   "offHigh": 9.2,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "HAVELLS",
+   "name": "Havells India",
+   "sector": "Consumer Durables",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    18473,
+    21600,
+    22288
+   ],
+   "profit": [
+    1271,
+    1472,
+    1691
+   ],
+   "roe": 19,
+   "roce": 23.4,
+   "de": 0.03,
+   "icr": 60.5,
+   "sales2y": 9.8,
+   "profit2y": 15.4,
+   "lossMaking": false,
+   "pe": 42.2,
+   "promoter": 64,
+   "price": 1118.7,
+   "ret1y": -22,
+   "offHigh": 26.1,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "DMART",
+   "name": "Avenue Supermarts",
+   "sector": "Retail",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    50701,
+    59233,
+    68685
+   ],
+   "profit": [
+    2536,
+    2708,
+    2970
+   ],
+   "roe": 12.9,
+   "roce": 17.7,
+   "de": 0.1,
+   "icr": 29.8,
+   "sales2y": 16.4,
+   "profit2y": 8.2,
+   "lossMaking": false,
+   "pe": 74.8,
+   "promoter": 78.9,
+   "price": 3583,
+   "ret1y": -8.8,
+   "offHigh": 22.8,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "TRENT",
+   "name": "Trent",
+   "sector": "Retail",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    12205,
+    16874,
+    19850
+   ],
+   "profit": [
+    1487,
+    1547,
+    1720
+   ],
+   "roe": 27.6,
+   "roce": 30.2,
+   "de": 0.37,
+   "icr": 14.3,
+   "sales2y": 27.5,
+   "profit2y": 7.6,
+   "lossMaking": false,
+   "pe": 93.5,
+   "promoter": 41.9,
+   "price": 3325,
+   "ret1y": -21.7,
+   "offHigh": 23.4,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "IRCTC",
+   "name": "Indian Railway Catering & Tourism",
+   "sector": "Travel Services",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    4260,
+    4674,
+    5214
+   ],
+   "profit": [
+    1111,
+    1315,
+    1393
+   ],
+   "roe": 35,
+   "roce": 44,
+   "de": 0.02,
+   "icr": 99,
+   "sales2y": 10.6,
+   "profit2y": 12,
+   "lossMaking": false,
+   "pe": 27.8,
+   "promoter": 62.4,
+   "price": 457.6,
+   "ret1y": -32.6,
+   "offHigh": 35.8,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "INDIGO",
+   "name": "InterGlobe Aviation (IndiGo)",
+   "sector": "Aviation",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    67387,
+    77619,
+    82709
+   ],
+   "profit": [
+    8173,
+    7258,
+    -2392
+   ],
+   "roe": -29.3,
+   "roce": 4.4,
+   "de": 11.15,
+   "icr": 0.7,
+   "sales2y": 10.8,
+   "profit2y": null,
+   "lossMaking": true,
+   "pe": null,
+   "promoter": 41.6,
+   "price": 5644,
+   "ret1y": -0.9,
+   "offHigh": 2.8,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "MARUTI",
+   "name": "Maruti Suzuki India",
+   "sector": "Automobiles",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    136484,
+    147469,
+    177094
+   ],
+   "profit": [
+    13488,
+    14500,
+    14680
+   ],
+   "roe": 14.4,
+   "roce": 18.1,
+   "de": 0,
+   "icr": 81.1,
+   "sales2y": 13.9,
+   "profit2y": 4.3,
+   "lossMaking": false,
+   "pe": 31.8,
+   "promoter": 61.7,
+   "price": 13600,
+   "ret1y": -14.5,
+   "offHigh": 21.7,
+   "sectorPe": 24.4,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "M&M",
+   "name": "Mahindra & Mahindra",
+   "sector": "Automobiles",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    135803,
+    155645,
+    193098
+   ],
+   "profit": [
+    11269,
+    12929,
+    17099
+   ],
+   "roe": 20.1,
+   "roce": 17.8,
+   "de": 1.44,
+   "icr": 3.7,
+   "sales2y": 19.3,
+   "profit2y": 23.2,
+   "lossMaking": false,
+   "pe": 19.8,
+   "promoter": 25.2,
+   "price": 3422,
+   "ret1y": -5.8,
+   "offHigh": 10.9,
+   "sectorPe": 24.4,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "name": "Bajaj Auto",
+   "sector": "Automobiles",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    43782,
+    49267,
+    60386
+   ],
+   "profit": [
+    7708,
+    7325,
+    10744
+   ],
+   "roe": 29,
+   "roce": 30.1,
+   "de": 0.58,
+   "icr": 12.9,
+   "sales2y": 17.5,
+   "profit2y": 18.1,
+   "lossMaking": false,
+   "pe": 21.8,
+   "promoter": 61.1,
+   "price": 10234,
+   "ret1y": 16.1,
+   "offHigh": 17.9,
+   "sectorPe": 24.4,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "EICHERMOT",
+   "name": "Eicher Motors",
+   "sector": "Automobiles",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    16234,
+    18538,
+    22978
+   ],
+   "profit": [
+    4001,
+    4734,
+    5515
+   ],
+   "roe": 23.8,
+   "roce": 28.7,
+   "de": 0.02,
+   "icr": 99,
+   "sales2y": 19,
+   "profit2y": 17.4,
+   "lossMaking": false,
+   "pe": 37.1,
+   "promoter": 51.5,
+   "price": 8070,
+   "ret1y": 13.5,
+   "offHigh": 3.5,
+   "sectorPe": 24.4,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "name": "Hero MotoCorp",
+   "sector": "Automobiles",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    37599,
+    40712,
+    47048
+   ],
+   "profit": [
+    3745,
+    4378,
+    5742
+   ],
+   "roe": 28.1,
+   "roce": 33.8,
+   "de": 0.04,
+   "icr": 96,
+   "sales2y": 11.9,
+   "profit2y": 23.8,
+   "lossMaking": false,
+   "pe": 18.2,
+   "promoter": 37.6,
+   "price": 5450,
+   "ret1y": -8.6,
+   "offHigh": 14.7,
+   "sectorPe": 24.4,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "name": "TVS Motor Company",
+   "sector": "Automobiles",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    32668,
+    36887,
+    47652
+   ],
+   "profit": [
+    1686,
+    2236,
+    3018
+   ],
+   "roe": 33.4,
+   "roce": 28.6,
+   "de": 3.43,
+   "icr": 3.2,
+   "sales2y": 20.8,
+   "profit2y": 33.8,
+   "lossMaking": false,
+   "pe": 54.3,
+   "promoter": 52.3,
+   "price": 4371,
+   "ret1y": 25.7,
+   "offHigh": 5.7,
+   "sectorPe": 24.4,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "name": "Ashok Leyland",
+   "sector": "Automobiles",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    45517,
+    48342,
+    56076
+   ],
+   "profit": [
+    2484,
+    3107,
+    3471
+   ],
+   "roe": 26.2,
+   "roce": 16,
+   "de": 4.49,
+   "icr": 2.1,
+   "sales2y": 11,
+   "profit2y": 18.2,
+   "lossMaking": false,
+   "pe": 24.4,
+   "promoter": 36.6,
+   "price": 148.1,
+   "ret1y": -4.9,
+   "offHigh": 31.3,
+   "sectorPe": 24.4,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "name": "Bosch",
+   "sector": "Auto Components",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    16379,
+    17682,
+    19595
+   ],
+   "profit": [
+    2491,
+    2015,
+    2773
+   ],
+   "roe": 19.4,
+   "roce": 25.1,
+   "de": 0.01,
+   "icr": 99,
+   "sales2y": 9.4,
+   "profit2y": 5.5,
+   "lossMaking": false,
+   "pe": 57.6,
+   "promoter": 70.7,
+   "price": 53800,
+   "ret1y": 44.8,
+   "offHigh": 0.3,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "MOTHERSON",
+   "name": "Samvardhana Motherson",
+   "sector": "Auto Components",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    97779,
+    112541,
+    125023
+   ],
+   "profit": [
+    2716,
+    3803,
+    3860
+   ],
+   "roe": 10.2,
+   "roce": 12.6,
+   "de": 0.47,
+   "icr": 5,
+   "sales2y": 13.1,
+   "profit2y": 19.2,
+   "lossMaking": false,
+   "pe": 37.1,
+   "promoter": 59,
+   "price": 166.2,
+   "ret1y": 45,
+   "offHigh": 4.1,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "name": "Sun Pharmaceutical",
+   "sector": "Pharmaceuticals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    47758,
+    52041,
+    58220
+   ],
+   "profit": [
+    9576,
+    10929,
+    11479
+   ],
+   "roe": 14.7,
+   "roce": 19.3,
+   "de": 0.06,
+   "icr": 45.6,
+   "sales2y": 10.4,
+   "profit2y": 9.5,
+   "lossMaking": false,
+   "pe": 41.9,
+   "promoter": 55.6,
+   "price": 1913.4,
+   "ret1y": 9.5,
+   "offHigh": 6.5,
+   "sectorPe": 41,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "DRREDDY",
+   "name": "Dr. Reddy's Laboratories",
+   "sector": "Pharmaceuticals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    27916,
+    32554,
+    33593
+   ],
+   "profit": [
+    5568,
+    5654,
+    4285
+   ],
+   "roe": 12.1,
+   "roce": 15.1,
+   "de": 0.21,
+   "icr": 15.7,
+   "sales2y": 9.7,
+   "profit2y": -12.3,
+   "lossMaking": false,
+   "pe": 41,
+   "promoter": 31.1,
+   "price": 1378.3,
+   "ret1y": 7.2,
+   "offHigh": 2.6,
+   "sectorPe": 41,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "CIPLA",
+   "name": "Cipla",
+   "sector": "Pharmaceuticals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    25447,
+    27145,
+    27712
+   ],
+   "profit": [
+    4122,
+    5273,
+    3879
+   ],
+   "roe": 11.8,
+   "roce": 15.6,
+   "de": 0.02,
+   "icr": 99,
+   "sales2y": 4.4,
+   "profit2y": -3,
+   "lossMaking": false,
+   "pe": 40.6,
+   "promoter": 31.2,
+   "price": 1455.6,
+   "ret1y": -4,
+   "offHigh": 5.5,
+   "sectorPe": 41,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "DIVISLAB",
+   "name": "Divi's Laboratories",
+   "sector": "Pharmaceuticals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    7796,
+    9325,
+    10476
+   ],
+   "profit": [
+    1600,
+    2191,
+    2568
+   ],
+   "roe": 16.2,
+   "roce": 20.4,
+   "de": 0,
+   "icr": 99,
+   "sales2y": 15.9,
+   "profit2y": 26.7,
+   "lossMaking": false,
+   "pe": 95.7,
+   "promoter": 52,
+   "price": 12134,
+   "ret1y": 89.5,
+   "offHigh": 0.2,
+   "sectorPe": 41,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "LUPIN",
+   "name": "Lupin",
+   "sector": "Pharmaceuticals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    19656,
+    22192,
+    27488
+   ],
+   "profit": [
+    1914,
+    3282,
+    5333
+   ],
+   "roe": 26.9,
+   "roce": 31.7,
+   "de": 0.29,
+   "icr": 17.7,
+   "sales2y": 18.3,
+   "profit2y": 67,
+   "lossMaking": false,
+   "pe": 19,
+   "promoter": 49.6,
+   "price": 2152.3,
+   "ret1y": 1.4,
+   "offHigh": 14.9,
+   "sectorPe": 41,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "TORNTPHARM",
+   "name": "Torrent Pharmaceuticals",
+   "sector": "Pharmaceuticals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    10562,
+    11317,
+    13753
+   ],
+   "profit": [
+    1656,
+    1911,
+    2163
+   ],
+   "roe": 27.1,
+   "roce": 14.1,
+   "de": 1.79,
+   "icr": 8.5,
+   "sales2y": 14.1,
+   "profit2y": 14.3,
+   "lossMaking": false,
+   "pe": 85.6,
+   "promoter": 63.3,
+   "price": 5070,
+   "ret1y": 38.9,
+   "offHigh": 3.4,
+   "sectorPe": 41,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "name": "Zydus Lifesciences",
+   "sector": "Pharmaceuticals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    19022,
+    22574,
+    26720
+   ],
+   "profit": [
+    3860,
+    4526,
+    5040
+   ],
+   "roe": 19.7,
+   "roce": 21.5,
+   "de": 0.46,
+   "icr": 19.1,
+   "sales2y": 18.5,
+   "profit2y": 14.3,
+   "lossMaking": false,
+   "pe": 28.6,
+   "promoter": 75.2,
+   "price": 1195.4,
+   "ret1y": 24.9,
+   "offHigh": 5.6,
+   "sectorPe": 41,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "name": "Apollo Hospitals",
+   "sector": "Healthcare",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    18862,
+    21527,
+    24911
+   ],
+   "profit": [
+    899,
+    1446,
+    1942
+   ],
+   "roe": 21.9,
+   "roce": 19,
+   "de": 0.9,
+   "icr": 8.5,
+   "sales2y": 14.9,
+   "profit2y": 47,
+   "lossMaking": false,
+   "pe": 58.3,
+   "promoter": 28.4,
+   "price": 9110,
+   "ret1y": 25.6,
+   "offHigh": 3.2,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "LT",
+   "name": "Larsen & Toubro",
+   "sector": "Capital Goods",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    219116,
+    254209,
+    284225
+   ],
+   "profit": [
+    13059,
+    15037,
+    16084
+   ],
+   "roe": 15.5,
+   "roce": 15.3,
+   "de": 1.15,
+   "icr": 10.1,
+   "sales2y": 13.9,
+   "profit2y": 11,
+   "lossMaking": false,
+   "pe": 31.8,
+   "promoter": 18.4,
+   "price": 4132.4,
+   "ret1y": 4.2,
+   "offHigh": 6.9,
+   "sectorPe": 54,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "SIEMENS",
+   "name": "Siemens",
+   "sector": "Capital Goods",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    19279,
+    14938,
+    17364
+   ],
+   "profit": [
+    1961,
+    2717,
+    2104
+   ],
+   "roe": 14.7,
+   "roce": 15.1,
+   "de": 0.01,
+   "icr": 99,
+   "sales2y": -5.1,
+   "profit2y": 3.6,
+   "lossMaking": false,
+   "pe": 89.7,
+   "promoter": 76.9,
+   "price": 3708.6,
+   "ret1y": 11,
+   "offHigh": 10.6,
+   "sectorPe": 54,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "ABB",
+   "name": "ABB India",
+   "sector": "Capital Goods",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    10367,
+    12088,
+    13065
+   ],
+   "profit": [
+    1242,
+    1872,
+    1668
+   ],
+   "roe": 22.4,
+   "roce": 29.9,
+   "de": 0.01,
+   "icr": 99,
+   "sales2y": 12.3,
+   "profit2y": 15.9,
+   "lossMaking": false,
+   "pe": 98,
+   "promoter": 76.4,
+   "price": 7340,
+   "ret1y": 41.1,
+   "offHigh": 7.4,
+   "sectorPe": 54,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "CGPOWER",
+   "name": "CG Power & Industrial Solutions",
+   "sector": "Capital Goods",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    7956,
+    9815,
+    12280
+   ],
+   "profit": [
+    1427,
+    975,
+    1206
+   ],
+   "roe": 20.4,
+   "roce": 25.8,
+   "de": 0.01,
+   "icr": 99,
+   "sales2y": 24.3,
+   "profit2y": -8.1,
+   "lossMaking": false,
+   "pe": 93.8,
+   "promoter": 60.1,
+   "price": 817.8,
+   "ret1y": 23.5,
+   "offHigh": 16.6,
+   "sectorPe": 54,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BHEL",
+   "name": "Bharat Heavy Electricals",
+   "sector": "Capital Goods",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    22921,
+    27355,
+    32360
+   ],
+   "profit": [
+    282,
+    534,
+    1600
+   ],
+   "roe": 6.3,
+   "roce": 6.9,
+   "de": 0.31,
+   "icr": 3.8,
+   "sales2y": 18.8,
+   "profit2y": 138.3,
+   "lossMaking": false,
+   "pe": 54,
+   "promoter": 60.1,
+   "price": 446.4,
+   "ret1y": 52.2,
+   "offHigh": 3.8,
+   "sectorPe": 54,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "CUMMINSIND",
+   "name": "Cummins India",
+   "sector": "Capital Goods",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    8860,
+    10219,
+    11950
+   ],
+   "profit": [
+    1721,
+    2000,
+    2362
+   ],
+   "roe": 29.5,
+   "roce": 36.9,
+   "de": 0,
+   "icr": 99,
+   "sales2y": 16.1,
+   "profit2y": 17.2,
+   "lossMaking": false,
+   "pe": 52.7,
+   "promoter": 51.3,
+   "price": 4284,
+   "ret1y": -5.1,
+   "offHigh": 29.8,
+   "sectorPe": 54,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "POLYCAB",
+   "name": "Polycab India",
+   "sector": "Capital Goods",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    17760,
+    22031,
+    28270
+   ],
+   "profit": [
+    1784,
+    2020,
+    2672
+   ],
+   "roe": 24.5,
+   "roce": 33.4,
+   "de": 0.37,
+   "icr": 19.5,
+   "sales2y": 26.2,
+   "profit2y": 22.4,
+   "lossMaking": false,
+   "pe": 36.1,
+   "promoter": 64.4,
+   "price": 7579,
+   "ret1y": 3.3,
+   "offHigh": 25.2,
+   "sectorPe": 54,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "DIXON",
+   "name": "Dixon Technologies",
+   "sector": "Electronics Manufacturing",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    17614,
+    38593,
+    48537
+   ],
+   "profit": [
+    368,
+    1096,
+    1439
+   ],
+   "roe": 37.4,
+   "roce": 41.4,
+   "de": 0.21,
+   "icr": 16.6,
+   "sales2y": 66.1,
+   "profit2y": 97.9,
+   "lossMaking": false,
+   "pe": 46.4,
+   "promoter": 40.4,
+   "price": 13300,
+   "ret1y": -10,
+   "offHigh": 11.3,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "HAL",
+   "name": "Hindustan Aeronautics",
+   "sector": "Defence",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    28162,
+    30105,
+    31792
+   ],
+   "profit": [
+    7621,
+    8364,
+    9116
+   ],
+   "roe": 24,
+   "roce": 16.2,
+   "de": 0,
+   "icr": 99,
+   "sales2y": 6.3,
+   "profit2y": 9.4,
+   "lossMaking": false,
+   "pe": 37.7,
+   "promoter": 71.6,
+   "price": 5410,
+   "ret1y": 17,
+   "offHigh": 0.4,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "BEL",
+   "name": "Bharat Electronics",
+   "sector": "Defence",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    19905,
+    23117,
+    26796
+   ],
+   "profit": [
+    3985,
+    5321,
+    6062
+   ],
+   "roe": 27.6,
+   "roce": 34.8,
+   "de": 0,
+   "icr": 99,
+   "sales2y": 16,
+   "profit2y": 23.4,
+   "lossMaking": false,
+   "pe": 47.9,
+   "promoter": 53.7,
+   "price": 419.6,
+   "ret1y": -0.6,
+   "offHigh": 11.4,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "name": "Adani Ports & SEZ",
+   "sector": "Infrastructure",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    26711,
+    30475,
+    38736
+   ],
+   "profit": [
+    8111,
+    11092,
+    12806
+   ],
+   "roe": 16.2,
+   "roce": 13.1,
+   "de": 0.66,
+   "icr": 5,
+   "sales2y": 20.4,
+   "profit2y": 25.7,
+   "lossMaking": false,
+   "pe": 31.2,
+   "promoter": 66.1,
+   "price": 1867.6,
+   "ret1y": 22.1,
+   "offHigh": 5.6,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "ADANIENT",
+   "name": "Adani Enterprises",
+   "sector": "Diversified",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    96316,
+    97711,
+    100267
+   ],
+   "profit": [
+    3241,
+    7099,
+    9339
+   ],
+   "roe": 14.2,
+   "roce": 11.3,
+   "de": 1.32,
+   "icr": 3.1,
+   "sales2y": 2,
+   "profit2y": 69.8,
+   "lossMaking": false,
+   "pe": 55.8,
+   "promoter": 75,
+   "price": 2618,
+   "ret1y": 17.8,
+   "offHigh": 19.3,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "ULTRACEMCO",
+   "name": "UltraTech Cement",
+   "sector": "Cement",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    69810,
+    74936,
+    87384
+   ],
+   "profit": [
+    7005,
+    6039,
+    8166
+   ],
+   "roe": 11.1,
+   "roce": 12.2,
+   "de": 0.31,
+   "icr": 7,
+   "sales2y": 11.9,
+   "profit2y": 8,
+   "lossMaking": false,
+   "pe": 42.2,
+   "promoter": 61.2,
+   "price": 12606,
+   "ret1y": 9.9,
+   "offHigh": 3.8,
+   "sectorPe": 42.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "GRASIM",
+   "name": "Grasim Industries",
+   "sector": "Cement",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    129579,
+    147178,
+    173925
+   ],
+   "profit": [
+    5624,
+    3706,
+    4966
+   ],
+   "roe": 4.9,
+   "roce": 4.2,
+   "de": 2.2,
+   "icr": 5.2,
+   "sales2y": 15.9,
+   "profit2y": -6,
+   "lossMaking": false,
+   "pe": 43.6,
+   "promoter": 49.8,
+   "price": 3153.6,
+   "ret1y": 18.4,
+   "offHigh": 7.5,
+   "sectorPe": 42.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "AMBUJACEM",
+   "name": "Ambuja Cements",
+   "sector": "Cement",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    32530,
+    33654,
+    39969
+   ],
+   "profit": [
+    3573,
+    4303,
+    4728
+   ],
+   "roe": 8.4,
+   "roce": 4.9,
+   "de": 0.01,
+   "icr": 15.8,
+   "sales2y": 10.9,
+   "profit2y": 15,
+   "lossMaking": false,
+   "pe": 34.3,
+   "promoter": 69.4,
+   "price": 386.6,
+   "ret1y": -27.6,
+   "offHigh": 32.5,
+   "sectorPe": 42.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "SHREECEM",
+   "name": "Shree Cement",
+   "sector": "Cement",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    20092,
+    18976,
+    20588
+   ],
+   "profit": [
+    2396,
+    1123,
+    1744
+   ],
+   "roe": 7.8,
+   "roce": 10.6,
+   "de": 0.08,
+   "icr": 12.1,
+   "sales2y": 1.2,
+   "profit2y": -14.7,
+   "lossMaking": false,
+   "pe": 58,
+   "promoter": 72.8,
+   "price": 25460,
+   "ret1y": -1.4,
+   "offHigh": 9.4,
+   "sectorPe": 42.9,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "name": "Tata Steel",
+   "sector": "Metals & Mining",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    227296,
+    216840,
+    230293
+   ],
+   "profit": [
+    -4437,
+    3421,
+    10794
+   ],
+   "roe": 11.2,
+   "roce": 11.6,
+   "de": 0.9,
+   "icr": 3.2,
+   "sales2y": 0.7,
+   "profit2y": null,
+   "lossMaking": false,
+   "pe": 17.5,
+   "promoter": 35.6,
+   "price": 163,
+   "ret1y": -1.2,
+   "offHigh": 27.4,
+   "sectorPe": 9.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "JSWSTEEL",
+   "name": "JSW Steel",
+   "sector": "Metals & Mining",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    172588,
+    166575,
+    182037
+   ],
+   "profit": [
+    8812,
+    3504,
+    22316
+   ],
+   "roe": 24.9,
+   "roce": 19.7,
+   "de": 1.19,
+   "icr": 4.5,
+   "sales2y": 2.7,
+   "profit2y": 59.2,
+   "lossMaking": false,
+   "pe": 11.5,
+   "promoter": 63.6,
+   "price": 1333.4,
+   "ret1y": 14.7,
+   "offHigh": 2.7,
+   "sectorPe": 9.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "HINDALCO",
+   "name": "Hindalco Industries",
+   "sector": "Metals & Mining",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    214807,
+    237022,
+    272642
+   ],
+   "profit": [
+    10155,
+    16001,
+    13391
+   ],
+   "roe": 10.3,
+   "roce": 10.1,
+   "de": 0.73,
+   "icr": 6.6,
+   "sales2y": 12.7,
+   "profit2y": 14.8,
+   "lossMaking": false,
+   "pe": 10.6,
+   "promoter": 37.6,
+   "price": 910.3,
+   "ret1y": 14.9,
+   "offHigh": 22.6,
+   "sectorPe": 9.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "VEDL",
+   "name": "Vedanta",
+   "sector": "Metals & Mining",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    141793,
+    61605,
+    76672
+   ],
+   "profit": [
+    4239,
+    14988,
+    17391
+   ],
+   "roe": 44,
+   "roce": 17.8,
+   "de": 0.68,
+   "icr": 7.8,
+   "sales2y": -26.5,
+   "profit2y": 102.6,
+   "lossMaking": false,
+   "pe": 8.5,
+   "promoter": 57.1,
+   "price": 243.5,
+   "ret1y": -54.8,
+   "offHigh": 69.4,
+   "sectorPe": 9.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "COALINDIA",
+   "name": "Coal India",
+   "sector": "Metals & Mining",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    127074,
+    166296,
+    166417
+   ],
+   "profit": [
+    37402,
+    35506,
+    31094
+   ],
+   "roe": 28.2,
+   "roce": 20.6,
+   "de": 0.12,
+   "icr": 49.9,
+   "sales2y": 14.4,
+   "profit2y": -8.8,
+   "lossMaking": false,
+   "pe": 7.3,
+   "promoter": 61.1,
+   "price": 393.8,
+   "ret1y": 3.2,
+   "offHigh": 19.8,
+   "sectorPe": 9.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "NMDC",
+   "name": "NMDC",
+   "sector": "Metals & Mining",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    21301,
+    23901,
+    32069
+   ],
+   "profit": [
+    5575,
+    6542,
+    7450
+   ],
+   "roe": 23.4,
+   "roce": 30.4,
+   "de": 0.19,
+   "icr": 84.7,
+   "sales2y": 22.7,
+   "profit2y": 15.6,
+   "lossMaking": false,
+   "pe": 8.1,
+   "promoter": 60.8,
+   "price": 68.4,
+   "ret1y": -8.6,
+   "offHigh": 29.9,
+   "sectorPe": 9.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "PIDILITIND",
+   "name": "Pidilite Industries",
+   "sector": "Chemicals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    12337,
+    13093,
+    14551
+   ],
+   "profit": [
+    1729,
+    2076,
+    2449
+   ],
+   "roe": 23.8,
+   "roce": 29.9,
+   "de": 0.04,
+   "icr": 62.2,
+   "sales2y": 8.6,
+   "profit2y": 19,
+   "lossMaking": false,
+   "pe": 60.8,
+   "promoter": 69.3,
+   "price": 1600.1,
+   "ret1y": 7.1,
+   "offHigh": 6.3,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "SRF",
+   "name": "SRF",
+   "sector": "Chemicals",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    12910,
+    14358,
+    15416
+   ],
+   "profit": [
+    1336,
+    1251,
+    1835
+   ],
+   "roe": 13.8,
+   "roce": 15.1,
+   "de": 0.37,
+   "icr": 10.4,
+   "sales2y": 9.3,
+   "profit2y": 17.2,
+   "lossMaking": false,
+   "pe": 33.6,
+   "promoter": 52.6,
+   "price": 2588.3,
+   "ret1y": -8.3,
+   "offHigh": 17.6,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "ASTRAL",
+   "name": "Astral",
+   "sector": "Building Materials",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    5629,
+    5819,
+    6554
+   ],
+   "profit": [
+    546,
+    524,
+    537
+   ],
+   "roe": 14,
+   "roce": 18.4,
+   "de": 0.06,
+   "icr": 28.3,
+   "sales2y": 7.9,
+   "profit2y": -0.9,
+   "lossMaking": false,
+   "pe": 59.5,
+   "promoter": 54.4,
+   "price": 1257.7,
+   "ret1y": -10,
+   "offHigh": 28.9,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "RELIANCE",
+   "name": "Reliance Industries",
+   "sector": "Oil & Gas",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    901064,
+    964693,
+    1057219
+   ],
+   "profit": [
+    69621,
+    69648,
+    80775
+   ],
+   "roe": 9.2,
+   "roce": 9.4,
+   "de": 0.44,
+   "icr": 6.1,
+   "sales2y": 8.3,
+   "profit2y": 7.7,
+   "lossMaking": false,
+   "pe": 22.6,
+   "promoter": 51.9,
+   "price": 1369.1,
+   "ret1y": -10.5,
+   "offHigh": 15.1,
+   "sectorPe": 8.2,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "ONGC",
+   "name": "Oil & Natural Gas Corporation",
+   "sector": "Oil & Gas",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    598644,
+    608953,
+    605276
+   ],
+   "profit": [
+    49144,
+    36226,
+    41424
+   ],
+   "roe": 11.6,
+   "roce": 13.2,
+   "de": 0.47,
+   "icr": 7.3,
+   "sales2y": 0.6,
+   "profit2y": -8.2,
+   "lossMaking": false,
+   "pe": 5.7,
+   "promoter": 69.2,
+   "price": 223.2,
+   "ret1y": -8.3,
+   "offHigh": 27.4,
+   "sectorPe": 8.2,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BPCL",
+   "name": "Bharat Petroleum",
+   "sector": "Oil & Gas",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    446666,
+    438738,
+    450303
+   ],
+   "profit": [
+    26859,
+    13337,
+    25843
+   ],
+   "roe": 28.5,
+   "roce": 27.9,
+   "de": 0.54,
+   "icr": 12.8,
+   "sales2y": 0.4,
+   "profit2y": -1.9,
+   "lossMaking": false,
+   "pe": 8.2,
+   "promoter": 56.7,
+   "price": 302.6,
+   "ret1y": -13.2,
+   "offHigh": 22.7,
+   "sectorPe": 8.2,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "IOC",
+   "name": "Indian Oil Corporation",
+   "sector": "Oil & Gas",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    772842,
+    754568,
+    773993
+   ],
+   "profit": [
+    41730,
+    13598,
+    42096
+   ],
+   "roe": 20.7,
+   "roce": 22,
+   "de": 0.6,
+   "icr": 8.4,
+   "sales2y": 0.1,
+   "profit2y": 0.4,
+   "lossMaking": false,
+   "pe": 4.2,
+   "promoter": 75.3,
+   "price": 143.6,
+   "ret1y": -12,
+   "offHigh": 24,
+   "sectorPe": 8.2,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "GAIL",
+   "name": "GAIL (India)",
+   "sector": "Oil & Gas",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    132859,
+    141902,
+    141598
+   ],
+   "profit": [
+    9899,
+    12450,
+    7582
+   ],
+   "roe": 8.7,
+   "roce": 9.4,
+   "de": 0.28,
+   "icr": 11.1,
+   "sales2y": 3.2,
+   "profit2y": -12.5,
+   "lossMaking": false,
+   "pe": 9.9,
+   "promoter": 59,
+   "price": 190.9,
+   "ret1y": 8.9,
+   "offHigh": 0.7,
+   "sectorPe": 8.2,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "NTPC",
+   "name": "NTPC",
+   "sector": "Power",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    176720,
+    186246,
+    184015
+   ],
+   "profit": [
+    20812,
+    23422,
+    27053
+   ],
+   "roe": 14,
+   "roce": 9.2,
+   "de": 1.33,
+   "icr": 3.2,
+   "sales2y": 2,
+   "profit2y": 14,
+   "lossMaking": false,
+   "pe": 10.7,
+   "promoter": 54.1,
+   "price": 327.4,
+   "ret1y": 2.1,
+   "offHigh": 21,
+   "sectorPe": 15.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "POWERGRID",
+   "name": "Power Grid Corporation",
+   "sector": "Power",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    44203,
+    44073,
+    44765
+   ],
+   "profit": [
+    15573,
+    15521,
+    15928
+   ],
+   "roe": 16.5,
+   "roce": 11.5,
+   "de": 1.51,
+   "icr": 2.8,
+   "sales2y": 0.6,
+   "profit2y": 1.1,
+   "lossMaking": false,
+   "pe": 15.6,
+   "promoter": 52.9,
+   "price": 271.6,
+   "ret1y": 4.6,
+   "offHigh": 16.4,
+   "sectorPe": 15.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "TATAPOWER",
+   "name": "Tata Power",
+   "sector": "Power",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    60388,
+    64128,
+    61049
+   ],
+   "profit": [
+    3696,
+    3971,
+    3747
+   ],
+   "roe": 10,
+   "roce": 9.4,
+   "de": 2.02,
+   "icr": 2.3,
+   "sales2y": 0.5,
+   "profit2y": 0.7,
+   "lossMaking": false,
+   "pe": 24.5,
+   "promoter": 48.8,
+   "price": 330.1,
+   "ret1y": -16.8,
+   "offHigh": 29,
+   "sectorPe": 15.6,
+   "peerBasis": "sector"
+  },
+  {
+   "symbol": "BHARTIARTL",
+   "name": "Bharti Airtel",
+   "sector": "Telecom",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    149982,
+    172985,
+    210973
+   ],
+   "profit": [
+    7467,
+    33556,
+    26695
+   ],
+   "roe": 20.3,
+   "roce": 17.7,
+   "de": 1.31,
+   "icr": 3.5,
+   "sales2y": 18.6,
+   "profit2y": 89.2,
+   "lossMaking": false,
+   "pe": 41.3,
+   "promoter": 53.2,
+   "price": 2097.4,
+   "ret1y": 2,
+   "offHigh": 3.5,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "DLF",
+   "name": "DLF",
+   "sector": "Real Estate",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    6249,
+    7947,
+    7838
+   ],
+   "profit": [
+    2727,
+    4368,
+    4415
+   ],
+   "roe": 10,
+   "roce": 6.5,
+   "de": 0.01,
+   "icr": 17,
+   "sales2y": 12,
+   "profit2y": 27.3,
+   "lossMaking": false,
+   "pe": 43.9,
+   "promoter": 74.1,
+   "price": 805,
+   "ret1y": 13.7,
+   "offHigh": 1.4,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  },
+  {
+   "symbol": "GODREJPROP",
+   "name": "Godrej Properties",
+   "sector": "Real Estate",
+   "fy": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue": [
+    2921,
+    4799,
+    5026
+   ],
+   "profit": [
+    725,
+    1400,
+    1850
+   ],
+   "roe": 10.1,
+   "roce": 11.3,
+   "de": 0.83,
+   "icr": 99,
+   "sales2y": 31.2,
+   "profit2y": 59.8,
+   "lossMaking": false,
+   "pe": 43.1,
+   "promoter": 57.6,
+   "price": 1930.1,
+   "ret1y": -8,
+   "offHigh": 11.5,
+   "sectorPe": 36,
+   "peerBasis": "universe"
+  }
+ ]
+}

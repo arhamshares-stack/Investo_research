@@ -1,24 +1,39 @@
 import { useState } from 'react'
-import { GOOGLE_CLIENT_ID, isGmail, signInWithEmail } from '../auth.js'
+import { GOOGLE_CLIENT_ID, cleanPhone, isEmail, logInquiry, signInWithEmail } from '../auth.js'
 import GoogleButton from './GoogleButton.jsx'
 import Icon from './Icon.jsx'
 
-/* Sign-in panel used by the popup and the analyser page.
+/* Sign-in panel used by the login popups and the analyser page.
    With a Google Client ID configured it shows Google's button; otherwise the
-   visitor enters their name and Gmail address. */
-export default function SignIn({ onSignedIn }) {
+   visitor enters their name, email and mobile number. Either way the sign-in is
+   recorded in the "arhamquant_inquiry" Google Sheet, tagged with `source`. */
+export default function SignIn({ onSignedIn, source = 'Website', cta = 'Continue' }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
   const [error, setError] = useState('')
 
-  if (GOOGLE_CLIENT_ID) return <GoogleButton onSignedIn={onSignedIn} />
+  if (GOOGLE_CLIENT_ID) {
+    return (
+      <GoogleButton
+        onSignedIn={(user) => {
+          logInquiry(user, { source, method: 'Google' })
+          onSignedIn?.(user)
+        }}
+      />
+    )
+  }
 
   const submit = (e) => {
     e.preventDefault()
     if (!name.trim()) return setError('Please enter your name.')
-    if (!isGmail(email)) return setError('Please enter a valid Gmail address, e.g. yourname@gmail.com')
+    if (!isEmail(email)) return setError('Please enter a valid email address, e.g. yourname@gmail.com')
+    const mobile = cleanPhone(phone)
+    if (!mobile) return setError('Please enter a valid 10-digit mobile number.')
     setError('')
-    onSignedIn?.(signInWithEmail(email, name))
+    const user = signInWithEmail(email, name, mobile)
+    logInquiry(user, { source, method: 'Form' })
+    onSignedIn?.(user)
   }
 
   return (
@@ -37,7 +52,7 @@ export default function SignIn({ onSignedIn }) {
         </div>
       </label>
       <label className="si-field">
-        <span>Gmail address</span>
+        <span>Email address</span>
         <div className="si-input">
           <Icon name="mail" size={18} />
           <input
@@ -50,13 +65,28 @@ export default function SignIn({ onSignedIn }) {
           />
         </div>
       </label>
+      <label className="si-field">
+        <span>Mobile number</span>
+        <div className="si-input">
+          <span className="si-prefix">+91</span>
+          <input
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            placeholder="10-digit mobile"
+            maxLength={14}
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+        </div>
+      </label>
       {error && (
         <p className="si-err" role="alert">
           <Icon name="alert" size={15} /> {error}
         </p>
       )}
       <button type="submit" className="btn btn-primary si-btn">
-        Open the analyser <Icon name="arrow" size={18} />
+        {cta} <Icon name="arrow" size={18} />
       </button>
     </form>
   )

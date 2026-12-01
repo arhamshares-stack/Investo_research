@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useUser } from '../auth.js'
-import SignIn from './SignIn.jsx'
+import LoginModal from './LoginModal.jsx'
 import Icon from './Icon.jsx'
 
 const goAnalyser = () => {
@@ -20,12 +20,7 @@ export default function PortfolioCta() {
     return () => clearTimeout(t)
   }, [])
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+  const close = useCallback(() => setOpen(false), [])
 
   return (
     <>
@@ -44,39 +39,24 @@ export default function PortfolioCta() {
         <Icon name="arrow" size={16} className="pcta-arrow" />
       </button>
 
-      {open && (
-        <div className="lm" role="dialog" aria-modal="true" aria-labelledby="lm-title" onClick={() => setOpen(false)}>
-          <div className="lm-box" onClick={(e) => e.stopPropagation()}>
-            <button className="lm-x" onClick={() => setOpen(false)} aria-label="Close">
-              <Icon name="x" size={18} />
-            </button>
-            <div className="lm-top">
-              <span className="lm-badge">
-                <Icon name="chart" size={22} />
-              </span>
-              <h3 id="lm-title">Get your portfolio rating</h3>
-              <p>Compare PMS schemes and AMCs side by side, free.</p>
-              <ul className="lm-stats">
-                <li><b>1,100+</b><span>PMS schemes</span></li>
-                <li><b>5</b><span>side by side</span></li>
-                <li><b>Excel</b><span>report download</span></li>
-              </ul>
-            </div>
-            <div className="lm-body">
-              <p className="lm-step">Sign in with your Gmail to continue</p>
-              <SignIn
-                onSignedIn={() => {
-                  setOpen(false)
-                  goAnalyser()
-                }}
-              />
-              <small className="lm-fine">
-                <Icon name="shield" size={13} /> We only use your name and email to give you access. No spam.
-              </small>
-            </div>
-          </div>
-        </div>
-      )}
+      <LoginModal
+        open={open}
+        onClose={close}
+        icon="chart"
+        title="Get your portfolio rating"
+        subtitle="Compare PMS schemes and AMCs side by side, free."
+        stats={[
+          ['1,100+', 'PMS schemes'],
+          ['5', 'side by side'],
+          ['Excel', 'report download'],
+        ]}
+        source="Portfolio analyser"
+        cta="Open the analyser"
+        onSignedIn={() => {
+          setOpen(false)
+          goAnalyser()
+        }}
+      />
     </>
   )
 }
