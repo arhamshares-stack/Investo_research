@@ -21,48 +21,6 @@ function useWidth() {
   return [ref, w]
 }
 
-/* ── Decorative candlestick trend that draws itself as the section scrolls ── */
-const BG = Array.from({ length: 36 }, (_, i) => ({
-  x: 20 + i * 40,
-  y: 760 - i * 17 + Math.sin(i * 0.8) * 28 + Math.sin(i * 0.31 + 1) * 40,
-}))
-const BG_LINE = BG.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y.toFixed(1)}`).join('')
-const BG_LINE2 = BG.map((p, i) => `${i ? 'L' : 'M'}${p.x},${(p.y + 90 + Math.sin(i * 0.5) * 30).toFixed(1)}`).join('')
-
-function TrendBackdrop() {
-  return (
-    <div className="sc-bg" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="scBgLine" x1="0" x2="1">
-            <stop offset="0" style={{ stopColor: 'var(--royal)' }} />
-            <stop offset="0.6" style={{ stopColor: 'var(--green)' }} />
-            <stop offset="1" style={{ stopColor: 'var(--lime)' }} />
-          </linearGradient>
-        </defs>
-        {[180, 360, 540, 720].map((y) => (
-          <line key={y} x1="0" x2="1440" y1={y} y2={y} className="sc-bg-grid" />
-        ))}
-        {BG.slice(1).map((p, i) => {
-          const prev = BG[i].y
-          const up = p.y < prev
-          const top = Math.min(prev, p.y)
-          const h = Math.max(6, Math.abs(prev - p.y))
-          const wick = 10 + ((i * 7) % 13)
-          return (
-            <g key={p.x} className={`sc-candle ${up ? 'up' : 'down'}`} style={{ '--t': (p.x / 1440).toFixed(3) }}>
-              <line x1={p.x} x2={p.x} y1={top - wick} y2={top + h + wick} />
-              <rect x={p.x - 7} y={top} width="14" height={h} rx="2" />
-            </g>
-          )
-        })}
-        <path d={BG_LINE2} pathLength="1" className="sc-bg-line l2" />
-        <path d={BG_LINE} pathLength="1" className="sc-bg-line l1" stroke="url(#scBgLine)" />
-      </svg>
-    </div>
-  )
-}
-
 /* ── Indicative 1-year price chart ─────────────────────────────────────── */
 const H = 236
 const PAD = { t: 14, r: 64, b: 28, l: 6 }
@@ -333,7 +291,6 @@ export default function Scorecard({ symbol, onPick, onRequest, missed }) {
 
   return (
     <section id="scorecard" className="section section-sky sc-section" ref={sectionRef}>
-      <TrendBackdrop />
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">Stock Score</span>

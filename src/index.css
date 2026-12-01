@@ -336,19 +336,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); line-heigh
 /* Scroll-drawn candlestick backdrop (driven by --p from useScrollProgress) */
 .sc-section { position: relative; overflow: clip; }
 .sc-section > .container { position: relative; z-index: 1; }
-.sc-bg { --draw: clamp(0, var(--p, 0) * 1.55, 1); position: absolute; inset: 0; pointer-events: none; opacity: 0.6; transform: translateY(calc((0.5 - var(--p, 0)) * 90px)); }
-.sc-bg svg { width: 100%; height: 100%; }
-.sc-bg-grid { stroke: var(--brand-ink); stroke-opacity: 0.08; stroke-dasharray: 6 10; }
-.sc-bg-line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); }
-.sc-bg-line.l1 { stroke-width: 3; opacity: 0.6; }
-.sc-bg-line.l2 { stroke: var(--brand-ink); stroke-width: 1.5; opacity: 0.18; }
-.sc-candle { opacity: clamp(0, (var(--draw) - var(--t)) * 14, 1); transform-box: fill-box; transform-origin: center; transform: scaleY(clamp(0.2, (var(--draw) - var(--t)) * 10, 1)); }
-.sc-candle line { stroke-width: 1.5; }
-.sc-candle.up rect { fill: var(--green); fill-opacity: 0.22; }
-.sc-candle.up line { stroke: var(--green); stroke-opacity: 0.3; }
-.sc-candle.down rect { fill: var(--low); fill-opacity: 0.18; }
-.sc-candle.down line { stroke: var(--low); stroke-opacity: 0.26; }
-:root[data-theme='dark'] .sc-bg { opacity: 0.9; }
 
 /* Stock report card */
 .rp { margin-top: 44px; padding: 28px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-lg); animation: rise 0.5s var(--ease) both; }
