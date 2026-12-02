@@ -19,17 +19,6 @@ export default function ComingSoon() {
           <span>Our platform is almost here.</span>
         </h1>
 
-        <p className="cs-text">
-          Arham Quant brings years of hands-on market experience online: data-backed stock scores, PMS fund
-          comparisons and portfolio reviews, built on the same research process we use every day.
-        </p>
-
-        <ul className="cs-pillars">
-          <li>Stock Scores</li>
-          <li>PMS Analyser</li>
-          <li>Portfolio Reviews</li>
-        </ul>
-
         <div className="cs-line" />
         <small className="cs-foot">Research &middot; Clarity &middot; Conviction</small>
       </section>
