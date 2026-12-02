@@ -27,7 +27,7 @@
 .cs-content {
   position: relative;
   width: 100%;
-  max-width: 760px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -59,8 +59,8 @@
 .cs .cs-title {
   margin: 0;
   color: #ffffff;
-  font-size: clamp(34px, 6.5vw, 64px);
-  line-height: 1.12;
+  font-size: clamp(24px, 5.2vw, 60px);
+  line-height: 1.15;
   letter-spacing: -1.5px;
   font-weight: 700;
   text-align: center;
@@ -68,6 +68,7 @@
 
 .cs .cs-title span {
   display: block;
+  white-space: nowrap;
   background: linear-gradient(90deg, #7cc55a, #b5d93a);
   -webkit-background-clip: text;
   background-clip: text;
@@ -97,4 +98,5 @@
 @media (max-width: 600px) {
   .cs-logo { width: 240px; margin-bottom: 36px; }
   .cs .cs-title { letter-spacing: -0.5px; }
+  .cs .cs-title span { white-space: normal; }
 }
