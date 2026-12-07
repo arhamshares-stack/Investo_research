@@ -23,8 +23,8 @@ export default function Hero() {
             with the numbers, the reasoning and the risks laid out clearly.
           </p>
           <div className="hero-actions">
-            <a href="#services" className="btn btn-primary">
-              Explore strategies <Icon name="arrow" size={18} />
+            <a href="#/products" className="btn btn-primary">
+              Explore products <Icon name="arrow" size={18} />
             </a>
             <a href="#approach" className="btn btn-ghost">
               How we research

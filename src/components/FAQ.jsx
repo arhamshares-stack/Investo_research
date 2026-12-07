@@ -3,8 +3,10 @@ import { FAQS } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 
+// Compact two-pane FAQ: questions on the left, the selected answer on the right.
 export default function FAQ() {
   const [open, setOpen] = useState(0)
+  const f = FAQS[open]
   return (
     <section id="faq" className="section">
       <div className="container">
@@ -13,31 +15,29 @@ export default function FAQ() {
           <h2>Frequently asked questions</h2>
           <p>Still unsure? <a href="#contact" className="link">Ask us directly</a>. Our team is happy to help.</p>
         </Reveal>
-        <div className="faq-list">
-          {FAQS.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <Reveal key={f.q} delay={i * 60} className={`faq card ${isOpen ? 'is-open' : ''}`}>
-                <button
-                  className="faq-q"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-${i}`}
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                >
-                  <span>{f.q}</span>
-                  <span className="faq-icon">
-                    <Icon name="plus" size={18} />
-                  </span>
-                </button>
-                <div id={`faq-${i}`} className="faq-a" role="region">
-                  <div>
-                    <p>{f.a}</p>
-                  </div>
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
+        <Reveal className="faq2 card">
+          <div className="faq2-list" role="tablist" aria-label="Questions">
+            {FAQS.map((x, i) => (
+              <button
+                key={x.q}
+                role="tab"
+                id={`faq-tab-${i}`}
+                aria-selected={open === i}
+                aria-controls="faq-panel"
+                className={`faq2-q ${open === i ? 'is-open' : ''}`}
+                onClick={() => setOpen(i)}
+              >
+                <span>{x.q}</span>
+                <Icon name="arrow" size={16} />
+              </button>
+            ))}
+          </div>
+          <div className="faq2-a" id="faq-panel" role="tabpanel" aria-labelledby={`faq-tab-${open}`}>
+            <span className="faq2-n">{String(open + 1).padStart(2, '0')}</span>
+            <h3>{f.q}</h3>
+            <p key={open}>{f.a}</p>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

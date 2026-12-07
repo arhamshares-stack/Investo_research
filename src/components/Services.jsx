@@ -28,13 +28,13 @@ function ServiceCard({ s, i, onEnquire }) {
   )
 }
 
-export default function Services({ onEnquire }) {
+export default function Services({ onEnquire, page = false }) {
   return (
-    <section id="services" className="section section-soft">
+    <section id="services" className={`section section-soft ${page ? 'products-page' : ''}`}>
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">Our Services</span>
-          <h2>Three research strategies, one discipline</h2>
+          <span className="eyebrow">Our Products</span>
+          {page ? <h1>Three research strategies, one discipline</h1> : <h2>Three research strategies, one discipline</h2>}
           <p>
             Long-term stock SIP, growth stocks or sector ETFs. We provide the research; you invest through your own
             broker and demat account.

@@ -26,6 +26,12 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useScrollSpy(IDS)
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
   const [theme, toggleTheme] = useTheme()
   const dark = theme === 'dark'
 
@@ -45,7 +51,7 @@ export default function Header() {
             <a
               key={n.id}
               href={`#${n.id}`}
-              className={active === n.id ? 'is-active' : ''}
+              className={active === n.id || (n.id.startsWith('/') && hash === `#${n.id}`) ? 'is-active' : ''}
               onClick={() => setOpen(false)}
             >
               {n.label}

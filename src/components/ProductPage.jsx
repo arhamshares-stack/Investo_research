@@ -20,8 +20,8 @@ export default function ProductPage({ id, onEnquire }) {
     <div className={`product tone-${s.color}`}>
       <section className="product-hero">
         <div className="container">
-          <a href="#services" className="product-back">
-            ← All services
+          <a href="#/products" className="product-back">
+            ← All products
           </a>
           <span className="pill">{s.tag}</span>
           <h1>{s.name}</h1>

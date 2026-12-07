@@ -19,14 +19,40 @@ export const FIRM = {
 
 export const NAV = [
   { id: 'approach', label: 'Approach' },
-  { id: 'services', label: 'Strategies' },
-  { id: 'scorecard', label: 'Stock Score' },
+  { id: 'research', label: 'How We Research' },
+  { id: '/products', label: 'Products' },
+  // { id: 'scorecard', label: 'Stock Score' }, // Stock Score hidden for now — re-enable with <Scorecard /> in App.jsx
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ]
 
-// How we research: a data-first pipeline, shown in the "Approach" section.
+// The research journey, shown as cards in the "Approach" section.
 export const APPROACH = [
+  {
+    icon: 'filter',
+    title: 'Define & scan',
+    text: 'Establish the investible universe and apply quantitative filters to focus on companies worth studying.',
+  },
+  {
+    icon: 'chart',
+    title: 'Quantitative research',
+    text: 'Measure FORT indicators to compare, filter and shortlist companies on evidence, not narratives.',
+  },
+  {
+    icon: 'search',
+    title: 'Qualitative research',
+    text: 'Investigate the business, test assumptions and challenge the numbers before forming a view.',
+  },
+  {
+    icon: 'scale',
+    title: 'Investment view',
+    text: 'Bring evidence, valuation, risks and conviction together into a considered investment view.',
+  },
+]
+
+// Previous Approach content (Screen / Score / Research / Monitor), kept for future use.
+/*
+export const APPROACH_OLD = [
   {
     icon: 'filter',
     title: 'Screen',
@@ -47,6 +73,50 @@ export const APPROACH = [
     title: 'Monitor',
     text: 'Scores are refreshed as results and prices change, with pre-defined review and exit rules for every idea.',
   },
+]
+*/
+
+// The FORT framework, shown in the "How We Research" section.
+export const FORT = [
+  {
+    letter: 'F',
+    name: 'Fundamentals',
+    sub: 'Strength and quality of the business',
+    q: 'Is the business financially sound, fundamentally strong and backed by credible ownership?',
+    quant: { label: 'Ratios & indicators', items: ['ROCE, ROE and operating margins', 'Revenue / PAT growth and cash-flow conversion', 'Debt-to-equity and interest coverage', 'Promoter holding, pledge and ownership changes'] },
+    qual: { label: 'Analyst assessment', items: ['Business model, competitive strength and industry position', 'Management credibility, governance and capital allocation', 'Sustainability of profitability and quality of ownership'] },
+  },
+  {
+    letter: 'O',
+    name: 'Outlook',
+    sub: 'Growth visibility and durability',
+    q: 'Can the company sustain growth, and are future expectations supported by business performance?',
+    quant: { label: 'Growth & expectations', items: ['3–5 year revenue, EBITDA / operating margin and PAT growth (CAGR)', 'Latest quarterly / annual growth and margin trend', 'Growth consistency and earnings volatility', 'Forward P/E, PEG and earnings estimate revisions'] },
+    qual: { label: 'Durability & market view', items: ['Drivers and sustainability of historical growth', 'Longevity of the growth runway and competitive durability', 'Recent results versus management commentary and expectations', 'Market sentiment and credibility of future earnings expectations'] },
+  },
+  {
+    letter: 'R',
+    name: 'Risk',
+    sub: 'Price and valuation risk',
+    q: "Does the current market price adequately reflect the company's fundamentals and growth prospects?",
+    quant: { label: 'Price & valuation risk measures', items: ['Beta and standard deviation (price volatility)', 'Maximum drawdown and downside deviation', 'Sharpe ratio / Sortino ratio', 'P/E, P/B and EV/EBITDA versus history and peers', 'PEG and valuation-implied growth expectations'] },
+    qual: { label: 'Risk interpretation', items: ['Whether market expectations are already priced in', 'Valuation comfort relative to growth quality and durability', 'Potential for multiple compression and downside', 'Margin of safety at the prevailing price'] },
+    note: 'Business, financial and governance risks are assessed under Fundamentals.',
+  },
+  {
+    letter: 'T',
+    name: 'Trend / Trigger',
+    sub: 'What may change the investment case?',
+    q: 'Are momentum and identifiable catalysts supporting the opportunity?',
+    quant: { label: 'Track the signals', items: ['Price trend and relative strength', 'Earnings revisions and estimate momentum', 'Volume and delivery trends', 'Institutional ownership changes', 'Sector and industry performance'] },
+    qual: { label: 'Understand the catalysts', items: ['New orders, contracts and customer wins', 'Capacity commissioning and ramp-up', 'Product launches and strategic initiatives', 'Regulatory changes and policy developments', 'Industry events and business inflection points'] },
+  },
+]
+
+export const FORT_WHY = [
+  { title: 'Less room for blind spots', text: 'A common checklist prompts analysts to examine all four dimensions instead of focusing on only the most exciting part of a story.' },
+  { title: 'Consistency across analysts', text: 'Shared questions and evaluation lenses create a more comparable, repeatable research process across team members.' },
+  { title: 'Discipline over narratives', text: 'FORT brings the analysis back to business fundamentals, evidence, valuation and risk, especially when sentiment is intense.' },
 ]
 
 // The three research products. Each has its own page at #/product/<id>.
@@ -198,8 +268,9 @@ export const FAQS = [
     q: 'How do I raise a complaint?',
     a: 'Contact our grievance officer first. If unresolved, escalate on SEBI SCORES and then the SMART ODR portal.',
   },
-  {
+  // Stock Score FAQ hidden while the Stock Score section is disabled.
+  /* {
     q: 'How is the Stock Score calculated?',
     a: 'Each stock is scored from 0 to 100 on five factors (quality, growth, valuation, financial strength and momentum) using reported financials and price data. The overall score is a weighted average. It is a research screen, not a buy or sell recommendation.',
-  },
+  }, */
 ]

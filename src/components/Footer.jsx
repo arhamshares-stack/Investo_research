@@ -16,7 +16,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="footer-col">
-            <h4>Services</h4>
+            <h4>Products</h4>
             {SERVICES.map((s) => (
               <a key={s.id} href={`#/product/${s.id}`}>
                 {s.name}
@@ -30,7 +30,7 @@ export default function Footer() {
                 {n.label}
               </a>
             ))}
-            <a href="#grievances">Complaints</a>
+            {/* <a href="#grievances">Complaints</a> — grievance section hidden for now */}
           </div>
         </div>
 
