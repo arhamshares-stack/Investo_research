@@ -19,7 +19,7 @@ function resolve(keys) {
   return 'all'
 }
 
-/* Product Matcher Quiz (#/matcher): three questions → a product or a combination. */
+/* Find Your Perfect Product (#/matcher): three questions → a product or a combination. */
 export default function Matcher({ onEnquire }) {
   const [answers, setAnswers] = useState({})
   const resultRef = useRef(null)
@@ -31,7 +31,7 @@ export default function Matcher({ onEnquire }) {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = `Product Matcher Quiz · ${FIRM.brand}`
+    document.title = `Find Your Perfect Product · ${FIRM.brand}`
     return () => {
       document.title = `${FIRM.brand} | ${FIRM.tagline}`
     }
@@ -49,8 +49,8 @@ export default function Matcher({ onEnquire }) {
       <section className="band band-white page-head">
         <div className="container">
           <Reveal>
-            <p className="mono kicker-gold">Arham Quant · 3-Step Product Alignment</p>
-            <h1 className="h1">Product Matcher Quiz</h1>
+            <p className="mono kicker-gold">Arham Quant · 3-Step Product Finder</p>
+            <h1 className="h1">Find Your Perfect Product</h1>
             <p className="lead">
               Answer three questions to discover which Arham Quant research product—or combination of products—may align
               with your preferred investment style and portfolio objectives.

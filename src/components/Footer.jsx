@@ -30,7 +30,7 @@ export default function Footer() {
             <div className="footer-links">
               <div>
                 <h4 className="mono">{PRODUCTS.label}</h4>
-                {PRODUCTS.items.map((it) => (
+                {PRODUCTS.items.flatMap((it) => it.children || [it]).map((it) => (
                   <a key={it.href} href={it.href}>
                     {it.label}
                   </a>

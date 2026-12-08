@@ -25,12 +25,17 @@ export const NAV = [
     id: 'products',
     label: 'Products',
     items: [
-      { label: 'SANKALP', desc: 'Monthly stock recommendation focused on long-term compounding', href: '#/product/sankalp' },
-      { label: 'EDGE', desc: 'Fundamental strength paired with price momentum across up to 15 stocks', href: '#/product/edge' },
-      { label: 'SHIFT', desc: 'Value & contrarian sector allocation through liquid ETFs', href: '#/product/alphashift' },
+      {
+        label: 'Our Products',
+        children: [
+          { label: 'SANKALP', desc: 'One stock each month, for long-term compounding', href: '#/product/sankalp', tone: 'green' },
+          { label: 'EDGE', desc: 'Up to 15 stocks: fundamentals + price momentum', href: '#/product/edge', tone: 'navy' },
+          { label: 'SHIFT', desc: 'Value & contrarian sector allocation through ETFs', href: '#/product/alphashift', tone: 'gold' },
+        ],
+      },
       { label: 'All products explained', desc: 'All three research products on one page, in depth', href: '#/products' },
       { label: 'Product Comparison Matrix', desc: 'Compare SANKALP, EDGE and SHIFT side by side', href: '#/products/compare' },
-      { label: 'Product Matcher Quiz', desc: '3-step alignment across objective, style and portfolio usage', href: '#/matcher' },
+      { label: 'Find Your Perfect Product', desc: 'Answer 3 quick questions to see which product suits you', href: '#/matcher' },
     ],
   },
   {
@@ -270,7 +275,7 @@ export const FIT = [
   { id: 'alphashift', want: 'I want sector-level exposure and value where the crowd is not looking.' },
 ]
 
-// Product Matcher Quiz (#/matcher). Option keys: a product id, or 'combo'.
+// "Find Your Perfect Product" quiz (#/matcher). Option keys: a product id, or 'combo'.
 export const QUIZ = [
   {
     id: 'goal',
@@ -365,7 +370,7 @@ export const FAQS = [
   },
   {
     q: 'Which product is right for me?',
-    a: 'SANKALP suits long-term investors who want one carefully researched stock each month. EDGE suits growth-oriented investors who accept higher risk for a focused portfolio of up to 15 stocks. SHIFT suits those who prefer diversified, sector-level exposure through ETFs with a value and contrarian lens. The Product Matcher Quiz can help you narrow it down.',
+    a: 'SANKALP suits long-term investors who want one carefully researched stock each month. EDGE suits growth-oriented investors who accept higher risk for a focused portfolio of up to 15 stocks. SHIFT suits those who prefer diversified, sector-level exposure through ETFs with a value and contrarian lens. “Find Your Perfect Product” can help you narrow it down.',
   },
   {
     q: 'What is the FORT framework?',

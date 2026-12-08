@@ -23,6 +23,34 @@ export function Logo({ height = 40, light = false }) {
   )
 }
 
+// Dropdown entries. An entry with `children` is a titled group (e.g. "Our Products" → SANKALP, EDGE, SHIFT).
+function MenuItems({ items, hash, onPick }) {
+  return items.map((it) =>
+    it.children ? (
+      <div key={it.label} className="dd-group">
+        <span className="dd-group-h mono">{it.label}</span>
+        <div className="dd-prods">
+          {it.children.map((c) => (
+            <a key={c.href} href={c.href} className={`dd-prod ${hash === c.href ? 'is-current' : ''}`} onClick={onPick}>
+              <b>
+                <i className={`dot dot-${c.tone}`} aria-hidden="true" /> {c.label}
+              </b>
+              <span>{c.desc}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <a key={it.href} href={it.href} className={hash === it.href ? 'is-current' : ''} onClick={onPick}>
+        <b>
+          {it.label} <Icon name="arrow" size={14} />
+        </b>
+        <span>{it.desc}</span>
+      </a>
+    ),
+  )
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false) // mobile menu
   const [menu, setMenu] = useState(null) // open desktop dropdown id
@@ -113,19 +141,7 @@ export default function Header() {
                   </button>
                   <div className="nav-panel">
                     <div className="nav-panel-box">
-                      {n.items.map((it) => (
-                        <a
-                          key={it.href}
-                          href={it.href}
-                          className={hash === it.href ? 'is-current' : ''}
-                          onClick={close}
-                        >
-                          <b>
-                            {it.label} <Icon name="arrow" size={14} />
-                          </b>
-                          <span>{it.desc}</span>
-                        </a>
-                      ))}
+                      <MenuItems items={n.items} hash={hash} onPick={close} />
                     </div>
                   </div>
                 </div>
@@ -177,12 +193,7 @@ export default function Header() {
               n.items ? (
                 <div key={n.id} className="m-group">
                   <span className="m-group-h">{n.label}</span>
-                  {n.items.map((it) => (
-                    <a key={it.href} href={it.href} onClick={close}>
-                      <b>{it.label}</b>
-                      <span>{it.desc}</span>
-                    </a>
-                  ))}
+                  <MenuItems items={n.items} hash={hash} onPick={close} />
                 </div>
               ) : (
                 <a key={n.id} href={n.href} className="m-group m-single" onClick={close}>

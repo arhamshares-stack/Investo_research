@@ -23,11 +23,14 @@ function RiskMeter({ level, label }) {
   )
 }
 
-function ProductBlock({ s, i, onEnquire }) {
+/* One product: its card stays put on the left while the explanation scrolls past on the right.
+   Used on the Products page and, with `detail`, as the main block of each product's own page. */
+export function ProductBlock({ s, i, onEnquire, detail = false }) {
   // "#contact" is a homepage section: the router opens the homepage at the enquiry desk.
   const enquire = () => onEnquire(s.name)
+  const Name = detail ? 'h1' : 'h2'
   return (
-    <section id={`pp-${s.id}`} className={`pp-prod tone-${s.color} ${i % 2 ? 'is-flip' : ''}`}>
+    <section id={`pp-${s.id}`} className={`pp-prod tone-${s.color} ${i % 2 && !detail ? 'is-flip' : ''} ${detail ? 'is-detail' : ''}`}>
       <div className="container pp-prod-grid">
         <Reveal className="pp-id">
           <span className="pp-id-n" aria-hidden="true">
@@ -37,7 +40,7 @@ function ProductBlock({ s, i, onEnquire }) {
             <Icon name={s.icon} size={26} />
           </span>
           <span className="pp-id-kind">{s.kind}</span>
-          <h2>{s.name}</h2>
+          <Name>{s.name}</Name>
           <p className="pp-id-quote">“{s.short}”</p>
           <dl className="pp-id-facts">
             <div>
@@ -48,6 +51,12 @@ function ProductBlock({ s, i, onEnquire }) {
               <dt>Structure</dt>
               <dd>{s.structure}</dd>
             </div>
+            {detail && (
+              <div>
+                <dt>Approach</dt>
+                <dd>{s.approach}</dd>
+              </div>
+            )}
             <div>
               <dt>Risk</dt>
               <dd>
@@ -55,6 +64,16 @@ function ProductBlock({ s, i, onEnquire }) {
               </dd>
             </div>
           </dl>
+          {detail && (
+            <div className="pp-id-cta">
+              <a href="#contact" className="btn btn-primary" onClick={enquire}>
+                Enquire About {s.name} <Icon name="arrow" size={16} />
+              </a>
+              <a href="#/products/compare" className="link">
+                <Icon name="table" size={14} /> Compare in Matrix
+              </a>
+            </div>
+          )}
         </Reveal>
 
         <div className="pp-body">
@@ -73,13 +92,13 @@ function ProductBlock({ s, i, onEnquire }) {
               <Icon name="user" size={18} />
             </span>
             <div>
-              <b>Who it is for</b>
+              <b>{detail ? s.roleLabel : 'Who it is for'}</b>
               <p>{s.role}</p>
             </div>
           </Reveal>
 
           <Reveal>
-            <h4 className="pp-sub">Key highlights</h4>
+            <h4 className="pp-sub">{detail ? s.featuresLabel : 'Key highlights'}</h4>
             <ul className="pp-hl">
               {s.features.map((f) => (
                 <li key={f}>
@@ -102,14 +121,24 @@ function ProductBlock({ s, i, onEnquire }) {
             </ol>
           </Reveal>
 
-          <Reveal className="pp-actions">
-            <a href={`#/product/${s.id}`} className="btn btn-primary btn-sm">
-              Full {s.name} details <Icon name="arrow" size={16} />
-            </a>
-            <a href="#contact" className="link" onClick={enquire}>
-              Enquire about {s.name} <Icon name="arrow" size={14} />
-            </a>
-          </Reveal>
+          {detail ? (
+            <Reveal className="pp-cov">
+              {s.coverage.map((c) => (
+                <span key={c} className="mono">
+                  {c}
+                </span>
+              ))}
+            </Reveal>
+          ) : (
+            <Reveal className="pp-actions">
+              <a href={`#/product/${s.id}`} className="btn btn-primary btn-sm">
+                Full {s.name} details <Icon name="arrow" size={16} />
+              </a>
+              <a href="#contact" className="link" onClick={enquire}>
+                Enquire about {s.name} <Icon name="arrow" size={14} />
+              </a>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>
@@ -229,7 +258,7 @@ export default function Products({ onEnquire, compare = false }) {
               <Icon name="table" size={14} /> Product Comparison Matrix
             </a>
             <a href="#/matcher" className="chip-link is-gold">
-              <Icon name="gauge" size={14} /> Product Matcher Quiz
+              <Icon name="gauge" size={14} /> Find Your Perfect Product
             </a>
           </div>
         </div>
@@ -285,9 +314,9 @@ export default function Products({ onEnquire, compare = false }) {
 
       <UpNext
         label="Up Next · Research Products"
-        title="Product Matcher Quiz"
+        title="Find Your Perfect Product"
         text="Answer three quick questions to discover which Arham Quant research product—or combination of products—aligns with your preferred investment style."
-        cta="Open Product Matcher Quiz"
+        cta="Find Your Perfect Product"
         href="#/matcher"
         items={[
           { title: 'Portfolio Objectives', text: 'Long-term compounding, growth momentum, contrarian themes, or a blend.', href: '#/matcher', tone: 'green' },

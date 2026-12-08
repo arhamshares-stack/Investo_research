@@ -1,48 +1,110 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DISCIPLINE, FORT } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 
-function FortCard({ f, style }) {
+// Sticky stacking: card i sticks this far from the top of the window.
+const STICK_TOP = 100
+const STEP = 22
+const stickAt = (i) => STICK_TOP + i * STEP
+
+function FortCard({ f, i, cardRef, style }) {
   return (
-    <article id={f.id} className={`fort-card fc-${f.tone}`} style={style}>
-      <h3 aria-label={`${f.pre}${f.letter}${f.post}`}>
-        {f.pre}
-        <span className="fc-letter">{f.letter}</span>
-        {f.post}
-      </h3>
-      <p className="fc-ex">
-        <strong>What it examines:</strong> {f.examines}
-      </p>
-      <div className="fc-cols">
-        <div className="fc-box">
-          <p className="mono fc-lab is-quant">Quantitative indicators may include</p>
-          <ul>
-            {f.quant.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+    <article ref={cardRef} id={f.id} className={`fort-card fc-${f.tone}`} style={style}>
+      <header className="fc-head">
+        <span className="fc-tile" aria-hidden="true">
+          {f.letter}
+        </span>
+        <div className="fc-title">
+          <h3 aria-label={`${f.pre}${f.letter}${f.post}`}>
+            {f.pre}
+            <span className="fc-letter">{f.letter}</span>
+            {f.post}
+          </h3>
+          <p className="fc-ex">
+            <strong>What it examines:</strong> {f.examines}
+          </p>
         </div>
-        <div className="fc-box">
-          <p className="mono fc-lab is-qual">Qualitative assessment may include</p>
-          <ul className="is-qual">
-            {f.qual.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+        <span className="mono fc-idx">
+          0{i + 1} <span>/ 0{FORT.length}</span>
+        </span>
+      </header>
+      <div className="fc-body">
+        <div className="fc-cols">
+          <div className="fc-box">
+            <p className="mono fc-lab is-quant">
+              <Icon name="chart" size={14} /> Quantitative indicators may include
+            </p>
+            <ul>
+              {f.quant.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="fc-box">
+            <p className="mono fc-lab is-qual">
+              <Icon name="search" size={14} /> Qualitative assessment may include
+            </p>
+            <ul className="is-qual">
+              {f.qual.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
         </div>
+        <p className="fc-core">
+          <strong>Core question</strong>
+          {f.core}
+        </p>
       </div>
-      <p className="fc-core">
-        <strong>Core question:</strong> {f.core}
-      </p>
     </article>
   )
 }
 
-// "FORT Framework": sticky intro on the left, cards that stack on scroll on the right.
+// "FORT Framework": sticky intro and pillar index on the left, a deck of cards that stack on scroll on the right.
 export default function Research() {
-  const [tab, setTab] = useState(0)
+  const [tab, setTab] = useState(0) // mobile switcher
+  const [active, setActive] = useState(0) // desktop: card currently on top
+  const cards = useRef([])
+  const marks = useRef([])
   const next = (tab + 1) % FORT.length
+
+  // As each card slides over the previous one, the covered card eases back (scale + fade) like a deck.
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const els = cards.current.filter(Boolean)
+      if (!els.length || els[0].offsetParent === null) return // hidden on small screens
+      let top = 0
+      els.forEach((el, i) => {
+        const nextEl = els[i + 1]
+        let p = 0
+        if (nextEl) {
+          const r = el.getBoundingClientRect()
+          const n = nextEl.getBoundingClientRect()
+          p = Math.min(1, Math.max(0, (r.bottom - n.top) / (r.height - STEP)))
+        }
+        el.style.setProperty('--p', p.toFixed(3))
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.45) top = i
+      })
+      setActive(top)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  const goTo = (i) => marks.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
   return (
     <section id="fort" className="band band-soft fort">
       <div className="container fort-grid">
@@ -56,8 +118,32 @@ export default function Research() {
               FORT brings structure to our research by connecting financial evidence, business context, market
               conditions, and emerging opportunities into a disciplined investment view.
             </p>
-            <p className="fort-note">Note: Indicators and questions may vary by sector, business model, and stage of the cycle.</p>
           </Reveal>
+          <Reveal as="ol" delay={80} className="fort-index" aria-label="FORT pillars">
+            {FORT.map((f, i) => (
+              <li key={f.id}>
+                <button
+                  type="button"
+                  className={`fi-${f.tone} ${active === i ? 'is-on' : ''}`}
+                  aria-current={active === i ? 'step' : undefined}
+                  onClick={() => goTo(i)}
+                >
+                  <span className="fi-tile">{f.letter}</span>
+                  <span className="fi-txt">
+                    <b>
+                      {f.pre}
+                      {f.letter}
+                      {f.post}
+                    </b>
+                    <small>{f.examines}</small>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </Reveal>
+          <p className="fort-note">
+            Note: Indicators and questions may vary by sector, business model, and stage of the cycle.
+          </p>
         </div>
 
         {/* Mobile and tablet: one pillar at a time */}
@@ -77,7 +163,7 @@ export default function Research() {
               </button>
             ))}
           </div>
-          <FortCard key={FORT[tab].id} f={FORT[tab]} />
+          <FortCard key={FORT[tab].id} f={FORT[tab]} i={tab} />
           <button type="button" className="fort-next" onClick={() => setTab(next)}>
             <span className="mono">
               {tab + 1} / {FORT.length}
@@ -88,10 +174,23 @@ export default function Research() {
           </button>
         </div>
 
-        {/* Desktop: sticky stacking cards */}
+        {/* Desktop: sticky stacking deck */}
         <div className="fort-stack">
           {FORT.map((f, i) => (
-            <FortCard key={f.id} f={f} style={{ '--i': i, zIndex: i + 1 }} />
+            <div key={f.id} className="fort-slot">
+              <span
+                ref={(el) => (marks.current[i] = el)}
+                className="fort-mark"
+                style={{ scrollMarginTop: stickAt(i) }}
+                aria-hidden="true"
+              />
+              <FortCard
+                f={f}
+                i={i}
+                cardRef={(el) => (cards.current[i] = el)}
+                style={{ top: stickAt(i), zIndex: i + 1 }}
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -115,7 +214,9 @@ export function Discipline() {
               connects both through a consistent set of questions—supporting analyst judgement without replacing it or
               automatically determining an investment decision.
             </p>
-            <p className="navy-quote">Markets and narratives will change. The discipline behind our research should not.</p>
+            <p className="navy-quote">
+              Markets and narratives will change. The discipline behind our research should not.
+            </p>
           </div>
         </Reveal>
 
