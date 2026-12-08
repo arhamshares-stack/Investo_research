@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
-import { FIRM, NAV } from '../data.js'
+import { useEffect, useRef, useState } from 'react'
+import { FIRM, GOVERNANCE_IDS, NAV } from '../data.js'
 import { useScrollSpy, useTheme } from '../hooks.jsx'
 import logo from '../assets/arham-quant-logo.png'
 import logoWhite from '../assets/arham-quant-logo-white.png'
 import Icon from './Icon.jsx'
 
-const IDS = NAV.map((n) => n.id)
+// Homepage sections watched by the scroll-spy (decides Home vs Governance highlight).
+const SPY_IDS = ['home', 'how-we-research', 'research-process', 'fort', 'discipline', 'deliverables', ...GOVERNANCE_IDS]
 // Source images are 1015 × 160.
 const RATIO = 1015 / 160
 
@@ -23,26 +24,38 @@ export function Logo({ height = 40, light = false }) {
 }
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false) // mobile menu
+  const [menu, setMenu] = useState(null) // open desktop dropdown id
   const [scrolled, setScrolled] = useState(false)
+  const navRef = useRef(null)
   // `visit` counts page switches, so each return to the homepage starts with a fresh scroll-spy.
   const [{ hash, visit }, setNav] = useState({ hash: window.location.hash, visit: 0 })
   useEffect(() => {
-    const onHash = () =>
+    const onHash = () => {
+      setOpen(false)
+      setMenu(null)
       setNav((n) => {
         const h = window.location.hash
         const switched = n.hash.startsWith('#/') || h.startsWith('#/') ? n.hash !== h : false
         return { hash: h, visit: n.visit + (switched ? 1 : 0) }
       })
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
-  // "#/..." hashes are separate pages (products, a product, the analyser); anything else is the homepage.
+
+  // "#/..." hashes are separate pages; anything else is the homepage.
   const route = hash.startsWith('#/') ? hash.slice(1) : ''
-  const spied = useScrollSpy(IDS, route || `home-${visit}`)
-  // On a separate page only its own tab is highlighted, never a homepage section.
-  const isActive = (id) =>
-    route ? id.startsWith('/') && (route === id || route.startsWith(`${id.replace(/s$/, '')}/`)) : spied === id
+  const spied = useScrollSpy(SPY_IDS, route || `home-${visit}`)
+  // Exactly one tab is highlighted: Products on any product page, otherwise Home or Governance by scroll position.
+  const activeId = route
+    ? /^\/(product|matcher)/.test(route)
+      ? 'products'
+      : ''
+    : GOVERNANCE_IDS.includes(spied)
+      ? 'governance'
+      : 'home'
+
   const [theme, toggleTheme] = useTheme()
   const dark = theme === 'dark'
 
@@ -53,44 +66,136 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Close an open dropdown on outside click or Escape.
+  useEffect(() => {
+    if (!menu) return
+    const onDown = (e) => navRef.current && !navRef.current.contains(e.target) && setMenu(null)
+    const onKey = (e) => e.key === 'Escape' && setMenu(null)
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menu])
+
+  // Lock page scroll while the mobile menu is open.
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  const close = () => {
+    setOpen(false)
+    setMenu(null)
+  }
+
   return (
-    <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="container header-inner">
-        <Logo light={dark} />
-        <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
-          {NAV.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              className={isActive(n.id) ? 'is-active' : ''}
-              aria-current={isActive(n.id) ? 'page' : undefined}
-              onClick={() => setOpen(false)}
+    <>
+      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="container header-inner">
+          <Logo light={dark} />
+
+          <nav ref={navRef} className="nav" aria-label="Main">
+            {NAV.map((n) =>
+              n.items ? (
+                <div key={n.id} className={`nav-dd ${menu === n.id ? 'is-open' : ''}`}>
+                  <button
+                    type="button"
+                    className={`nav-link ${activeId === n.id ? 'is-active' : ''}`}
+                    aria-expanded={menu === n.id}
+                    aria-haspopup="true"
+                    onClick={() => setMenu((m) => (m === n.id ? null : n.id))}
+                  >
+                    {n.label} <Icon name="chevron" size={14} className="nav-chev" />
+                  </button>
+                  <div className="nav-panel">
+                    <div className="nav-panel-box">
+                      {n.items.map((it) => (
+                        <a
+                          key={it.href}
+                          href={it.href}
+                          className={hash === it.href ? 'is-current' : ''}
+                          onClick={close}
+                        >
+                          <b>
+                            {it.label} <Icon name="arrow" size={14} />
+                          </b>
+                          <span>{it.desc}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <a
+                  key={n.id}
+                  href={n.href}
+                  className={`nav-link ${activeId === n.id ? 'is-active' : ''}`}
+                  aria-current={activeId === n.id ? 'page' : undefined}
+                  onClick={close}
+                >
+                  {n.label}
+                </a>
+              ),
+            )}
+          </nav>
+
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-tg"
+              onClick={toggleTheme}
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={dark ? 'Light mode' : 'Dark mode'}
             >
-              {n.label}
+              <Icon name={dark ? 'sun' : 'moon'} size={16} />
+            </button>
+            <a href="#contact" className="btn btn-primary btn-sm header-cta" onClick={close}>
+              Make an Enquiry
             </a>
-          ))}
-        </nav>
-        <button
-          type="button"
-          className={`theme-tg ${dark ? 'is-dark' : ''}`}
-          onClick={toggleTheme}
-          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-          aria-pressed={dark}
-          title={dark ? 'Light mode' : 'Dark mode'}
-        >
-          <Icon name="sun" size={14} className="tg-sun" />
-          <Icon name="moon" size={14} className="tg-moon" />
-          <span className="tg-knob">
-            <Icon name={dark ? 'moon' : 'sun'} size={14} />
-          </span>
-        </button>
-        <a href="#contact" className="btn btn-primary btn-sm header-cta">
-          Get in touch
-        </a>
-        <button className="menu-btn" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          <Icon name={open ? 'x' : 'menu'} />
-        </button>
-      </div>
-    </header>
+            <button
+              type="button"
+              className="menu-btn"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <Icon name={open ? 'x' : 'menu'} size={18} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Outside <header>: its backdrop blur would otherwise trap this fixed panel inside the header bar. */}
+      {open && (
+        <div className="m-nav" role="dialog" aria-label="Menu">
+          <div className="m-nav-inner">
+            {NAV.map((n) =>
+              n.items ? (
+                <div key={n.id} className="m-group">
+                  <span className="m-group-h">{n.label}</span>
+                  {n.items.map((it) => (
+                    <a key={it.href} href={it.href} onClick={close}>
+                      <b>{it.label}</b>
+                      <span>{it.desc}</span>
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <a key={n.id} href={n.href} className="m-group m-single" onClick={close}>
+                  {n.label} <Icon name="arrow" size={16} />
+                </a>
+              ),
+            )}
+            <a href="#contact" className="btn btn-primary" onClick={close}>
+              Make an Enquiry <Icon name="arrow" size={16} />
+            </a>
+          </div>
+        </div>
+      )}
+    </>
   )
 }

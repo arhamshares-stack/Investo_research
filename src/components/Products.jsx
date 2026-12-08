@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { COMPARE, FIRM, FIT, SERVICES } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
+import UpNext from './UpNext.jsx'
 
 // In-page jumps scroll without touching the URL hash (the hash drives the page router).
 const jump = (id) => (e) => {
@@ -23,10 +24,8 @@ function RiskMeter({ level, label }) {
 }
 
 function ProductBlock({ s, i, onEnquire }) {
-  const enquire = (e) => {
-    onEnquire(s.name)
-    jump('contact')(e)
-  }
+  // "#contact" is a homepage section: the router opens the homepage at the enquiry desk.
+  const enquire = () => onEnquire(s.name)
   return (
     <section id={`pp-${s.id}`} className={`pp-prod tone-${s.color} ${i % 2 ? 'is-flip' : ''}`}>
       <div className="container pp-prod-grid">
@@ -104,7 +103,7 @@ function ProductBlock({ s, i, onEnquire }) {
           </Reveal>
 
           <Reveal className="pp-actions">
-            <a href={`#/product/${s.id}`} className="btn btn-dark btn-sm">
+            <a href={`#/product/${s.id}`} className="btn btn-primary btn-sm">
               Full {s.name} details <Icon name="arrow" size={16} />
             </a>
             <a href="#contact" className="link" onClick={enquire}>
@@ -184,7 +183,7 @@ function CompareTable() {
 }
 
 /* The Products page (#/products): all three research products explained in depth. */
-export default function Products({ onEnquire }) {
+export default function Products({ onEnquire, compare = false }) {
   useEffect(() => {
     document.title = `Products · ${FIRM.brand}`
     return () => {
@@ -192,20 +191,22 @@ export default function Products({ onEnquire }) {
     }
   }, [])
 
+  // #/products/compare opens this page at the comparison matrix.
+  useEffect(() => {
+    if (!compare) return
+    const t = setTimeout(() => document.getElementById('pp-compare')?.scrollIntoView({ block: 'start' }), 60)
+    return () => clearTimeout(t)
+  }, [compare])
+
   return (
     <div className="pp">
-      <section className="pp-hero">
-        <span className="pp-hero-grid" aria-hidden="true" />
-        <span className="pp-hero-glow g1" aria-hidden="true" />
-        <span className="pp-hero-glow g2" aria-hidden="true" />
+      <section className="pp-hero band band-white page-head">
         <div className="container pp-hero-inner">
-          <span className="pp-kicker">
-            <span className="pill-dot" /> Our research products
-          </span>
-          <h1>
-            Three research products. <span>One discipline.</span>
+          <p className="mono kicker-gold">Arham Quant · Research Products</p>
+          <h1 className="h1">
+            Three research products. <span className="t-green">One discipline.</span>
           </h1>
-          <p>
+          <p className="lead">
             A monthly stock for long-term compounding, a focused growth portfolio, or sector exposure through ETFs.
             Each product follows the same FORT research process. We provide the research; you invest through your own
             broker and demat account.
@@ -223,9 +224,14 @@ export default function Products({ onEnquire }) {
               </a>
             ))}
           </div>
-          <a href="#pp-compare" className="pp-hero-link" onClick={jump('pp-compare')}>
-            Or compare all three side by side <Icon name="arrow" size={14} />
-          </a>
+          <div className="pp-hero-links">
+            <a href="#pp-compare" className="chip-link" onClick={jump('pp-compare')}>
+              <Icon name="table" size={14} /> Product Comparison Matrix
+            </a>
+            <a href="#/matcher" className="chip-link is-gold">
+              <Icon name="gauge" size={14} /> Product Matcher Quiz
+            </a>
+          </div>
         </div>
       </section>
 
@@ -233,23 +239,23 @@ export default function Products({ onEnquire }) {
         <ProductBlock key={s.id} s={s} i={i} onEnquire={onEnquire} />
       ))}
 
-      <section id="pp-compare" className="section pp-compare">
+      <section id="pp-compare" className="band band-soft pp-compare">
         <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Side by side</span>
-            <h2>How the three products compare</h2>
-            <p>The same parameters for each product, so you can see the differences at a glance.</p>
+          <Reveal className="intro">
+            <span className="badge badge-green">Product Comparison Matrix</span>
+            <h2 className="h2">SANKALP vs. EDGE vs. SHIFT.</h2>
+            <p className="lead">The same core parameters for each product, so you can see the differences at a glance.</p>
           </Reveal>
           <CompareTable />
         </div>
       </section>
 
-      <section className="section pp-fit">
+      <section className="band band-white pp-fit">
         <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Finding your fit</span>
-            <h2>Which product sounds like you?</h2>
-            <p>Start from what you want to achieve. Many investors also combine products to blend styles.</p>
+          <Reveal className="intro">
+            <span className="badge badge-gold">Finding your fit</span>
+            <h2 className="h2">Which product sounds like you?</h2>
+            <p className="lead">Start from what you want to achieve. Many investors also combine products to blend styles.</p>
           </Reveal>
           <div className="pp-fit-grid">
             {FIT.map((f, i) => {
@@ -269,13 +275,26 @@ export default function Products({ onEnquire }) {
               )
             })}
           </div>
-          <p className="product-disclaimer">
-            <Icon name="alert" size={16} /> Investments in the securities market are subject to market risks. Returns
+          <p className="disclaimer-line">
+            <Icon name="alert" size={15} /> Investments in the securities market are subject to market risks. Returns
             are not guaranteed. Risk levels are indicative and for comparison only. We provide research only and do not
             manage funds or execute trades. Please read all related documents carefully before investing.
           </p>
         </div>
       </section>
+
+      <UpNext
+        label="Up Next · Research Products"
+        title="Product Matcher Quiz"
+        text="Answer three quick questions to discover which Arham Quant research product—or combination of products—aligns with your preferred investment style."
+        cta="Open Product Matcher Quiz"
+        href="#/matcher"
+        items={[
+          { title: 'Portfolio Objectives', text: 'Long-term compounding, growth momentum, contrarian themes, or a blend.', href: '#/matcher', tone: 'green' },
+          { title: 'Preferred Investment Style', text: 'Fundamental, fundamental + momentum, or thematic & contrarian.', href: '#/matcher', tone: 'navy' },
+          { title: 'Single Products & Combinations', text: 'SANKALP, EDGE, SHIFT, or a multi-product combination.', href: '#/matcher', tone: 'gold' },
+        ]}
+      />
     </div>
   )
 }

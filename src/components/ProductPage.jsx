@@ -2,10 +2,16 @@ import { useEffect } from 'react'
 import { FIRM, SERVICES } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
+import { DeliverableCards } from './Sections.jsx'
+import UpNext from './UpNext.jsx'
+
+const DOT = { green: 'green', teal: 'navy', lime: 'gold' }
 
 /* Dedicated page for one product, shown at #/product/<id>. */
 export default function ProductPage({ id, onEnquire }) {
-  const s = SERVICES.find((x) => x.id === id) || SERVICES[0]
+  const i = Math.max(0, SERVICES.findIndex((x) => x.id === id))
+  const s = SERVICES[i]
+  const nextP = SERVICES[(i + 1) % SERVICES.length]
   const others = SERVICES.filter((x) => x.id !== s.id)
 
   useEffect(() => {
@@ -16,91 +22,147 @@ export default function ProductPage({ id, onEnquire }) {
     }
   }, [s])
 
+  const profile = [
+    ['Risk Profile', s.risk],
+    ['Approach', s.approach],
+    ['Horizon', s.horizon],
+    ...s.stats.map((x) => [x.k, x.v]),
+  ]
+
   return (
-    <div className={`product tone-${s.color}`}>
-      <section className="product-hero">
+    <div className={`pd tone-${s.color}`}>
+      {/* Masthead */}
+      <section className="band band-white pd-head">
         <div className="container">
-          <a href="#/products" className="product-back">
-            ← All products
-          </a>
-          <span className="pill">{s.tag}</span>
-          <h1>{s.name}</h1>
-          <p className="lead">{s.text}</p>
-          <div className="product-stats">
-            {s.stats.map((x) => (
-              <div key={x.v}>
-                <strong>{x.k}</strong>
-                <span>{x.v}</span>
+          <div className="pd-bar">
+            <div className="seg" role="tablist" aria-label="Products">
+              {SERVICES.map((x) => (
+                <a key={x.id} href={`#/product/${x.id}`} className={x.id === s.id ? 'is-on' : ''} aria-current={x.id === s.id ? 'page' : undefined}>
+                  {x.name}
+                </a>
+              ))}
+            </div>
+            <div className="pd-links">
+              <a href="#/products/compare">
+                <Icon name="table" size={14} /> Comparison Matrix
+              </a>
+              <span aria-hidden="true">/</span>
+              <a href="#/matcher">
+                <Icon name="gauge" size={14} /> Matcher Quiz
+              </a>
+            </div>
+          </div>
+
+          <div className="pd-hero">
+            <Reveal>
+              <p className="mono pd-eyebrow">Arham Quant · Research Product {s.number}</p>
+              <h1>{s.name}</h1>
+              <p className="pd-tagline">{s.short}</p>
+              <p className="lead">{s.subtitle}</p>
+              <div className="pd-actions">
+                <a href="#contact" className="btn btn-primary" onClick={() => onEnquire(s.name)}>
+                  Enquire About {s.name} <Icon name="arrow" size={16} />
+                </a>
+                <a href="#/products/compare" className="btn btn-outline">
+                  Compare in Matrix <Icon name="table" size={15} />
+                </a>
               </div>
-            ))}
+            </Reveal>
+            <Reveal delay={80} className="ledger">
+              <p className="mono ledger-h">Product Profile</p>
+              <dl>
+                {profile.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="mono">{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container product-grid">
-          <Reveal className="product-about">
-            <span className="eyebrow">About the strategy</span>
-            <h2>How {s.name} works</h2>
+      {/* Overview */}
+      <section className="band band-soft">
+        <div className="container pd-over">
+          <Reveal className="pd-over-l">
+            <p className="mono pd-eyebrow">Product Overview</p>
+            <h2 className="h3">{s.tag}</h2>
             {s.about.map((p) => (
-              <p key={p.slice(0, 20)}>{p}</p>
+              <p key={p.slice(0, 24)} className="body">
+                {p}
+              </p>
             ))}
+            <div className="pd-role">
+              <p className="mono">{s.roleLabel}</p>
+              <p>{s.role}</p>
+            </div>
           </Reveal>
-          <Reveal delay={100} className="product-side card">
-            <h3>Key features</h3>
-            <ul className="check-list">
+          <Reveal delay={80} className="pd-hl">
+            <p className="mono">{s.featuresLabel}</p>
+            <ul>
               {s.features.map((f) => (
                 <li key={f}>
-                  <Icon name="check" size={16} /> {f}
+                  <Icon name="checkCircle" size={17} /> <span>{f}</span>
                 </li>
               ))}
             </ul>
-            <a href="#contact" className="btn btn-primary" onClick={() => onEnquire(s.name)}>
-              Enquire about {s.name} <Icon name="arrow" size={16} />
-            </a>
           </Reveal>
         </div>
       </section>
 
-      <section className="section section-soft">
+      {/* Research sequence */}
+      <section className="band band-white">
         <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">The process</span>
-            <h2>Four steps, every time</h2>
+          <Reveal className="pd-sec-head">
+            <div>
+              <p className="mono pd-eyebrow">Research Sequence</p>
+              <h2 className="h3">How {s.name} Is Constructed &amp; Reviewed</h2>
+            </div>
+            <p className="mono pd-cov">{s.coverage.join(' · ')}</p>
           </Reveal>
-          <ol className="product-steps">
-            {s.process.map((p, i) => (
-              <Reveal as="li" key={p.t} delay={i * 80} className="product-step">
-                <span className="product-step-n">{i + 1}</span>
+          <ol className="pd-steps">
+            {s.process.map((p, n) => (
+              <Reveal as="li" key={p.t} delay={n * 60} className="pd-step">
+                <span className="mono">Step 0{n + 1}</span>
                 <h3>{p.t}</h3>
                 <p>{p.d}</p>
               </Reveal>
             ))}
           </ol>
-          <p className="product-disclaimer">
-            <Icon name="alert" size={16} /> Investments in the securities market are subject to market risks. Returns
-            are not guaranteed. We provide research only and do not manage funds or execute trades.
+        </div>
+      </section>
+
+      {/* Deliverables */}
+      <section className="band band-soft">
+        <div className="container">
+          <Reveal className="pd-sec-head">
+            <div>
+              <p className="mono kicker-green">Subscriber Research Delivery</p>
+              <h2 className="h3">What Every {s.name} Subscription Includes</h2>
+            </div>
+          </Reveal>
+          <DeliverableCards />
+          <p className="disclaimer-line">
+            <Icon name="alert" size={15} /> Investments in the securities market are subject to market risks. Returns are
+            not guaranteed. We provide research only and do not manage funds or execute trades.
           </p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Explore more</span>
-            <h2>Our other strategies</h2>
-          </Reveal>
-          <div className="product-others">
-            {others.map((o) => (
-              <a key={o.id} href={`#/product/${o.id}`} className={`product-other card tone-${o.color}`}>
-                <strong>{o.name}</strong>
-                <span>{o.tag}</span>
-                <Icon name="arrow" size={18} />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <UpNext
+        label={`Up Next · Research Product ${nextP.number}`}
+        title={nextP.name}
+        text={nextP.subtitle}
+        cta={`Explore ${nextP.name}`}
+        href={`#/product/${nextP.id}`}
+        items={[
+          ...others.map((o) => ({ title: `${o.name} · ${o.nick}`, text: o.short, href: `#/product/${o.id}`, tone: DOT[o.color] })),
+          { title: 'Product Comparison Matrix', text: 'Compare SANKALP, EDGE and SHIFT side by side.', href: '#/products/compare', tone: 'teal' },
+          { title: 'Product Matcher Quiz', text: '3-step alignment across objective, style and portfolio usage.', href: '#/matcher', tone: 'green' },
+        ]}
+      />
     </div>
   )
 }

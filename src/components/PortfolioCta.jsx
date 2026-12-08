@@ -30,13 +30,14 @@ export default function PortfolioCta() {
         aria-haspopup="dialog"
       >
         <span className="pcta-icon">
-          <Icon name="chart" size={18} />
+          <Icon name="gauge" size={17} />
         </span>
         <span className="pcta-text">
-          <b>Get your portfolio rating</b>
-          <small>Free PMS fund analyser</small>
+          <small className="mono">{user ? 'Signed in' : 'Member login'}</small>
+          <b>
+            Portfolio Rating <Icon name="arrow" size={14} className="pcta-arrow" />
+          </b>
         </span>
-        <Icon name="arrow" size={16} className="pcta-arrow" />
       </button>
 
       <LoginModal

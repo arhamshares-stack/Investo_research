@@ -1,54 +1,46 @@
 import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import TrustStrip from './components/TrustStrip.jsx'
-import Approach from './components/Approach.jsx'
+import Approach, { Process } from './components/Approach.jsx'
+import Research, { Discipline } from './components/Research.jsx'
 import Products from './components/Products.jsx'
+import ProductPage from './components/ProductPage.jsx'
+import Matcher from './components/Matcher.jsx'
 // Stock Score section is hidden for now — kept for future use.
 // import Scorecard from './components/Scorecard.jsx'
-import Research from './components/Research.jsx'
-import ProductPage from './components/ProductPage.jsx'
-// Grievances ("A clear path to resolution") is hidden for now — re-add it to this import to restore.
 import { Deliverables, Expectations } from './components/Sections.jsx'
 import FAQ from './components/FAQ.jsx'
 import Contact from './components/Contact.jsx'
+import UpNext from './components/UpNext.jsx'
 import Footer from './components/Footer.jsx'
 import Analyser from './components/Analyser.jsx'
 import PortfolioCta from './components/PortfolioCta.jsx'
-// import { POPULAR } from './stocks.js' // used by the Stock Score section
 
-const productFromHash = () => (window.location.hash.match(/^#\/product\/([\w-]+)/) || [])[1] || null
-const analyserFromHash = () => window.location.hash.startsWith('#/analyser')
-const productsFromHash = () => /^#\/products\/?$/.test(window.location.hash)
+/* Tiny hash router.
+   #/products, #/products/compare, #/product/<id>, #/matcher and #/analyser are pages;
+   any other hash (e.g. #faq) is a homepage section. */
+function readRoute() {
+  const h = window.location.hash
+  const product = (h.match(/^#\/product\/([\w-]+)/) || [])[1]
+  if (product) return { page: 'product', id: product }
+  if (/^#\/products\/compare\/?$/.test(h)) return { page: 'products', compare: true }
+  if (/^#\/products\/?$/.test(h)) return { page: 'products' }
+  if (h.startsWith('#/matcher')) return { page: 'matcher' }
+  if (h.startsWith('#/analyser')) return { page: 'analyser' }
+  return { page: 'home' }
+}
+
 export default function App() {
   const [service, setService] = useState('')
-  const [product, setProduct] = useState(productFromHash)
-  const [analyser, setAnalyser] = useState(analyserFromHash)
-  const [products, setProducts] = useState(productsFromHash)
+  const [route, setRoute] = useState(readRoute)
 
-  // Stock Score state — hidden for now, kept for future use.
-  // const [stock, setStock] = useState(POPULAR[0])
-  // const [missed, setMissed] = useState('')
-  // const pickStock = (symbol) => {
-  //   setStock(symbol)
-  //   setMissed('')
-  // }
-  // const requestStock = (query) => {
-  //   setMissed(query)
-  //   setService(`Coverage request: ${query}`)
-  // }
-
-  // Tiny hash router: #/product/<id> shows a product page; any other hash is a homepage section.
   useEffect(() => {
     const onHash = () => {
-      const p = productFromHash()
-      const a = analyserFromHash()
-      const ps = productsFromHash()
-      setProduct(p)
-      setAnalyser(a)
-      setProducts(ps)
-      if (a || p || ps) window.scrollTo(0, 0)
-      if (!p && !a && !ps && window.location.hash.length > 1) {
+      const r = readRoute()
+      setRoute(r)
+      if (r.page !== 'home') {
+        if (!r.compare) window.scrollTo(0, 0)
+      } else if (window.location.hash.length > 1) {
         // Wait for the homepage to render, then jump to the requested section.
         requestAnimationFrame(() => document.querySelector(window.location.hash)?.scrollIntoView())
       }
@@ -57,39 +49,50 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  const { page } = route
+
   return (
     <>
       <Header />
       <main>
-        {analyser ? (
+        {page === 'analyser' ? (
           <Analyser />
-        ) : product ? (
-          <ProductPage id={product} onEnquire={setService} />
-        ) : products ? (
-          <>
-            <Products onEnquire={setService} />
-            <Contact service={service} onService={setService} />
-          </>
+        ) : page === 'product' ? (
+          <ProductPage id={route.id} onEnquire={setService} />
+        ) : page === 'products' ? (
+          <Products onEnquire={setService} compare={!!route.compare} />
+        ) : page === 'matcher' ? (
+          <Matcher onEnquire={setService} />
         ) : (
           <>
             <Hero />
-            <TrustStrip />
             <Approach />
-            {/* Products moved to their own page: #/products */}
+            <Process />
             <Research />
-            {/* Stock Score — hidden for now, kept for future use:
-            <Scorecard symbol={stock} missed={missed} onPick={pickStock} onRequest={requestStock} /> */}
+            <Discipline />
+            {/* Stock Score — hidden for now, kept for future use: <Scorecard … /> */}
             <Deliverables />
             <Expectations />
             <FAQ />
-            {/* "A clear path to resolution" — hidden for now:
-            <Grievances /> */}
             <Contact service={service} onService={setService} />
+            <UpNext
+              label="Up Next · Research Products"
+              title="SANKALP, EDGE & SHIFT"
+              text="Explore dedicated pages for each of our three research products, or review them side by side in the Product Comparison Matrix."
+              cta="Explore SANKALP"
+              href="#/product/sankalp"
+              items={[
+                { title: 'SANKALP · Monthly Compounders', text: 'One fundamentally researched stock each month for long-term wealth compounding.', href: '#/product/sankalp', tone: 'green' },
+                { title: 'EDGE · Fundamentum Growth', text: 'Up to 15 stocks combining fundamental strength with price momentum.', href: '#/product/edge', tone: 'navy' },
+                { title: 'SHIFT · Value & Contrarian', text: 'Data-driven value and contrarian sector allocation through liquid ETFs.', href: '#/product/alphashift', tone: 'gold' },
+                { title: 'Product Comparison Matrix', text: 'Compare all three research products side by side.', href: '#/products/compare', tone: 'teal' },
+              ]}
+            />
           </>
         )}
       </main>
-      {!analyser && <Footer />}
-      {!analyser && <PortfolioCta />}
+      {page !== 'analyser' && <Footer />}
+      {page !== 'analyser' && <PortfolioCta />}
     </>
   )
 }

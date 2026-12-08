@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FIRM, SERVICES } from '../data.js'
+import { FIRM, ONBOARDING, SERVICES } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 
@@ -20,7 +20,7 @@ async function copyText(text) {
   }
 }
 
-function CopyRow({ icon, label, value, href }) {
+function CopyRow({ label, value }) {
   const [copied, setCopied] = useState(false)
   const onCopy = async () => {
     if (await copyText(value)) {
@@ -30,70 +30,180 @@ function CopyRow({ icon, label, value, href }) {
   }
   return (
     <div className="copy-row">
-      <span className="icon-chip">
-        <Icon name={icon} size={18} />
-      </span>
       <div className="copy-text">
-        <span>{label}</span>
-        {href ? <a href={href}>{value}</a> : <strong>{value}</strong>}
+        <span className="mono">{label}</span>
+        <strong>{value}</strong>
       </div>
-      <button className={`copy-btn ${copied ? 'is-copied' : ''}`} onClick={onCopy} aria-label={`Copy ${label}`}>
-        <Icon name={copied ? 'check' : 'copy'} size={16} />
+      <button type="button" className={`copy-btn ${copied ? 'is-copied' : ''}`} onClick={onCopy} aria-label={`Copy ${label}`}>
+        <Icon name={copied ? 'check' : 'copy'} size={14} />
         <span>{copied ? 'Copied' : 'Copy'}</span>
       </button>
     </div>
   )
 }
 
+const HORIZONS = ['Under 1 year', '1–3 years', '3–5 years', '5+ years']
+
+// "Onboarding & Enquiry": the 5 onboarding steps, a private enquiry form and the research desk.
 export default function Contact({ service, onService }) {
-  const subject = encodeURIComponent(`Enquiry: ${service || `${FIRM.brand} services`}`)
-  const body = encodeURIComponent(
-    `Hello ${FIRM.brand} team,\n\nI would like to know more about ${service || 'your research services'}.\n\nName:\nPhone:\nCity:\n`,
-  )
+  const [form, setForm] = useState({ name: '', email: '', phone: '', horizon: '3–5 years', notes: '' })
+  const [agree, setAgree] = useState(false)
+  const [error, setError] = useState('')
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+
+  // The quiz can pre-select a combination (e.g. "SANKALP + EDGE"), so keep that as an option too.
+  const products = SERVICES.map((s) => s.name)
+  const options = service && !products.includes(service) ? [...products, service] : products
+  const product = service || products[0]
+
+  const submit = (e) => {
+    e.preventDefault()
+    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) {
+      setError('Please enter your name and a valid email address.')
+      return
+    }
+    if (!agree) {
+      setError('Please confirm the acknowledgement to continue.')
+      return
+    }
+    setError('')
+    const subject = encodeURIComponent(`Research enquiry: ${product}`)
+    const body = encodeURIComponent(
+      [
+        `Hello ${FIRM.brand} research desk,`,
+        '',
+        `I would like to know more about ${product}.`,
+        '',
+        `Name: ${form.name}`,
+        `Email: ${form.email}`,
+        `Phone: ${form.phone || '-'}`,
+        `Investment horizon: ${form.horizon}`,
+        '',
+        form.notes ? `Notes / questions:\n${form.notes}` : '',
+      ].join('\n'),
+    )
+    window.location.href = `mailto:${FIRM.email}?subject=${subject}&body=${body}`
+  }
 
   return (
-    <section id="contact" className="section sec-fx sec-contact">
+    <section id="contact" className="band band-petrol">
       <div className="container">
-        <Reveal className="section-head">
-          <span className="eyebrow">Contact & Regulatory Information</span>
-          <h2>Talk to our research team</h2>
+        <Reveal className="intro">
+          <span className="badge badge-green">SEBI Client Onboarding</span>
+          <h2 className="h2">Onboarding &amp; private research enquiry.</h2>
+          <p className="lead">A simple, SEBI-compliant process. Every step is completed through official channels only.</p>
         </Reveal>
 
-        <div className="contact-grid">
-          <Reveal className="contact-card card">
-            <h3>Get in touch</h3>
-            <CopyRow icon="mail" label="Email" value={FIRM.email} href={`mailto:${FIRM.email}`} />
-            <CopyRow icon="phone" label="Phone" value={FIRM.phone} href={`tel:${FIRM.phone.replace(/\s/g, '')}`} />
-            <CopyRow icon="clock" label="Working hours" value={FIRM.hours} />
+        <ol className="onb">
+          {ONBOARDING.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={i * 60} className="onb-step">
+              <span className="mono onb-n">Step 0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </Reveal>
+          ))}
+        </ol>
 
-            <div className="enquiry">
-              <span className="muted">I'm interested in</span>
-              <div className="chips">
-                {SERVICES.map((s) => (
-                  <button
-                    key={s.name}
-                    className={`chip tone-${s.color} ${service === s.name ? 'is-active' : ''}`}
-                    onClick={() => onService(service === s.name ? '' : s.name)}
-                  >
-                    {s.name}
-                  </button>
-                ))}
-              </div>
-              <a className="btn btn-primary" href={`mailto:${FIRM.email}?subject=${subject}&body=${body}`}>
-                <Icon name="mail" size={18} /> Send enquiry{service ? ` for ${service}` : ''}
-              </a>
+        <div className="desk">
+          <Reveal as="form" className="enq" onSubmit={submit} noValidate>
+            <span className="badge badge-blue">Direct Research Desk</span>
+            <h3>Private Research Enquiry</h3>
+            <p className="enq-sub">Request product documentation, fee structure, or an analyst consultation.</p>
+            <div className="enq-grid">
+              <label>
+                <span>Full Name *</span>
+                <input value={form.name} onChange={set('name')} placeholder="e.g. Siddharth Mehta" autoComplete="name" />
+              </label>
+              <label>
+                <span>Email Address *</span>
+                <input type="email" value={form.email} onChange={set('email')} placeholder="name@company.com" autoComplete="email" />
+              </label>
             </div>
+            <div className="enq-grid enq-3">
+              <label>
+                <span>Phone</span>
+                <input type="tel" value={form.phone} onChange={set('phone')} placeholder="+91 98XXX XXXXX" autoComplete="tel" />
+              </label>
+              <label>
+                <span>Product</span>
+                <select value={product} onChange={(e) => onService(e.target.value)}>
+                  {options.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span>Horizon</span>
+                <select value={form.horizon} onChange={set('horizon')}>
+                  {HORIZONS.map((h) => (
+                    <option key={h}>{h}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Notes / Questions</span>
+              <textarea rows={4} value={form.notes} onChange={set('notes')} placeholder="Share your research questions or fee schedule request…" />
+            </label>
+            <label className="enq-check">
+              <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+              <span>
+                I acknowledge that {FIRM.brand} provides independent SEBI-registered research with zero fund custody and
+                no guaranteed returns.
+              </span>
+            </label>
+            {error && (
+              <p className="enq-err" role="alert">
+                <Icon name="alert" size={15} /> {error}
+              </p>
+            )}
+            <button type="submit" className="btn btn-primary">
+              Send Enquiry <Icon name="send" size={15} />
+            </button>
+            <p className="enq-fine">Opens your email app with the enquiry filled in. Nothing is stored on this website.</p>
           </Reveal>
 
-          <Reveal delay={120} className="contact-card card">
-            <h3>Regulatory information</h3>
-            <CopyRow icon="building" label="Registered name" value={FIRM.registeredName} />
-            <CopyRow icon="badge" label="SEBI Research Analyst Reg. No." value={FIRM.sebiReg} />
-            <CopyRow icon="shield" label="BSE Enlistment No." value={FIRM.bseEnlistment} />
-            <CopyRow icon="building" label="Registered office" value={FIRM.office} />
-            <CopyRow icon="user" label="Compliance officer" value={FIRM.complianceOfficer} />
-            <CopyRow icon="alert" label="Grievance contact" value={FIRM.grievance} />
-          </Reveal>
+          <div className="desk-side">
+            <Reveal delay={80} className="desk-card">
+              <p className="mono kicker-gold">Direct Desk Contact</p>
+              <h3>{FIRM.brand} Research Desk</h3>
+              <p className="mono desk-reg">SEBI RA: {FIRM.sebiReg}</p>
+              <ul>
+                <li>
+                  <span className="desk-ic">
+                    <Icon name="mail" size={16} />
+                  </span>
+                  <a href={`mailto:${FIRM.email}`}>{FIRM.email}</a>
+                </li>
+                <li>
+                  <span className="desk-ic">
+                    <Icon name="phone" size={16} />
+                  </span>
+                  <span>
+                    <a href={`tel:${FIRM.phone.replace(/\s/g, '')}`}>{FIRM.phone}</a> · {FIRM.hours}
+                  </span>
+                </li>
+                <li>
+                  <span className="desk-ic">
+                    <Icon name="pin" size={16} />
+                  </span>
+                  <span>
+                    <b>{FIRM.registeredName}</b>
+                    {FIRM.office}
+                    <small className="mono">CIN: {FIRM.cin}</small>
+                  </span>
+                </li>
+              </ul>
+            </Reveal>
+
+            <Reveal delay={140} className="reg-card">
+              <p className="mono kicker-blue">Regulatory Information</p>
+              <CopyRow label="SEBI Research Analyst Reg. No." value={FIRM.sebiReg} />
+              <CopyRow label="BSE Enlistment No." value={FIRM.bseEnlistment} />
+              <CopyRow label="Compliance officer" value={FIRM.complianceOfficer} />
+              <CopyRow label="Grievance contact" value={FIRM.grievance} />
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

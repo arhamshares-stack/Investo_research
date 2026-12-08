@@ -5,6 +5,7 @@ import { useUser } from '../auth.js'
 import StockSearch from './StockSearch.jsx'
 import LoginModal from './LoginModal.jsx'
 import Icon from './Icon.jsx'
+import './Scorecard.css'
 
 const sign = (v) => (v > 0 ? `+${v}` : `${v}`)
 
