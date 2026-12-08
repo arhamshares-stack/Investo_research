@@ -158,21 +158,24 @@ export function useScrollProgress(mode = 'through') {
   return ref
 }
 
-/** Returns the id of the section currently in the middle of the viewport. */
-export function useScrollSpy(ids) {
-  const [active, setActive] = useState('')
+/** Returns the id of the section currently in the middle of the viewport.
+ *  `page` identifies the current page: when it changes, the old sections are gone,
+ *  so the highlight is cleared and the new page's sections are observed instead. */
+export function useScrollSpy(ids, page = '') {
+  // The id is stored with the page it was seen on, so a highlight never carries over to another page.
+  const [seen, setSeen] = useState({ page, id: '' })
   useEffect(() => {
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean)
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id))
+        entries.forEach((e) => e.isIntersecting && setSeen({ page, id: e.target.id }))
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [ids])
-  return active
+  }, [ids, page])
+  return seen.page === page ? seen.id : ''
 }
 
 /* ── Light / dark theme ─────────────────────────────────────────────

@@ -3,7 +3,7 @@ import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import TrustStrip from './components/TrustStrip.jsx'
 import Approach from './components/Approach.jsx'
-import Services from './components/Services.jsx'
+import Products from './components/Products.jsx'
 // Stock Score section is hidden for now — kept for future use.
 // import Scorecard from './components/Scorecard.jsx'
 import Research from './components/Research.jsx'
@@ -67,7 +67,7 @@ export default function App() {
           <ProductPage id={product} onEnquire={setService} />
         ) : products ? (
           <>
-            <Services onEnquire={setService} page />
+            <Products onEnquire={setService} />
             <Contact service={service} onService={setService} />
           </>
         ) : (

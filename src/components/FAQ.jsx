@@ -8,7 +8,7 @@ export default function FAQ() {
   const [open, setOpen] = useState(0)
   const f = FAQS[open]
   return (
-    <section id="faq" className="section">
+    <section id="faq" className="section sec-fx sec-faq">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">FAQ</span>

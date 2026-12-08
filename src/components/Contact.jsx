@@ -52,7 +52,7 @@ export default function Contact({ service, onService }) {
   )
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section sec-fx sec-contact">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">Contact & Regulatory Information</span>

@@ -25,13 +25,24 @@ export function Logo({ height = 40, light = false }) {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const active = useScrollSpy(IDS)
-  const [hash, setHash] = useState(window.location.hash)
+  // `visit` counts page switches, so each return to the homepage starts with a fresh scroll-spy.
+  const [{ hash, visit }, setNav] = useState({ hash: window.location.hash, visit: 0 })
   useEffect(() => {
-    const onHash = () => setHash(window.location.hash)
+    const onHash = () =>
+      setNav((n) => {
+        const h = window.location.hash
+        const switched = n.hash.startsWith('#/') || h.startsWith('#/') ? n.hash !== h : false
+        return { hash: h, visit: n.visit + (switched ? 1 : 0) }
+      })
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+  // "#/..." hashes are separate pages (products, a product, the analyser); anything else is the homepage.
+  const route = hash.startsWith('#/') ? hash.slice(1) : ''
+  const spied = useScrollSpy(IDS, route || `home-${visit}`)
+  // On a separate page only its own tab is highlighted, never a homepage section.
+  const isActive = (id) =>
+    route ? id.startsWith('/') && (route === id || route.startsWith(`${id.replace(/s$/, '')}/`)) : spied === id
   const [theme, toggleTheme] = useTheme()
   const dark = theme === 'dark'
 
@@ -51,7 +62,8 @@ export default function Header() {
             <a
               key={n.id}
               href={`#${n.id}`}
-              className={active === n.id || (n.id.startsWith('/') && hash === `#${n.id}`) ? 'is-active' : ''}
+              className={isActive(n.id) ? 'is-active' : ''}
+              aria-current={isActive(n.id) ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
               {n.label}

@@ -19,7 +19,7 @@ function DelivCard({ d, i }) {
 
 export function Deliverables() {
   return (
-    <section id="deliverables" className="section section-soft">
+    <section id="deliverables" className="section sec-fx sec-deliv">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">Research Deliverables</span>
@@ -38,7 +38,7 @@ export function Deliverables() {
 
 export function Expectations() {
   return (
-    <section id="expectations" className="section">
+    <section id="expectations" className="section sec-fx sec-expect">
       <div className="container">
         <Reveal className="section-head">
           <span className="eyebrow">Client Expectations</span>
