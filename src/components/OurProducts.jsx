@@ -1,9 +1,20 @@
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
+import { NAV } from '../data.js'
 
 /* Homepage "Our Products" teaser. Deliberately names no product, so the range can grow
    without touching this section; each product has its own page under the Products menu. */
+// "Explore" opens the first product in the Products menu, so it follows the menu as products are added.
+const FIRST_PRODUCT = NAV[1].items.find((it) => it.children)?.children[0]?.href || '#/compare'
+
 const WAYS = [
+  {
+    icon: 'trend',
+    tone: 'green',
+    title: 'Explore our products',
+    text: 'Read how each product works: its research process, holdings and who it suits.',
+    href: FIRST_PRODUCT,
+  },
   {
     icon: 'table',
     tone: 'navy',
@@ -13,27 +24,14 @@ const WAYS = [
   },
   {
     icon: 'gauge',
-    tone: 'green',
+    tone: 'gold',
     title: 'Find your perfect product',
     text: 'Answer a few quick questions and get matched to the research that suits you.',
     href: '#/matcher',
   },
-  {
-    icon: 'chat',
-    tone: 'gold',
-    title: 'Talk to our research desk',
-    text: 'Not sure yet? Send a private enquiry and we will guide you.',
-    href: '#contact',
-    scroll: 'contact',
-  },
 ]
 
 export default function OurProducts() {
-  const go = (e, id) => {
-    if (!id) return
-    e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
   return (
     <section className="band band-petrol upnext">
       <div className="container">
@@ -49,7 +47,7 @@ export default function OurProducts() {
           <ul className="op-ways">
             {WAYS.map((w, i) => (
               <li key={w.title}>
-                <a href={w.href} className={`op-way op-${w.tone}`} onClick={(e) => go(e, w.scroll)}>
+                <a href={w.href} className={`op-way op-${w.tone}`}>
                   <span className="op-top">
                     <i className="op-ic">
                       <Icon name={w.icon} size={20} />
