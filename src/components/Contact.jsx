@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FIRM, ONBOARDING, SERVICES } from '../data.js'
+import { FIRM, SERVICES } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 
@@ -20,7 +20,7 @@ async function copyText(text) {
   }
 }
 
-function CopyRow({ label, value }) {
+export function CopyRow({ label, value }) {
   const [copied, setCopied] = useState(false)
   const onCopy = async () => {
     if (await copyText(value)) {
@@ -34,7 +34,12 @@ function CopyRow({ label, value }) {
         <span className="mono">{label}</span>
         <strong>{value}</strong>
       </div>
-      <button type="button" className={`copy-btn ${copied ? 'is-copied' : ''}`} onClick={onCopy} aria-label={`Copy ${label}`}>
+      <button
+        type="button"
+        className={`copy-btn ${copied ? 'is-copied' : ''}`}
+        onClick={onCopy}
+        aria-label={`Copy ${label}`}
+      >
         <Icon name={copied ? 'check' : 'copy'} size={14} />
         <span>{copied ? 'Copied' : 'Copy'}</span>
       </button>
@@ -44,7 +49,7 @@ function CopyRow({ label, value }) {
 
 const HORIZONS = ['Under 1 year', '1–3 years', '3–5 years', '5+ years']
 
-// "Onboarding & Enquiry": the 5 onboarding steps, a private enquiry form and the research desk.
+// "Private research enquiry": the enquiry form plus the research desk and regulatory details (homepage, #contact).
 export default function Contact({ service, onService }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', horizon: '3–5 years', notes: '' })
   const [agree, setAgree] = useState(false)
@@ -86,43 +91,52 @@ export default function Contact({ service, onService }) {
   }
 
   return (
-    <section id="contact" className="band band-petrol">
+    <section id="contact" className="band band-white contact">
       <div className="container">
         <Reveal className="intro">
-          <span className="badge badge-green">SEBI Client Onboarding</span>
-          <h2 className="h2">Onboarding &amp; private research enquiry.</h2>
-          <p className="lead">A simple, SEBI-compliant process. Every step is completed through official channels only.</p>
+          <span className="badge badge-green">Direct Research Desk</span>
+          <h2 className="h2">Private research enquiry.</h2>
+          <p className="lead">
+            Request product documentation, the fee structure, or a conversation with an analyst. Everything is handled
+            through official channels only.
+          </p>
         </Reveal>
-
-        <ol className="onb">
-          {ONBOARDING.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 60} className="onb-step">
-              <span className="mono onb-n">Step 0{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </Reveal>
-          ))}
-        </ol>
 
         <div className="desk">
           <Reveal as="form" className="enq" onSubmit={submit} noValidate>
-            <span className="badge badge-blue">Direct Research Desk</span>
-            <h3>Private Research Enquiry</h3>
-            <p className="enq-sub">Request product documentation, fee structure, or an analyst consultation.</p>
+            <h3>Send your enquiry</h3>
+            <p className="enq-sub">Fields marked * are required. We reply from our official research desk email.</p>
             <div className="enq-grid">
               <label>
                 <span>Full Name *</span>
-                <input value={form.name} onChange={set('name')} placeholder="e.g. Siddharth Mehta" autoComplete="name" />
+                <input
+                  value={form.name}
+                  onChange={set('name')}
+                  placeholder="e.g. Siddharth Mehta"
+                  autoComplete="name"
+                />
               </label>
               <label>
                 <span>Email Address *</span>
-                <input type="email" value={form.email} onChange={set('email')} placeholder="name@company.com" autoComplete="email" />
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={set('email')}
+                  placeholder="name@company.com"
+                  autoComplete="email"
+                />
               </label>
             </div>
             <div className="enq-grid enq-3">
               <label>
                 <span>Phone</span>
-                <input type="tel" value={form.phone} onChange={set('phone')} placeholder="+91 98XXX XXXXX" autoComplete="tel" />
+                <input
+                  type="tel"
+                  value={form.phone}
+                  onChange={set('phone')}
+                  placeholder="+91 98XXX XXXXX"
+                  autoComplete="tel"
+                />
               </label>
               <label>
                 <span>Product</span>
@@ -143,7 +157,12 @@ export default function Contact({ service, onService }) {
             </div>
             <label>
               <span>Notes / Questions</span>
-              <textarea rows={4} value={form.notes} onChange={set('notes')} placeholder="Share your research questions or fee schedule request…" />
+              <textarea
+                rows={4}
+                value={form.notes}
+                onChange={set('notes')}
+                placeholder="Share your research questions or fee schedule request…"
+              />
             </label>
             <label className="enq-check">
               <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
@@ -160,7 +179,9 @@ export default function Contact({ service, onService }) {
             <button type="submit" className="btn btn-primary">
               Send Enquiry <Icon name="send" size={15} />
             </button>
-            <p className="enq-fine">Opens your email app with the enquiry filled in. Nothing is stored on this website.</p>
+            <p className="enq-fine">
+              Opens your email app with the enquiry filled in. Nothing is stored on this website.
+            </p>
           </Reveal>
 
           <div className="desk-side">

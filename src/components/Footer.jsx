@@ -2,7 +2,7 @@ import { FIRM, NAV } from '../data.js'
 import { Logo } from './Header.jsx'
 
 const YEAR = new Date().getFullYear()
-const [, PRODUCTS, GOVERNANCE] = NAV
+const [, PRODUCTS, DESK] = NAV
 
 export default function Footer() {
   return (
@@ -30,19 +30,22 @@ export default function Footer() {
             <div className="footer-links">
               <div>
                 <h4 className="mono">{PRODUCTS.label}</h4>
-                {PRODUCTS.items.flatMap((it) => it.children || [it]).map((it) => (
-                  <a key={it.href} href={it.href}>
-                    {it.label}
-                  </a>
-                ))}
+                {PRODUCTS.items
+                  .flatMap((it) => it.children || [it])
+                  .map((it) => (
+                    <a key={it.href} href={it.href}>
+                      {it.label}
+                    </a>
+                  ))}
               </div>
               <div>
-                <h4 className="mono">{GOVERNANCE.label}</h4>
-                {GOVERNANCE.items.map((it) => (
+                <h4 className="mono">{DESK.label}</h4>
+                {DESK.items.map((it) => (
                   <a key={it.href} href={it.href}>
                     {it.label}
                   </a>
                 ))}
+                <a href="#contact">Private research enquiry</a>
                 <a href="https://scores.sebi.gov.in" target="_blank" rel="noreferrer">
                   SEBI SCORES
                 </a>

@@ -3,13 +3,12 @@ import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Approach, { Process } from './components/Approach.jsx'
 import Research, { Discipline } from './components/Research.jsx'
-import Products from './components/Products.jsx'
+import Compare from './components/Products.jsx'
+import InvestorDesk from './components/InvestorDesk.jsx'
 import ProductPage from './components/ProductPage.jsx'
 import Matcher from './components/Matcher.jsx'
 // Stock Score section is hidden for now — kept for future use.
 // import Scorecard from './components/Scorecard.jsx'
-import { Deliverables, Expectations } from './components/Sections.jsx'
-import FAQ from './components/FAQ.jsx'
 import Contact from './components/Contact.jsx'
 import UpNext from './components/UpNext.jsx'
 import Footer from './components/Footer.jsx'
@@ -17,14 +16,15 @@ import Analyser from './components/Analyser.jsx'
 import PortfolioCta from './components/PortfolioCta.jsx'
 
 /* Tiny hash router.
-   #/products, #/products/compare, #/product/<id>, #/matcher and #/analyser are pages;
-   any other hash (e.g. #faq) is a homepage section. */
+   #/product/<id>, #/compare, #/matcher, #/desk/<tab> and #/analyser are pages;
+   any other hash (e.g. #contact) is a homepage section. Old #/products links open the matrix. */
 function readRoute() {
   const h = window.location.hash
   const product = (h.match(/^#\/product\/([\w-]+)/) || [])[1]
   if (product) return { page: 'product', id: product }
-  if (/^#\/products\/compare\/?$/.test(h)) return { page: 'products', compare: true }
-  if (/^#\/products\/?$/.test(h)) return { page: 'products' }
+  if (/^#\/(compare|products)/.test(h)) return { page: 'compare' }
+  const desk = h.match(/^#\/desk(?:\/([\w-]+))?/)
+  if (desk) return { page: 'desk', tab: desk[1] || 'charter' }
   if (h.startsWith('#/matcher')) return { page: 'matcher' }
   if (h.startsWith('#/analyser')) return { page: 'analyser' }
   return { page: 'home' }
@@ -39,7 +39,7 @@ export default function App() {
       const r = readRoute()
       setRoute(r)
       if (r.page !== 'home') {
-        if (!r.compare) window.scrollTo(0, 0)
+        window.scrollTo(0, 0)
       } else if (window.location.hash.length > 1) {
         // Wait for the homepage to render, then jump to the requested section.
         requestAnimationFrame(() => document.querySelector(window.location.hash)?.scrollIntoView())
@@ -59,8 +59,10 @@ export default function App() {
           <Analyser />
         ) : page === 'product' ? (
           <ProductPage id={route.id} onEnquire={setService} />
-        ) : page === 'products' ? (
-          <Products onEnquire={setService} compare={!!route.compare} />
+        ) : page === 'compare' ? (
+          <Compare />
+        ) : page === 'desk' ? (
+          <InvestorDesk tab={route.tab} />
         ) : page === 'matcher' ? (
           <Matcher onEnquire={setService} />
         ) : (
@@ -71,10 +73,6 @@ export default function App() {
             <Research />
             <Discipline />
             {/* Stock Score — hidden for now, kept for future use: <Scorecard … /> */}
-            <Deliverables />
-            <Expectations />
-            <FAQ />
-            <Contact service={service} onService={setService} />
             <UpNext
               label="Up Next · Research Products"
               title="SANKALP, EDGE & SHIFT"
@@ -82,12 +80,33 @@ export default function App() {
               cta="Explore SANKALP"
               href="#/product/sankalp"
               items={[
-                { title: 'SANKALP · Monthly Compounders', text: 'One fundamentally researched stock each month for long-term wealth compounding.', href: '#/product/sankalp', tone: 'green' },
-                { title: 'EDGE · Fundamentum Growth', text: 'Up to 15 stocks combining fundamental strength with price momentum.', href: '#/product/edge', tone: 'navy' },
-                { title: 'SHIFT · Value & Contrarian', text: 'Data-driven value and contrarian sector allocation through liquid ETFs.', href: '#/product/alphashift', tone: 'gold' },
-                { title: 'Product Comparison Matrix', text: 'Compare all three research products side by side.', href: '#/products/compare', tone: 'teal' },
+                {
+                  title: 'SANKALP · Monthly Compounders',
+                  text: 'One fundamentally researched stock each month for long-term wealth compounding.',
+                  href: '#/product/sankalp',
+                  tone: 'green',
+                },
+                {
+                  title: 'EDGE · Fundamentum Growth',
+                  text: 'Up to 15 stocks combining fundamental strength with price momentum.',
+                  href: '#/product/edge',
+                  tone: 'navy',
+                },
+                {
+                  title: 'SHIFT · Value & Contrarian',
+                  text: 'Data-driven value and contrarian sector allocation through liquid ETFs.',
+                  href: '#/product/alphashift',
+                  tone: 'gold',
+                },
+                {
+                  title: 'Product Comparison Matrix',
+                  text: 'Compare all three research products side by side.',
+                  href: '#/compare',
+                  tone: 'teal',
+                },
               ]}
             />
+            <Contact service={service} onService={setService} />
           </>
         )}
       </main>

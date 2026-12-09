@@ -55,7 +55,7 @@ export default function Matcher({ onEnquire }) {
               Answer three questions to discover which Arham Quant research product—or combination of products—may align
               with your preferred investment style and portfolio objectives.
             </p>
-            <a href="#/products/compare" className="link small-link">
+            <a href="#/compare" className="link small-link">
               <Icon name="table" size={14} /> View Product Comparison Matrix
             </a>
           </Reveal>
@@ -91,7 +91,9 @@ export default function Matcher({ onEnquire }) {
               {QUIZ.map((q, qi) => (
                 <fieldset key={q.id} className="mq-q">
                   <legend>
-                    <span className="mono kicker-gold">Question {qi + 1} of {QUIZ.length}</span>
+                    <span className="mono kicker-gold">
+                      Question {qi + 1} of {QUIZ.length}
+                    </span>
                     <span className="mq-q-h">{q.question}</span>
                   </legend>
                   {q.options.map((o, oi) => {
@@ -121,9 +123,7 @@ export default function Matcher({ onEnquire }) {
                 <div className="mq-result" key={matchId}>
                   <div className="mq-result-row">
                     <div>
-                      <p className="mono kicker-gold">
-                        Your Product Match · {match.subtitle}
-                      </p>
+                      <p className="mono kicker-gold">Your Product Match · {match.subtitle}</p>
                       <h3>{match.title}</h3>
                       <p>{match.text}</p>
                     </div>
@@ -133,12 +133,13 @@ export default function Matcher({ onEnquire }) {
                           Explore {match.title} <Icon name="arrow" size={15} />
                         </a>
                       ) : (
-                        <a href="#/products/compare" className="btn btn-ghost-dark">
+                        <a href="#/compare" className="btn btn-ghost-dark">
                           Compare in Matrix <Icon name="table" size={15} />
                         </a>
                       )}
                       <a href="#contact" className="btn btn-gold" onClick={() => onEnquire(match.title)}>
-                        Enquire About {matchId === 'all' ? 'Combined Products' : match.title} <Icon name="arrow" size={15} />
+                        Enquire About {matchId === 'all' ? 'Combined Products' : match.title}{' '}
+                        <Icon name="arrow" size={15} />
                       </a>
                     </div>
                   </div>
@@ -151,15 +152,30 @@ export default function Matcher({ onEnquire }) {
       </section>
 
       <UpNext
-        label="Up Next · Governance & Desk"
-        title="Onboarding & Enquiry"
-        text="Review our SEBI client onboarding process and research boundaries, and send a private research enquiry directly to our desk."
-        cta="Continue to Onboarding & Enquiry"
-        href="#contact"
+        label="Up Next · Investor Desk"
+        title="Investor Desk"
+        text="Before you subscribe, review the SEBI Investor Charter, our disclosures and grievance process, or send a private research enquiry to our desk."
+        cta="Open the Investor Desk"
+        href="#/desk/charter"
         items={[
-          { title: 'Onboarding & Enquiry', text: 'SEBI client onboarding steps and private research enquiry desk.', href: '#contact', tone: 'green' },
-          { title: 'What we do & don’t do', text: 'Our research boundaries, stated clearly.', href: '#expectations', tone: 'navy' },
-          { title: 'Research FAQs', text: 'Answers on SEBI registration, products and the FORT process.', href: '#faq', tone: 'gold' },
+          {
+            title: 'SEBI Investor Charter',
+            text: 'Investor rights and duties, client terms and our regulatory details.',
+            href: '#/desk/charter',
+            tone: 'green',
+          },
+          {
+            title: 'Disclosures & Grievances',
+            text: 'What you get, what we don’t do, and how to raise a concern.',
+            href: '#/desk/disclosures',
+            tone: 'navy',
+          },
+          {
+            title: 'Private research enquiry',
+            text: 'Write directly to our research desk.',
+            href: '#contact',
+            tone: 'gold',
+          },
         ]}
       />
     </div>

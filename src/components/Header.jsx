@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { FIRM, GOVERNANCE_IDS, NAV } from '../data.js'
+import { FIRM, NAV } from '../data.js'
 import { useScrollSpy, useTheme } from '../hooks.jsx'
 import logo from '../assets/arham-quant-logo.png'
 import logoWhite from '../assets/arham-quant-logo-white.png'
 import Icon from './Icon.jsx'
 
-// Homepage sections watched by the scroll-spy (decides Home vs Governance highlight).
-const SPY_IDS = ['home', 'how-we-research', 'research-process', 'fort', 'discipline', 'deliverables', ...GOVERNANCE_IDS]
+// Homepage sections watched by the scroll-spy (decides Home vs Contact highlight).
+const SPY_IDS = ['home', 'how-we-research', 'research-process', 'fort', 'discipline', 'contact']
 // Source images are 1015 × 160.
 const RATIO = 1015 / 160
 
@@ -75,13 +75,15 @@ export default function Header() {
   // "#/..." hashes are separate pages; anything else is the homepage.
   const route = hash.startsWith('#/') ? hash.slice(1) : ''
   const spied = useScrollSpy(SPY_IDS, route || `home-${visit}`)
-  // Exactly one tab is highlighted: Products on any product page, otherwise Home or Governance by scroll position.
+  // Exactly one tab is highlighted: Products / Investor Desk on their pages, otherwise Home or Contact by scroll position.
   const activeId = route
-    ? /^\/(product|matcher)/.test(route)
+    ? /^\/(product|compare|matcher)/.test(route)
       ? 'products'
-      : ''
-    : GOVERNANCE_IDS.includes(spied)
-      ? 'governance'
+      : route.startsWith('/desk')
+        ? 'desk'
+        : ''
+    : spied === 'contact'
+      ? 'contact'
       : 'home'
 
   const [theme, toggleTheme] = useTheme()

@@ -36,12 +36,12 @@ export default function ProductPage({ id, onEnquire }) {
             ))}
           </div>
           <div className="pd-links">
-            <a href="#/products/compare">
+            <a href="#/compare">
               <Icon name="table" size={14} /> Comparison Matrix
             </a>
             <span aria-hidden="true">/</span>
             <a href="#/matcher">
-              <Icon name="gauge" size={14} /> Find Your Perfect Product
+              <Icon name="gauge" size={14} /> Find suitable Product for you
             </a>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function ProductPage({ id, onEnquire }) {
         href={`#/product/${nextP.id}`}
         items={[
           ...others.map((o) => ({ title: `${o.name} · ${o.nick}`, text: o.short, href: `#/product/${o.id}`, tone: DOT[o.color] })),
-          { title: 'Product Comparison Matrix', text: 'Compare SANKALP, EDGE and SHIFT side by side.', href: '#/products/compare', tone: 'teal' },
+          { title: 'Product Comparison Matrix', text: 'Compare SANKALP, EDGE and SHIFT side by side.', href: '#/compare', tone: 'teal' },
           { title: 'Find Your Perfect Product', text: 'Answer 3 quick questions to see which product suits you.', href: '#/matcher', tone: 'green' },
         ]}
       />

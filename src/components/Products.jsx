@@ -4,12 +4,6 @@ import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 import UpNext from './UpNext.jsx'
 
-// In-page jumps scroll without touching the URL hash (the hash drives the page router).
-const jump = (id) => (e) => {
-  e?.preventDefault()
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
 function RiskMeter({ level, label }) {
   return (
     <div className="pp-risk" aria-label={`Risk: ${label}`}>
@@ -24,13 +18,16 @@ function RiskMeter({ level, label }) {
 }
 
 /* One product: its card stays put on the left while the explanation scrolls past on the right.
-   Used on the Products page and, with `detail`, as the main block of each product's own page. */
+   Used, with `detail`, as the main block of each product's own page (#/product/<id>). */
 export function ProductBlock({ s, i, onEnquire, detail = false }) {
   // "#contact" is a homepage section: the router opens the homepage at the enquiry desk.
   const enquire = () => onEnquire(s.name)
   const Name = detail ? 'h1' : 'h2'
   return (
-    <section id={`pp-${s.id}`} className={`pp-prod tone-${s.color} ${i % 2 && !detail ? 'is-flip' : ''} ${detail ? 'is-detail' : ''}`}>
+    <section
+      id={`pp-${s.id}`}
+      className={`pp-prod tone-${s.color} ${i % 2 && !detail ? 'is-flip' : ''} ${detail ? 'is-detail' : ''}`}
+    >
       <div className="container pp-prod-grid">
         <Reveal className="pp-id">
           <span className="pp-id-n" aria-hidden="true">
@@ -69,7 +66,7 @@ export function ProductBlock({ s, i, onEnquire, detail = false }) {
               <a href="#contact" className="btn btn-primary" onClick={enquire}>
                 Enquire About {s.name} <Icon name="arrow" size={16} />
               </a>
-              <a href="#/products/compare" className="link">
+              <a href="#/compare" className="link">
                 <Icon name="table" size={14} /> Compare in Matrix
               </a>
             </div>
@@ -211,52 +208,37 @@ function CompareTable() {
   )
 }
 
-/* The Products page (#/products): all three research products explained in depth. */
-export default function Products({ onEnquire, compare = false }) {
+/* The Product Comparison Matrix page (#/compare): the three products side by side, plus "finding your fit". */
+export default function Compare() {
   useEffect(() => {
-    document.title = `Products · ${FIRM.brand}`
+    document.title = `Product Comparison Matrix · ${FIRM.brand}`
     return () => {
       document.title = `${FIRM.brand} | ${FIRM.tagline}`
     }
   }, [])
 
-  // #/products/compare opens this page at the comparison matrix.
-  useEffect(() => {
-    if (!compare) return
-    const t = setTimeout(() => document.getElementById('pp-compare')?.scrollIntoView({ block: 'start' }), 60)
-    return () => clearTimeout(t)
-  }, [compare])
-
   return (
     <div className="pp">
       <section className="pp-hero band band-white page-head">
         <div className="container pp-hero-inner">
-          <p className="mono kicker-gold">Arham Quant · Research Products</p>
+          <p className="mono kicker-gold">Arham Quant · Product Comparison Matrix</p>
           <h1 className="h1">
-            Three research products. <span className="t-green">One discipline.</span>
+            SANKALP vs. EDGE vs. SHIFT. <span className="t-green">At a glance.</span>
           </h1>
           <p className="lead">
-            A monthly stock for long-term compounding, a focused growth portfolio, or sector exposure through ETFs.
-            Each product follows the same FORT research process. We provide the research; you invest through your own
-            broker and demat account.
+            The same core parameters for each research product, so the differences are easy to see. Hover over a column
+            to highlight it, or open any product for the full explanation.
           </p>
-          <div className="pp-jump">
-            {SERVICES.map((s, i) => (
-              <a key={s.id} href={`#pp-${s.id}`} className={`pp-jump-card tone-${s.color}`} onClick={jump(`pp-${s.id}`)}>
-                <span className="pp-jump-n">0{i + 1}</span>
-                <span className="pp-jump-txt">
-                  <b>{s.name}</b>
-                  <small>{s.kind}</small>
-                </span>
-                <span className="pp-jump-short">{s.short}</span>
-                <Icon name="arrow" size={18} />
+          <div className="pp-hero-links">
+            {SERVICES.map((s) => (
+              <a key={s.id} href={`#/product/${s.id}`} className={`chip-link tone-${s.color}`}>
+                <i
+                  className={`dot dot-${s.color === 'teal' ? 'navy' : s.color === 'lime' ? 'gold' : 'green'}`}
+                  aria-hidden="true"
+                />{' '}
+                {s.name} <Icon name="arrow" size={14} />
               </a>
             ))}
-          </div>
-          <div className="pp-hero-links">
-            <a href="#pp-compare" className="chip-link" onClick={jump('pp-compare')}>
-              <Icon name="table" size={14} /> Product Comparison Matrix
-            </a>
             <a href="#/matcher" className="chip-link is-gold">
               <Icon name="gauge" size={14} /> Find Your Perfect Product
             </a>
@@ -264,17 +246,8 @@ export default function Products({ onEnquire, compare = false }) {
         </div>
       </section>
 
-      {SERVICES.map((s, i) => (
-        <ProductBlock key={s.id} s={s} i={i} onEnquire={onEnquire} />
-      ))}
-
       <section id="pp-compare" className="band band-soft pp-compare">
         <div className="container">
-          <Reveal className="intro">
-            <span className="badge badge-green">Product Comparison Matrix</span>
-            <h2 className="h2">SANKALP vs. EDGE vs. SHIFT.</h2>
-            <p className="lead">The same core parameters for each product, so you can see the differences at a glance.</p>
-          </Reveal>
           <CompareTable />
         </div>
       </section>
@@ -284,7 +257,9 @@ export default function Products({ onEnquire, compare = false }) {
           <Reveal className="intro">
             <span className="badge badge-gold">Finding your fit</span>
             <h2 className="h2">Which product sounds like you?</h2>
-            <p className="lead">Start from what you want to achieve. Many investors also combine products to blend styles.</p>
+            <p className="lead">
+              Start from what you want to achieve. Many investors also combine products to blend styles.
+            </p>
           </Reveal>
           <div className="pp-fit-grid">
             {FIT.map((f, i) => {
@@ -297,7 +272,7 @@ export default function Products({ onEnquire, compare = false }) {
                     <span>Consider</span>
                     <b>{s.name}</b>
                   </div>
-                  <a href={`#pp-${s.id}`} className="link" onClick={jump(`pp-${s.id}`)}>
+                  <a href={`#/product/${s.id}`} className="link">
                     Read about {s.name} <Icon name="arrow" size={14} />
                   </a>
                 </Reveal>
@@ -319,9 +294,24 @@ export default function Products({ onEnquire, compare = false }) {
         cta="Find Your Perfect Product"
         href="#/matcher"
         items={[
-          { title: 'Portfolio Objectives', text: 'Long-term compounding, growth momentum, contrarian themes, or a blend.', href: '#/matcher', tone: 'green' },
-          { title: 'Preferred Investment Style', text: 'Fundamental, fundamental + momentum, or thematic & contrarian.', href: '#/matcher', tone: 'navy' },
-          { title: 'Single Products & Combinations', text: 'SANKALP, EDGE, SHIFT, or a multi-product combination.', href: '#/matcher', tone: 'gold' },
+          {
+            title: 'Portfolio Objectives',
+            text: 'Long-term compounding, growth momentum, contrarian themes, or a blend.',
+            href: '#/matcher',
+            tone: 'green',
+          },
+          {
+            title: 'Preferred Investment Style',
+            text: 'Fundamental, fundamental + momentum, or thematic & contrarian.',
+            href: '#/matcher',
+            tone: 'navy',
+          },
+          {
+            title: 'Single Products & Combinations',
+            text: 'SANKALP, EDGE, SHIFT, or a multi-product combination.',
+            href: '#/matcher',
+            tone: 'gold',
+          },
         ]}
       />
     </div>

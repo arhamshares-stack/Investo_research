@@ -16,6 +16,10 @@ export const FIRM = {
   office: 'U-8, Jolly Plaza, Athwagate, Surat, Gujarat – 395001',
   complianceOfficer: '[Compliance Officer Name] · compliance@arhamquant.com', // [EDIT]
   grievance: 'compliance@arhamquant.com · +91 7433 066 660',
+  registrationStatus: 'Registered as a Research Analyst with SEBI, registration no. INH000032832',
+  complianceEmail: 'compliance@arhamquant.com',
+  principalOfficer: 'principalofficer@arham.com', // [EDIT]
+  principalOfficerEmail: 'principalofficer@arham.com', // [EDIT]
 }
 
 // Header navigation. `href` is a hash: "#/..." opens a page, "#id" scrolls to a homepage section.
@@ -33,24 +37,21 @@ export const NAV = [
           { label: 'SHIFT', desc: 'Value & contrarian sector allocation through ETFs', href: '#/product/alphashift', tone: 'gold' },
         ],
       },
-      { label: 'All products explained', desc: 'All three research products on one page, in depth', href: '#/products' },
-      { label: 'Product Comparison Matrix', desc: 'Compare SANKALP, EDGE and SHIFT side by side', href: '#/products/compare' },
+      { label: 'Product Comparison Matrix', desc: 'Compare SANKALP, EDGE and SHIFT side by side', href: '#/compare' },
       { label: 'Find Your Perfect Product', desc: 'Answer 3 quick questions to see which product suits you', href: '#/matcher' },
     ],
   },
   {
-    id: 'governance',
-    label: 'Governance',
+    id: 'desk',
+    label: 'Investor Desk',
     items: [
-      { label: 'Onboarding & Enquiry', desc: '5-step SEBI onboarding sequence and private research enquiry', href: '#contact' },
-      { label: 'What we do & don’t do', desc: 'Our research boundaries, stated clearly', href: '#expectations' },
-      { label: 'Research FAQs', desc: 'Answers on SEBI registration, products and the FORT process', href: '#faq' },
+      { label: 'SEBI Investor Charter', desc: 'Investor rights and duties, client terms and our regulatory details', href: '#/desk/charter' },
+      { label: 'Disclosures & Grievances', desc: 'What you get, what we don’t do, complaint data and escalation', href: '#/desk/disclosures' },
+      { label: 'Research FAQs', desc: 'Searchable answers on SEBI rules, products and the FORT process', href: '#/desk/faqs' },
     ],
   },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ]
-
-// Homepage sections that belong to the "Governance" menu (used to highlight it while scrolling).
-export const GOVERNANCE_IDS = ['expectations', 'faq', 'contact']
 
 // Research process: five stages, shown on the homepage.
 export const JOURNEY = [
@@ -120,7 +121,7 @@ export const DISCIPLINE = [
 ]
 
 // The three research products. Each has its own page at #/product/<id>,
-// and all three are explained side by side on the Products page (#/products).
+// and all three are compared side by side in the Product Comparison Matrix (#/compare).
 export const SERVICES = [
   {
     id: 'sankalp',
@@ -347,41 +348,150 @@ export const EXPECT = {
   ],
 }
 
-export const ONBOARDING = [
-  { title: 'Initial enquiry', text: 'Submit an enquiry or contact our desk to discuss products, research scope, and fee structure.' },
-  { title: 'KYC verification', text: 'Complete mandatory KYC verification in accordance with SEBI Research Analyst regulations.' },
-  { title: 'Terms & agreement', text: 'Review the scope of research services, risk disclosures, and client terms before onboarding.' },
-  { title: 'Official fee payment', text: 'Remit the research fee strictly through official, traceable banking channels.' },
-  { title: 'Research delivery', text: 'Receive published reports, quarterly reviews, and updates through verified communication channels.' },
-]
-
+// Research FAQs (Investor Desk). `cat` drives the category filter.
+export const FAQ_CATS = ['All', 'SEBI & Compliance', 'Products', 'Process']
 export const FAQS = [
   {
+    cat: 'SEBI & Compliance',
     q: 'Is Arham Quant registered with SEBI?',
-    a: `Yes. We are registered with SEBI as a Research Analyst (registration no. ${FIRM.sebiReg}). Registration details are listed in the Contact section. Registration does not guarantee performance or returns.`,
+    a: `Yes. We are registered with SEBI as a Research Analyst (registration no. ${FIRM.sebiReg}). Registration details are listed in the SEBI Investor Charter on the Investor Desk. Registration does not guarantee performance or returns.`,
   },
   {
+    cat: 'SEBI & Compliance',
     q: 'Do you manage my money or trade on my behalf?',
     a: 'No. We provide research only. All investment decisions and trades are made by you, through your own broker and demat account.',
   },
   {
+    cat: 'SEBI & Compliance',
     q: 'Are returns guaranteed?',
     a: 'No. Investments in the securities market are subject to market risks and returns are never guaranteed. Losses are possible.',
   },
   {
+    cat: 'Products',
     q: 'Which product is right for me?',
     a: 'SANKALP suits long-term investors who want one carefully researched stock each month. EDGE suits growth-oriented investors who accept higher risk for a focused portfolio of up to 15 stocks. SHIFT suits those who prefer diversified, sector-level exposure through ETFs with a value and contrarian lens. “Find Your Perfect Product” can help you narrow it down.',
   },
   {
+    cat: 'Process',
     q: 'What is the FORT framework?',
     a: 'FORT stands for Fundamental soundness, growth Outlook, market Risk and investment Trigger. Every company is examined on all four, both quantitatively and qualitatively, so the key questions stay the same whoever does the research.',
   },
   {
+    cat: 'Process',
     q: 'How are reports and alerts delivered?',
     a: 'Through our official registered channels, such as email, to the contact details verified during onboarding.',
   },
   {
+    cat: 'SEBI & Compliance',
     q: 'How do I raise a complaint?',
     a: 'Contact our grievance desk first. If unresolved, escalate on SEBI SCORES and then the SMART ODR portal.',
   },
+  {
+    cat: 'Products',
+    q: 'How do SANKALP, EDGE and SHIFT differ from one another?',
+    a: 'SANKALP adds one fundamentally researched stock each month for long-term compounding. EDGE builds a focused portfolio of up to 15 stocks that combine fundamental strength with price momentum. SHIFT takes value and contrarian sector positions through liquid ETFs. The Product Comparison Matrix sets them side by side.',
+  },
+  {
+    cat: 'Products',
+    q: 'Can I subscribe to more than one product?',
+    a: 'Yes. Many investors combine products to blend styles, for example SANKALP for long-term compounding alongside SHIFT for sector exposure. Combinations reflect research styles only and are not a recommended allocation.',
+  },
+  {
+    cat: 'Process',
+    q: 'How does onboarding work?',
+    a: 'Send an enquiry, complete mandatory KYC, review and accept the client terms (MITC), and pay the research fee through official banking channels only. Research is then delivered to your verified contact details.',
+  },
 ]
+
+// ── Investor Desk ────────────────────────────────────────────
+export const INVESTOR_CHARTER = {
+  vision: 'Invest with knowledge & safety.',
+  mission:
+    'Every investor should be able to invest in the right investment products based on their needs, manage and monitor them to meet their goals, access reports and enjoy financial wellness.',
+  business: [
+    'Publish research reports based on the research activities of the Research Analyst.',
+    'Provide an independent, unbiased view on securities.',
+    'Offer unbiased recommendations, disclosing financial interests in recommended securities.',
+    'Base research recommendations on publicly available information and known observations.',
+    'Conduct an annual audit and disclose all conflicts of interest.',
+  ],
+  dos: [
+    'Always deal with SEBI-registered Research Analysts and verify registration on the SEBI website.',
+    'Pay research fees only through official banking channels and keep the payment receipts.',
+    'Read all disclosures, risk factors and terms before acting on any research report.',
+    'Use SEBI SCORES or SMART ODR if any grievance remains unresolved.',
+  ],
+  donts: [
+    'Do not share demat login credentials, OTPs or trading account passwords with anyone.',
+    'Do not fall for promises of assured, guaranteed or fixed stock market returns.',
+    'Do not transfer funds to personal bank accounts or act on unsolicited social-media tips.',
+  ],
+}
+
+// Most Important Terms & Conditions.
+export const MITC = [
+  {
+    title: 'Scope of Service',
+    summary: 'Independent equity and ETF research only. No execution or custody.',
+    detail:
+      'We provide independent equity and ETF research and recommendations only. We do not execute trades, provide discretionary or non-discretionary portfolio management, handle funds, or hold client funds, demat accounts or securities.',
+    tone: 'navy',
+  },
+  {
+    title: 'Fee & Payment Rules',
+    summary: 'A SEBI-regulated fee, paid through traceable banking channels only.',
+    detail:
+      'Research fees are charged in line with SEBI Research Analyst regulations, including the statutory fee caps for individual and HUF clients. Payment is accepted only through official, traceable banking channels (NEFT / IMPS / RTGS / UPI / cheque), never in cash or into personal accounts.',
+    tone: 'green',
+  },
+  {
+    title: 'Risk & No-Guarantee',
+    summary: 'Market investments carry risk; registration does not guarantee returns.',
+    detail:
+      'Investments in the securities market are subject to market risks, including loss of principal. Registration granted by SEBI, enlistment with BSE and certification from NISM in no way guarantee the performance of the Research Analyst or assure returns to investors.',
+    tone: 'gold',
+  },
+  {
+    title: 'Client Consent & KYC',
+    summary: 'Mandatory KYC and explicit acceptance of these terms before onboarding.',
+    detail:
+      'KYC verification (PAN, identity and contact details) and written or electronic consent to these terms and the client agreement are required before paid onboarding and delivery of research.',
+    tone: 'teal',
+  },
+]
+
+export const DISCLOSURES = [
+  {
+    icon: 'cpu',
+    label: 'Technology & Tool Disclosure',
+    title: 'AI & quantitative tool usage',
+    points: [
+      { h: 'Quantitative models with human validation', t: 'We use proprietary quantitative research models and data-processing tools to evaluate and rank equities and ETFs on fundamental, valuation, risk and market-signal parameters. Every output goes through structured analyst validation.' },
+      { h: 'Scope, oversight & confidentiality', t: 'Automated and AI-assisted tools are used only for data aggregation and quantitative scoring. Final research views remain subject to analyst oversight, and client and research data are kept confidential at all times.' },
+    ],
+  },
+  {
+    icon: 'scale',
+    label: 'Standard Disclosures',
+    title: 'Conflict of interest',
+    points: [
+      { h: 'Ownership & holdings', t: 'The Research Analyst, the registered entity or its associates may or may not hold positions in covered securities. Report-level ownership and financial-interest disclosures are stated in every published research report, as SEBI RA regulations require.' },
+      { h: 'Compensation & editorial independence', t: 'We have received no compensation from any company covered in our research in the past 12 months, have no investment banking, merchant banking or brokerage relationship with covered companies, and work with full editorial independence.' },
+    ],
+  },
+]
+
+// SEBI Annexure-B complaint data. [EDIT] month / figures each month.
+export const COMPLAINT_MONTH = '[EDIT Month / Year]'
+export const COMPLAINT_MONTHLY = [
+  { source: 'Directly from investors', start: 0, received: 0, resolved: 0, pending: 0, over3: 0, avg: '0 days' },
+  { source: 'SEBI (SCORES)', start: 0, received: 0, resolved: 0, pending: 0, over3: 0, avg: '0 days' },
+  { source: 'Other sources (if any)', start: 0, received: 0, resolved: 0, pending: 0, over3: 0, avg: '0 days' },
+  { source: 'Grand total', start: 0, received: 0, resolved: 0, pending: 0, over3: 0, avg: '0 days', total: true },
+]
+export const COMPLAINT_ANNUAL = [
+  { year: 'FY 2023–24 [EDIT]', carried: 0, received: 0, resolved: 0, pending: 0 },
+  { year: 'FY 2024–25 [EDIT]', carried: 0, received: 0, resolved: 0, pending: 0 },
+  { year: 'FY 2025–26 (YTD) [EDIT]', carried: 0, received: 0, resolved: 0, pending: 0 },
+]
+
