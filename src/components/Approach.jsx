@@ -6,18 +6,6 @@ export default function Approach() {
   return (
     <section id="how-we-research" className="band band-soft">
       <div className="container">
-        <Reveal className="intro">
-          <span className="badge badge-gold">How We Research</span>
-          <h2 className="h2">A structured approach to equity research.</h2>
-          <p className="lead">
-            Arham Quant brings together quantitative research and models with qualitative fundamental research to
-            evaluate businesses, understand their prospects, and identify the factors that may influence an investment
-            view.
-          </p>
-        </Reveal>
-
-        <Reveal className="rule rule-lg" aria-hidden="true" />
-
         <div className="split">
           <Reveal className="split-l">
             <p className="mono kicker-green">Our Approach</p>

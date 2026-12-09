@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FIRM, SERVICES } from '../data.js'
+import { FIRM } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 import { mailEnquiry } from './Contact.jsx'
@@ -10,22 +10,20 @@ const jump = (id) => (e) => {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-const NOT_SURE = 'Not sure yet, please guide me'
-
 // Short enquiry form beside the hero text; the full form stays in the "Private research enquiry" section.
 function QuickEnquiry() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', product: NOT_SURE, notes: '' })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', notes: '' })
   const [error, setError] = useState('')
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   const submit = (e) => {
     e.preventDefault()
-    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) {
-      setError('Please enter your name and a valid email address.')
+    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || form.phone.replace(/\D/g, '').length < 10) {
+      setError('Please enter your name, a valid email address and a phone number.')
       return
     }
     setError('')
-    mailEnquiry(form.product === NOT_SURE ? 'choosing the right product' : form.product, form)
+    mailEnquiry('your research products', form)
   }
 
   return (
@@ -49,19 +47,10 @@ function QuickEnquiry() {
           />
         </label>
         <label>
-          <span>Phone</span>
+          <span>Phone *</span>
           <input type="tel" value={form.phone} onChange={set('phone')} placeholder="+91" autoComplete="tel" />
         </label>
       </div>
-      <label>
-        <span>Interested in</span>
-        <select value={form.product} onChange={set('product')}>
-          <option>{NOT_SURE}</option>
-          {SERVICES.map((s) => (
-            <option key={s.name}>{s.name}</option>
-          ))}
-        </select>
-      </label>
       <label>
         <span>Message</span>
         <textarea rows={2} value={form.notes} onChange={set('notes')} placeholder="Your question (optional)" />
