@@ -10,7 +10,7 @@ import Matcher from './components/Matcher.jsx'
 // Stock Score section is hidden for now — kept for future use.
 // import Scorecard from './components/Scorecard.jsx'
 import Contact from './components/Contact.jsx'
-import UpNext from './components/UpNext.jsx'
+import OurProducts from './components/OurProducts.jsx'
 import Footer from './components/Footer.jsx'
 import Analyser from './components/Analyser.jsx'
 import PortfolioCta from './components/PortfolioCta.jsx'
@@ -73,39 +73,7 @@ export default function App() {
             <Research />
             <Discipline />
             {/* Stock Score — hidden for now, kept for future use: <Scorecard … /> */}
-            <UpNext
-              label="Up Next · Research Products"
-              title="SANKALP, EDGE & SHIFT"
-              text="Explore dedicated pages for each of our three research products, or review them side by side in the Product Comparison Matrix."
-              cta="Explore SANKALP"
-              href="#/product/sankalp"
-              items={[
-                {
-                  title: 'SANKALP · Monthly Compounders',
-                  text: 'One fundamentally researched stock each month for long-term wealth compounding.',
-                  href: '#/product/sankalp',
-                  tone: 'green',
-                },
-                {
-                  title: 'EDGE · Fundamentum Growth',
-                  text: 'Up to 15 stocks combining fundamental strength with price momentum.',
-                  href: '#/product/edge',
-                  tone: 'navy',
-                },
-                {
-                  title: 'SHIFT · Value & Contrarian',
-                  text: 'Data-driven value and contrarian sector allocation through liquid ETFs.',
-                  href: '#/product/alphashift',
-                  tone: 'gold',
-                },
-                {
-                  title: 'Product Comparison Matrix',
-                  text: 'Compare all three research products side by side.',
-                  href: '#/compare',
-                  tone: 'teal',
-                },
-              ]}
-            />
+            <OurProducts />
             <Contact service={service} onService={setService} />
           </>
         )}
