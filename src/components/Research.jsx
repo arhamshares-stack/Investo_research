@@ -11,6 +11,7 @@ const stickAt = (i) => STICK_TOP + i * STEP
 function FortCard({ f, i, cardRef, style }) {
   return (
     <article ref={cardRef} id={f.id} className={`fort-card fc-${f.tone}`} style={style}>
+      {cardRef && <i className="fc-shade" aria-hidden="true" />}
       <header className="fc-head">
         <span className="fc-tile" aria-hidden="true">
           {f.letter}
@@ -72,23 +73,28 @@ export default function Research() {
   // As each card slides over the previous one, the covered card eases back (scale + fade) like a deck.
   useEffect(() => {
     let raf = 0
+    let last = -1
+    const prev = [] // last values written, so unchanged cards are not touched
     const update = () => {
       raf = 0
       const els = cards.current.filter(Boolean)
       if (!els.length || els[0].offsetParent === null) return // hidden on small screens
+      // Read every position first, then write: mixing the two forces a layout per card (the old lag).
+      const rects = els.map((el) => el.getBoundingClientRect())
+      const line = window.innerHeight * 0.45
       let top = 0
-      els.forEach((el, i) => {
-        const nextEl = els[i + 1]
-        let p = 0
-        if (nextEl) {
-          const r = el.getBoundingClientRect()
-          const n = nextEl.getBoundingClientRect()
-          p = Math.min(1, Math.max(0, (r.bottom - n.top) / (r.height - STEP)))
-        }
-        el.style.setProperty('--p', p.toFixed(3))
-        if (el.getBoundingClientRect().top <= window.innerHeight * 0.45) top = i
+      rects.forEach((r, i) => {
+        const n = rects[i + 1]
+        const p = n ? Math.min(1, Math.max(0, (r.bottom - n.top) / (r.height - STEP))) : 0
+        if (r.top <= line) top = i
+        const q = Math.round(p * 200) / 200
+        if (prev[i] === q) return
+        prev[i] = q
+        els[i].style.transform = `translate3d(0,0,0) scale(${1 - q * 0.06})`
+        const shade = els[i].querySelector('.fc-shade')
+        if (shade) shade.style.opacity = (q * 0.5).toFixed(3)
       })
-      setActive(top)
+      if (top !== last) setActive((last = top))
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)

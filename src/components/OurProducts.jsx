@@ -25,7 +25,7 @@ const WAYS = [
   {
     icon: 'gauge',
     tone: 'gold',
-    title: 'Find your perfect product',
+    title: 'Find suitable product for you',
     text: 'Answer a few quick questions and get matched to the research that suits you.',
     href: '#/matcher',
   },

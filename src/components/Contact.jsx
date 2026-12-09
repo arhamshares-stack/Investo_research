@@ -47,6 +47,26 @@ export function CopyRow({ label, value }) {
   )
 }
 
+// Opens the visitor's email app with the enquiry filled in (shared by this form and the hero quick enquiry).
+export function mailEnquiry(product, { name, email, phone, horizon, notes }) {
+  const subject = encodeURIComponent(`Research enquiry: ${product}`)
+  const body = encodeURIComponent(
+    [
+      `Hello ${FIRM.brand} research desk,`,
+      '',
+      `I would like to know more about ${product}.`,
+      '',
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone || '-'}`,
+      horizon ? `Investment horizon: ${horizon}` : '',
+      '',
+      notes ? `Notes / questions:\n${notes}` : '',
+    ].join('\n'),
+  )
+  window.location.href = `mailto:${FIRM.email}?subject=${subject}&body=${body}`
+}
+
 const HORIZONS = ['Under 1 year', '1–3 years', '3–5 years', '5+ years']
 
 // "Private research enquiry": the enquiry form plus the research desk and regulatory details (homepage, #contact).
@@ -72,22 +92,7 @@ export default function Contact({ service, onService }) {
       return
     }
     setError('')
-    const subject = encodeURIComponent(`Research enquiry: ${product}`)
-    const body = encodeURIComponent(
-      [
-        `Hello ${FIRM.brand} research desk,`,
-        '',
-        `I would like to know more about ${product}.`,
-        '',
-        `Name: ${form.name}`,
-        `Email: ${form.email}`,
-        `Phone: ${form.phone || '-'}`,
-        `Investment horizon: ${form.horizon}`,
-        '',
-        form.notes ? `Notes / questions:\n${form.notes}` : '',
-      ].join('\n'),
-    )
-    window.location.href = `mailto:${FIRM.email}?subject=${subject}&body=${body}`
+    mailEnquiry(product, form)
   }
 
   return (
