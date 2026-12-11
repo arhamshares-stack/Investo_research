@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pms-analyser.html
+
+Sitemap: https://arhamquant.com/sitemap.xml

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import Approach, { Process } from './components/Approach.jsx'
+import Approach from './components/Approach.jsx'
 import Research, { Discipline } from './components/Research.jsx'
 import Compare from './components/Products.jsx'
 import InvestorDesk from './components/InvestorDesk.jsx'
@@ -69,7 +69,6 @@ export default function App() {
           <>
             <Hero />
             <Approach />
-            <Process />
             <Research />
             <Discipline />
             {/* Stock Score — hidden for now, kept for future use: <Scorecard … /> */}

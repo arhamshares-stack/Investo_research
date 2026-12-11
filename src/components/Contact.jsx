@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FIRM, SERVICES } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
+import { leadsEnabled, sendLead } from '../leads.js'
 
 async function copyText(text) {
   try {
@@ -74,6 +75,8 @@ export default function Contact({ service, onService }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', horizon: '3–5 years', notes: '' })
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState('')
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   // The quiz can pre-select a combination (e.g. "SANKALP + EDGE"), so keep that as an option too.
@@ -81,10 +84,15 @@ export default function Contact({ service, onService }) {
   const options = service && !products.includes(service) ? [...products, service] : products
   const product = service || products[0]
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
+    const digits = form.phone.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '')
     if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) {
       setError('Please enter your name and a valid email address.')
+      return
+    }
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setError('Please enter a valid 10-digit mobile number.')
       return
     }
     if (!agree) {
@@ -92,7 +100,12 @@ export default function Contact({ service, onService }) {
       return
     }
     setError('')
-    mailEnquiry(product, form)
+    if (!leadsEnabled) return mailEnquiry(product, form) // sheet not connected yet: email the desk instead
+    setSending(true)
+    const res = await sendLead('enquiry', { ...form, phone: `+91 ${digits}`, product })
+    setSending(false)
+    if (res.ok) setSent(form.name.trim().split(' ')[0])
+    else setError(`We couldn't send this right now. Please try again, or email us at ${FIRM.email}.`)
   }
 
   return (
@@ -134,7 +147,7 @@ export default function Contact({ service, onService }) {
             </div>
             <div className="enq-grid enq-3">
               <label>
-                <span>Phone</span>
+                <span>Phone *</span>
                 <input
                   type="tel"
                   value={form.phone}
@@ -181,12 +194,17 @@ export default function Contact({ service, onService }) {
                 <Icon name="alert" size={15} /> {error}
               </p>
             )}
-            <button type="submit" className="btn btn-primary">
-              Send Enquiry <Icon name="send" size={15} />
-            </button>
-            <p className="enq-fine">
-              Opens your email app with the enquiry filled in. Nothing is stored on this website.
-            </p>
+            {sent ? (
+              <p className="enq-ok" role="status">
+                <Icon name="checkCircle" size={18} /> Thank you, {sent}. Your enquiry has reached our research desk and
+                we will get back to you shortly.
+              </p>
+            ) : (
+              <button type="submit" className="btn btn-primary" disabled={sending}>
+                {sending ? 'Sending…' : 'Send Enquiry'} <Icon name="send" size={15} />
+              </button>
+            )}
+            <p className="enq-fine">Your details go only to our research desk and are used to reply to this enquiry.</p>
           </Reveal>
 
           <div className="desk-side">

@@ -1,71 +1,11 @@
-import { useState } from 'react'
-import { FIRM } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
-import { mailEnquiry } from './Contact.jsx'
+import BookCall from './BookCall.jsx'
 
 // Scroll to a homepage section without touching the URL hash (the hash drives the page router).
 const jump = (id) => (e) => {
   e.preventDefault()
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-// Short enquiry form beside the hero text; the full form stays in the "Private research enquiry" section.
-function QuickEnquiry() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', notes: '' })
-  const [error, setError] = useState('')
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
-
-  const submit = (e) => {
-    e.preventDefault()
-    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || form.phone.replace(/\D/g, '').length < 10) {
-      setError('Please enter your name, a valid email address and a phone number.')
-      return
-    }
-    setError('')
-    mailEnquiry('your research products', form)
-  }
-
-  return (
-    <Reveal as="form" delay={180} className="enq hero-enq" onSubmit={submit} noValidate>
-      <p className="mono kicker-green">Quick Enquiry</p>
-      <h3>Talk to our research desk</h3>
-      <p className="enq-sub">Leave your details and we will get back to you from our official email.</p>
-      <label>
-        <span>Full Name *</span>
-        <input value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" />
-      </label>
-      <div className="enq-grid">
-        <label>
-          <span>Email *</span>
-          <input
-            type="email"
-            value={form.email}
-            onChange={set('email')}
-            placeholder="name@email.com"
-            autoComplete="email"
-          />
-        </label>
-        <label>
-          <span>Phone *</span>
-          <input type="tel" value={form.phone} onChange={set('phone')} placeholder="+91" autoComplete="tel" />
-        </label>
-      </div>
-      <label>
-        <span>Message</span>
-        <textarea rows={2} value={form.notes} onChange={set('notes')} placeholder="Your question (optional)" />
-      </label>
-      {error && (
-        <p className="enq-err" role="alert">
-          <Icon name="alert" size={15} /> {error}
-        </p>
-      )}
-      <button type="submit" className="btn btn-primary">
-        Send Enquiry <Icon name="send" size={15} />
-      </button>
-      <p className="enq-fine">SEBI RA: {FIRM.sebiReg} · Opens your email app. Nothing is stored on this website.</p>
-    </Reveal>
-  )
 }
 
 export default function Hero() {
@@ -107,7 +47,7 @@ export default function Hero() {
             </Reveal>
           </div>
         </div>
-        <QuickEnquiry />
+        <BookCall delay={180} />
       </div>
     </section>
   )

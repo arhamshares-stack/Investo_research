@@ -22,6 +22,21 @@ export const FIRM = {
   principalOfficerEmail: 'principalofficer@arham.com', // [EDIT]
 }
 
+/* "Book a free call" schedule, in IST. Matches FIRM.hours above; edit both together.
+   days: 0 = Sunday … 6 = Saturday. A slot can be booked only if it starts at least `leadMinutes` from now (IST),
+   so at 12:35 PM the 1:00 PM slot is already closed. `closed` lists holidays as 'YYYY-MM-DD'.
+   Keep these in step with CALL_* in google-apps-script/inquiry.gs, which re-checks every booking. */
+export const CALL = {
+  days: [1, 2, 3, 4, 5],
+  start: '09:30',
+  end: '18:00', // last slot starts 30 min before this
+  stepMinutes: 30,
+  leadMinutes: 30,
+  daysShown: 7,
+  closed: [], // e.g. ['2026-12-25']
+  callMinutes: 15,
+}
+
 // Header navigation. `href` is a hash: "#/..." opens a page, "#id" scrolls to a homepage section.
 export const NAV = [
   { id: 'home', label: 'Home', href: '#home' },

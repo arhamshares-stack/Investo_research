@@ -65,15 +65,12 @@ function FortCard({ f, i, cardRef, style }) {
 // "FORT Framework": sticky intro and pillar index on the left, a deck of cards that stack on scroll on the right.
 export default function Research() {
   const [tab, setTab] = useState(0) // mobile switcher
-  const [active, setActive] = useState(0) // desktop: card currently on top
   const cards = useRef([])
-  const marks = useRef([])
   const next = (tab + 1) % FORT.length
 
   // As each card slides over the previous one, the covered card eases back (scale + fade) like a deck.
   useEffect(() => {
     let raf = 0
-    let last = -1
     const prev = [] // last values written, so unchanged cards are not touched
     const update = () => {
       raf = 0
@@ -81,12 +78,9 @@ export default function Research() {
       if (!els.length || els[0].offsetParent === null) return // hidden on small screens
       // Read every position first, then write: mixing the two forces a layout per card (the old lag).
       const rects = els.map((el) => el.getBoundingClientRect())
-      const line = window.innerHeight * 0.45
-      let top = 0
       rects.forEach((r, i) => {
         const n = rects[i + 1]
         const p = n ? Math.min(1, Math.max(0, (r.bottom - n.top) / (r.height - STEP))) : 0
-        if (r.top <= line) top = i
         const q = Math.round(p * 200) / 200
         if (prev[i] === q) return
         prev[i] = q
@@ -94,7 +88,6 @@ export default function Research() {
         const shade = els[i].querySelector('.fc-shade')
         if (shade) shade.style.opacity = (q * 0.5).toFixed(3)
       })
-      if (top !== last) setActive((last = top))
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -109,8 +102,6 @@ export default function Research() {
     }
   }, [])
 
-  const goTo = (i) => marks.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-
   return (
     <section id="fort" className="band band-soft fort">
       <div className="container fort-grid">
@@ -124,28 +115,6 @@ export default function Research() {
               FORT brings structure to our research by connecting financial evidence, business context, market
               conditions, and emerging opportunities into a disciplined investment view.
             </p>
-          </Reveal>
-          <Reveal as="ol" delay={80} className="fort-index" aria-label="FORT pillars">
-            {FORT.map((f, i) => (
-              <li key={f.id}>
-                <button
-                  type="button"
-                  className={`fi-${f.tone} ${active === i ? 'is-on' : ''}`}
-                  aria-current={active === i ? 'step' : undefined}
-                  onClick={() => goTo(i)}
-                >
-                  <span className="fi-tile">{f.letter}</span>
-                  <span className="fi-txt">
-                    <b>
-                      {f.pre}
-                      {f.letter}
-                      {f.post}
-                    </b>
-                    <small>{f.examines}</small>
-                  </span>
-                </button>
-              </li>
-            ))}
           </Reveal>
           <p className="fort-note">
             Note: Indicators and questions may vary by sector, business model, and stage of the cycle.
@@ -184,12 +153,6 @@ export default function Research() {
         <div className="fort-stack">
           {FORT.map((f, i) => (
             <div key={f.id} className="fort-slot">
-              <span
-                ref={(el) => (marks.current[i] = el)}
-                className="fort-mark"
-                style={{ scrollMarginTop: stickAt(i) }}
-                aria-hidden="true"
-              />
               <FortCard
                 f={f}
                 i={i}
