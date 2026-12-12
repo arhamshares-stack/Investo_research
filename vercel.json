@@ -1,21 +1,11 @@
 {
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.arhamquant.com" }],
-      "destination": "https://arhamquant.com/:path*",
-      "permanent": true
-    },
-    { "source": "/website", "destination": "/", "permanent": true },
-    { "source": "/website/", "destination": "/", "permanent": true },
-    { "source": "/webiste", "destination": "/", "permanent": true },
-    { "source": "/webiste/", "destination": "/", "permanent": true }
-  ],
   "headers": [
     {
       "source": "/pms-analyser.html",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
-  "rewrites": [{ "source": "/((?!.*\\.).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
