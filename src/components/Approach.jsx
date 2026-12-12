@@ -6,29 +6,15 @@ export default function Approach() {
   return (
     <section id="how-we-research" className="band band-soft">
       <div className="container">
-        <div className="split">
-          <Reveal className="split-l">
-            <span className="badge badge-blue">Our Approach</span>
-            <h2 className="h2 ap-h">Screen with data. Validate with understanding.</h2>
-          </Reveal>
-          <Reveal delay={80} className="split-r panel">
-            <p className="body">
-              Our process begins with data—quantitative research helps us measure, scan the investment universe,
-              identify patterns, compare companies, and shortlist opportunities. Qualitative research then investigates
-              the business behind the numbers—its competitive position, management, growth drivers, and risks—testing
-              assumptions and challenging what the data appears to show.
-            </p>
-            <p className="panel-foot">
-              Together, these research lenses support a structured, evidence-led investment view.
-            </p>
-          </Reveal>
-        </div>
-
         <div id="research-process" className="ap-process">
           <Reveal className="ap-sub">
-            <p className="mono kicker-green">Research Process</p>
-            <h3 className="h3">From Screening to Conviction.</h3>
-            <p className="body">Five stages. One disciplined research process. FORT at every step.</p>
+            <span className="badge badge-blue">Our Approach</span>
+            <h2 className="h2">Screen with data. Validate with understanding.</h2>
+            <p className="lead">
+              We start with data to scan the market, compare companies and shortlist ideas. Then qualitative research
+              tests the business behind the numbers (its position, management, growth drivers and risks) for a
+              structured, evidence-led investment view.
+            </p>
           </Reveal>
           <ol className="stages">
             {JOURNEY.map((s, i) => (

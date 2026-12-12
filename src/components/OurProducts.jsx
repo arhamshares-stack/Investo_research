@@ -38,7 +38,7 @@ export default function OurProducts() {
         <Reveal className="op-card">
           <div className="op-head">
             <p className="mono kicker-green">Up Next · Our Products</p>
-            <h2>Research products for every kind of investor.</h2>
+            <h2>Products for every investor.</h2>
             <p className="body">
               Each product follows its own research process, holding style and time horizon, and the range keeps
               growing. Explore each one from the Products menu, or start with one of these.
