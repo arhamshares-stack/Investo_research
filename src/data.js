@@ -7,7 +7,7 @@ export const FIRM = {
   brand: 'Arham Quant',
   tagline: 'Research. Clarity. Conviction.',
   email: 'compliance@arhamquant.com',
-  phone: '+91 7433 066 660',
+  phone: '+91 261-6794070',
   hours: 'Mon – Fri, 9:30 AM – 6:00 PM IST',
   registeredName: 'ARHAM QUANT RESEARCH PRIVATE LIMITED',
   sebiReg: 'INH000032832',
@@ -15,7 +15,7 @@ export const FIRM = {
   cin: 'U66190GJ2011PTC066522',
   office: 'U-8, Jolly Plaza, Athwagate, Surat, Gujarat – 395001',
   complianceOfficer: '[Compliance Officer Name] · compliance@arhamquant.com', // [EDIT]
-  grievance: 'compliance@arhamquant.com · +91 7433 066 660',
+  grievance: 'compliance@arhamquant.com · +91 261-6794070',
   registrationStatus: 'Registered as a Research Analyst with SEBI, registration no. INH000032832',
   complianceEmail: 'compliance@arhamquant.com',
   principalOfficer: 'principalofficer@arham.com', // [EDIT]
