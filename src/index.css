@@ -532,6 +532,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--head); line-height:
 .bk-time:hover:not(:disabled) { border-color: var(--green); background: var(--mint); }
 .bk-time.is-on { border-color: var(--green); background: var(--green); color: #fff; }
 .bk-time:disabled { border-color: var(--line-2); background: var(--surface-2); color: var(--muted); opacity: 0.55; text-decoration: line-through; cursor: not-allowed; }
+.bk-time.is-full { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.1; opacity: 0.75; text-decoration: none; }
+.bk-time.is-full s { color: var(--muted); }
+.bk-time.is-full small { font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #b45309; }
 
 .bk-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
 .bk-hours { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--note); }

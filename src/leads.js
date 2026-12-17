@@ -1,7 +1,7 @@
 import { INQUIRY_URL } from './auth.js'
 import { CALL } from './data.js'
 
-/* Talks to the Google Apps Script web app on the "arhamquant_inquiry" sheet (google-apps-script/inquiry.gs).
+/* Talks to the Google Apps Script web app on the "Arham Quant Website Leads" sheet (google-apps-script/inquiry.gs).
    POST sends a text/plain body (a "simple" request, so no CORS preflight); Apps Script answers through a
    redirect that does allow cross-origin reads, so the reply ({ ok, error }) can be shown to the visitor. */
 

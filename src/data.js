@@ -8,13 +8,14 @@ export const FIRM = {
   tagline: 'Research. Clarity. Conviction.',
   email: 'compliance@arhamquant.com',
   phone: '+91 261-6794070',
-  hours: 'Mon – Fri, 9:30 AM – 6:00 PM IST',
+  hours: 'Mon – Sat, 9:30 AM – 6:00 PM IST',
   registeredName: 'ARHAM QUANT RESEARCH PRIVATE LIMITED',
   sebiReg: 'INH000032832',
   bseEnlistment: '0000', // [EDIT] BSE enlistment no.
   cin: 'U66190GJ2011PTC066522',
   office: 'U-8, Jolly Plaza, Athwagate, Surat, Gujarat – 395001',
-  complianceOfficer: '[Compliance Officer Name] · compliance@arhamquant.com', // [EDIT]
+  complianceOfficerName: 'Deval Shah',
+  complianceOfficer: 'Deval Shah · compliance@arhamquant.com',
   grievance: 'compliance@arhamquant.com · +91 261-6794070',
   registrationStatus: 'Registered as a Research Analyst with SEBI, registration no. INH000032832',
   complianceEmail: 'compliance@arhamquant.com',
@@ -27,7 +28,7 @@ export const FIRM = {
    so at 12:35 PM the 1:00 PM slot is already closed. `closed` lists holidays as 'YYYY-MM-DD'.
    Keep these in step with CALL_* in google-apps-script/inquiry.gs, which re-checks every booking. */
 export const CALL = {
-  days: [1, 2, 3, 4, 5],
+  days: [1, 2, 3, 4, 5, 6], // Mon – Sat
   start: '09:30',
   end: '18:00', // last slot starts 30 min before this
   stepMinutes: 30,
@@ -47,22 +48,53 @@ export const NAV = [
       {
         label: 'Our Products',
         children: [
-          { label: 'SANKALP', desc: 'One stock each month, for long-term compounding', href: '#/product/sankalp', tone: 'green' },
-          { label: 'EDGE', desc: 'Up to 15 stocks: fundamentals + price momentum', href: '#/product/edge', tone: 'navy' },
-          { label: 'SHIFT', desc: 'Emerging sector themes through high-liquidity ETFs', href: '#/product/alphashift', tone: 'gold' },
+          {
+            label: 'SANKALP',
+            desc: 'One stock each month, for long-term compounding',
+            href: '#/product/sankalp',
+            tone: 'green',
+          },
+          {
+            label: 'EDGE',
+            desc: 'Up to 15 stocks: fundamentals + price momentum',
+            href: '#/product/edge',
+            tone: 'navy',
+          },
+          {
+            label: 'SHIFT',
+            desc: 'Emerging sector themes through high-liquidity ETFs',
+            href: '#/product/alphashift',
+            tone: 'gold',
+          },
         ],
       },
       { label: 'Product Comparison Matrix', desc: 'Compare SANKALP, EDGE and SHIFT side by side', href: '#/compare' },
-      { label: 'Find Your Perfect Product', desc: 'Answer 3 quick questions to see which product suits you', href: '#/matcher' },
+      {
+        label: 'Find Your Perfect Product',
+        desc: 'Answer 3 quick questions to see which product suits you',
+        href: '#/matcher',
+      },
     ],
   },
   {
     id: 'desk',
     label: 'Investor Desk',
     items: [
-      { label: 'SEBI Investor Charter', desc: 'Investor rights and duties, client terms and our regulatory details', href: '#/desk/charter' },
-      { label: 'Disclosures & Grievances', desc: 'What you get, what we don’t do, complaint data and escalation', href: '#/desk/disclosures' },
-      { label: 'Research FAQs', desc: 'Searchable answers on SEBI rules, products and the FORT process', href: '#/desk/faqs' },
+      {
+        label: 'SEBI Investor Charter',
+        desc: 'Investor rights and duties, client terms and our regulatory details',
+        href: '#/desk/charter',
+      },
+      {
+        label: 'Disclosures & Grievances',
+        desc: 'What you get, what we don’t do, complaint data and escalation',
+        href: '#/desk/disclosures',
+      },
+      {
+        label: 'Research FAQs',
+        desc: 'Searchable answers on SEBI rules, products and the FORT process',
+        href: '#/desk/faqs',
+      },
     ],
   },
   { id: 'contact', label: 'Contact', href: '#contact' },
@@ -70,9 +102,21 @@ export const NAV = [
 
 // Research process: five stages, shown on the homepage.
 export const JOURNEY = [
-  { title: 'Define & Scan', text: 'Define the investible universe and use initial quantitative filters to identify companies worth researching.', tone: 'navy' },
-  { title: 'Quantitative Research', text: 'Evaluate shortlisted companies using FORT indicators to measure their fundamentals, outlook, risk, and triggers.', tone: 'green' },
-  { title: 'Qualitative Research', text: 'Investigate the business, test assumptions, and challenge the numbers.', tone: 'gold' },
+  {
+    title: 'Define & Scan',
+    text: 'Define the investible universe and use initial quantitative filters to identify companies worth researching.',
+    tone: 'navy',
+  },
+  {
+    title: 'Quantitative Research',
+    text: 'Evaluate shortlisted companies using FORT indicators to measure their fundamentals, outlook, risk, and triggers.',
+    tone: 'green',
+  },
+  {
+    title: 'Qualitative Research',
+    text: 'Investigate the business, test assumptions, and challenge the numbers.',
+    tone: 'gold',
+  },
   { title: 'Investment View', text: 'Bring evidence, valuation, risks, and conviction together.', tone: 'teal' },
   { title: 'Review & Refresh', text: 'Track results, triggers, and changes to the investment thesis.', tone: 'deep' },
 ]
@@ -87,8 +131,17 @@ export const FORT = [
     short: 'Fundamental',
     tone: 'white',
     examines: 'The strength and quality of the business.',
-    quant: ['ROCE, ROE, and operating margins', 'Revenue and PAT growth, and cash-flow conversion', 'Debt/equity and interest coverage', 'Promoter holding, pledge, and ownership changes'],
-    qual: ['Business model, competitive strength, and industry position', 'Management credibility, governance, and capital allocation', 'Sustainability of profitability and quality of ownership'],
+    quant: [
+      'ROCE, ROE, and operating margins',
+      'Revenue and PAT growth, and cash-flow conversion',
+      'Debt/equity and interest coverage',
+      'Promoter holding, pledge, and ownership changes',
+    ],
+    qual: [
+      'Business model, competitive strength, and industry position',
+      'Management credibility, governance, and capital allocation',
+      'Sustainability of profitability and quality of ownership',
+    ],
     core: 'Is the company financially sound, fundamentally strong, and supported by credible ownership?',
   },
   {
@@ -99,8 +152,18 @@ export const FORT = [
     short: 'Outlook',
     tone: 'blue',
     examines: 'Growth visibility and durability.',
-    quant: ['3–5 year revenue, EBITDA/operating margin, and PAT CAGR', 'Latest quarterly and annual growth and margin trends', 'Consistency and earnings volatility', 'Forward P/E, PEG, and estimate revisions'],
-    qual: ['Drivers and sustainability of historical growth', 'Growth runway and competitive durability', 'Results against management commentary and expectations', 'Market sentiment and credibility of future earnings expectations'],
+    quant: [
+      '3–5 year revenue, EBITDA/operating margin, and PAT CAGR',
+      'Latest quarterly and annual growth and margin trends',
+      'Consistency and earnings volatility',
+      'Forward P/E, PEG, and estimate revisions',
+    ],
+    qual: [
+      'Drivers and sustainability of historical growth',
+      'Growth runway and competitive durability',
+      'Results against management commentary and expectations',
+      'Market sentiment and credibility of future earnings expectations',
+    ],
     core: 'Can the company sustain growth, and are expectations supported by performance?',
   },
   {
@@ -111,8 +174,18 @@ export const FORT = [
     short: 'Risk',
     tone: 'red',
     examines: 'Price and valuation risk.',
-    quant: ['Beta and standard deviation', 'Maximum drawdown and downside deviation', 'P/E, P/B, and EV/EBITDA relative to history and peers', 'PEG and valuation-implied growth'],
-    qual: ['Expectations already reflected in the price', 'Valuation comfort relative to growth quality and durability', 'Multiple-compression and downside risk', 'Margin of safety'],
+    quant: [
+      'Beta and standard deviation',
+      'Maximum drawdown and downside deviation',
+      'P/E, P/B, and EV/EBITDA relative to history and peers',
+      'PEG and valuation-implied growth',
+    ],
+    qual: [
+      'Expectations already reflected in the price',
+      'Valuation comfort relative to growth quality and durability',
+      'Multiple-compression and downside risk',
+      'Margin of safety',
+    ],
     core: 'Is the current market price justified by the company’s growth prospects, and what downside risk could investors face if expectations are not met?',
   },
   {
@@ -123,16 +196,40 @@ export const FORT = [
     short: 'Trigger',
     tone: 'green',
     examines: 'What may change the investment case.',
-    quant: ['Price trend and relative strength', 'Earnings revisions and estimate momentum', 'Volume and delivery', 'Institutional ownership changes', 'Sector and industry performance'],
-    qual: ['Orders, contracts, and customer wins', 'Capacity commissioning and ramp-up', 'Product launches and strategic initiatives', 'Regulatory or policy developments', 'Industry events and potential inflection points'],
+    quant: [
+      'Price trend and relative strength',
+      'Earnings revisions and estimate momentum',
+      'Volume and delivery',
+      'Institutional ownership changes',
+      'Sector and industry performance',
+    ],
+    qual: [
+      'Orders, contracts, and customer wins',
+      'Capacity commissioning and ramp-up',
+      'Product launches and strategic initiatives',
+      'Regulatory or policy developments',
+      'Industry events and potential inflection points',
+    ],
     core: 'Are momentum or catalysts supporting the opportunity?',
   },
 ]
 
 export const DISCIPLINE = [
-  { title: 'Fewer blind spots', text: 'A shared checklist helps prevent important questions from being overlooked.', tone: 'green' },
-  { title: 'Consistency across analysts', text: 'Common questions support a repeatable research process.', tone: 'blue' },
-  { title: 'Discipline over narratives', text: 'Research returns to fundamentals, evidence, valuation, and risk rather than relying on an appealing story.', tone: 'gold' },
+  {
+    title: 'Fewer blind spots',
+    text: 'A shared checklist helps prevent important questions from being overlooked.',
+    tone: 'green',
+  },
+  {
+    title: 'Consistency across analysts',
+    text: 'Common questions support a repeatable research process.',
+    tone: 'blue',
+  },
+  {
+    title: 'Discipline over narratives',
+    text: 'Research returns to fundamentals, evidence, valuation, and risk rather than relying on an appealing story.',
+    tone: 'gold',
+  },
 ]
 
 // The three research products. Each has its own page at #/product/<id>,
@@ -176,10 +273,22 @@ export const SERVICES = [
       { k: 'Diversification', v: 'Gradual Diversification' },
     ],
     process: [
-      { t: 'Business Research', d: 'Evaluate business fundamentals, earnings quality, growth potential, financial strength, and competitive positioning.' },
-      { t: 'Selective Inclusion', d: 'Select only businesses that meet our fundamental quality and valuation criteria.' },
-      { t: 'Monthly Stock Selection', d: 'Identify and recommend one carefully researched stock each month with potential for long-term wealth creation.' },
-      { t: 'Investment Thesis & Review', d: 'Define the investment rationale, key risks, and valuation outlook. Review the thesis as business fundamentals and market conditions evolve.' },
+      {
+        t: 'Business Research',
+        d: 'Evaluate business fundamentals, earnings quality, growth potential, financial strength, and competitive positioning.',
+      },
+      {
+        t: 'Selective Inclusion',
+        d: 'Select only businesses that meet our fundamental quality and valuation criteria.',
+      },
+      {
+        t: 'Monthly Stock Selection',
+        d: 'Identify and recommend one carefully researched stock each month with potential for long-term wealth creation.',
+      },
+      {
+        t: 'Investment Thesis & Review',
+        d: 'Define the investment rationale, key risks, and valuation outlook. Review the thesis as business fundamentals and market conditions evolve.',
+      },
     ],
   },
   {
@@ -220,10 +329,22 @@ export const SERVICES = [
       { k: 'Portfolio', v: 'Up to 15 Stocks' },
     ],
     process: [
-      { t: 'Market & Momentum Scan', d: 'Identify emerging market strength through 52-week highs, multi-year breakouts, trading volumes, and relative strength against the Nifty 500.' },
-      { t: 'Fundamental Validation', d: 'Evaluate business soundness, earnings quality, growth outlook, financial strength, and valuation to validate that momentum is supported by fundamentals.' },
-      { t: 'Focused Portfolio Allocation', d: 'Build a concentrated portfolio of up to 15 fundamentally strong stocks supported by positive price momentum.' },
-      { t: 'Ongoing Review & Exit', d: 'Monitor business performance, price momentum, and investment triggers. Act according to predefined review and exit criteria.' },
+      {
+        t: 'Market & Momentum Scan',
+        d: 'Identify emerging market strength through 52-week highs, multi-year breakouts, trading volumes, and relative strength against the Nifty 500.',
+      },
+      {
+        t: 'Fundamental Validation',
+        d: 'Evaluate business soundness, earnings quality, growth outlook, financial strength, and valuation to validate that momentum is supported by fundamentals.',
+      },
+      {
+        t: 'Focused Portfolio Allocation',
+        d: 'Build a concentrated portfolio of up to 15 fundamentally strong stocks supported by positive price momentum.',
+      },
+      {
+        t: 'Ongoing Review & Exit',
+        d: 'Monitor business performance, price momentum, and investment triggers. Act according to predefined review and exit criteria.',
+      },
     ],
   },
   {
@@ -264,24 +385,76 @@ export const SERVICES = [
       { k: 'Vehicle', v: 'Liquid ETFs' },
     ],
     process: [
-      { t: 'Spot the Next Theme', d: 'Track economic, policy, and demand signals to find sectors and emerging market themes nearing a growth phase.' },
-      { t: 'Financial Research', d: 'Study sector earnings momentum, valuations versus history, and the financial strength of the underlying companies.' },
-      { t: 'Liquidity Screen & Selection', d: 'Pick the ETF that gives the cleanest exposure to the theme, with priority to high trading volumes and low tracking error.' },
-      { t: 'Review & Rotate', d: 'Re-check each theme as conditions change; trim maturing themes and move into the next opportunity within the 1–3 year view.' },
+      {
+        t: 'Spot the Next Theme',
+        d: 'Track economic, policy, and demand signals to find sectors and emerging market themes nearing a growth phase.',
+      },
+      {
+        t: 'Financial Research',
+        d: 'Study sector earnings momentum, valuations versus history, and the financial strength of the underlying companies.',
+      },
+      {
+        t: 'Liquidity Screen & Selection',
+        d: 'Pick the ETF that gives the cleanest exposure to the theme, with priority to high trading volumes and low tracking error.',
+      },
+      {
+        t: 'Review & Rotate',
+        d: 'Re-check each theme as conditions change; trim maturing themes and move into the next opportunity within the 1–3 year view.',
+      },
     ],
   },
 ]
 
 // Side-by-side comparison (Products page). Keys match SERVICES ids.
 export const COMPARE = [
-  { k: 'Product Type', sankalp: 'Stock Recommendation Service', edge: 'Model Portfolio', alphashift: 'Model Portfolio' },
-  { k: 'Primary Focus', sankalp: 'Monthly recommendations of fundamentally strong businesses with long-term compounding potential', edge: 'Growth-oriented stocks combining fundamental strength with positive price momentum', alphashift: 'Sectors and emerging market themes entering a growth phase, held through high-liquidity ETFs' },
-  { k: 'Investment Approach', sankalp: 'Long-Term Fundamental Investing', edge: 'Fundamentum: Fundamental Research + Momentum', alphashift: 'Thematic · Value & Contrarian' },
-  { k: 'Risk Considerations', sankalp: 'Direct equity exposure; risks vary by company and valuation', edge: 'Focused equity exposure; risks vary with growth expectations and market momentum', alphashift: 'Sector-level ETF exposure; risks vary with sector concentration and market conditions' },
-  { k: 'Investment Role', sankalp: 'Long-term wealth creation through considered monthly stock recommendations', edge: 'Tactical equity allocation through a focused stock portfolio', alphashift: 'Thematic sector allocation through ETF-based portfolios' },
-  { k: 'Portfolio Structure', sankalp: 'Individual stock recommendations', edge: 'Model portfolio of up to 15 stocks', alphashift: 'Sector rotation through liquid ETFs' },
-  { k: 'Research & Review', sankalp: 'Research reassessment based on business performance, valuation, and relevant developments', edge: 'Review of fundamentals, market strength, and investment triggers, as relevant', alphashift: 'Review of sector themes, valuations, relative opportunities, and changing market conditions' },
-  { k: 'Implementation', sankalp: 'Investors evaluate and implement recommendations independently', edge: 'Model portfolio research for investors to evaluate and implement independently', alphashift: 'ETF-based model portfolio research for investors to evaluate and implement independently' },
+  {
+    k: 'Product Type',
+    sankalp: 'Stock Recommendation Service',
+    edge: 'Model Portfolio',
+    alphashift: 'Model Portfolio',
+  },
+  {
+    k: 'Primary Focus',
+    sankalp: 'Monthly recommendations of fundamentally strong businesses with long-term compounding potential',
+    edge: 'Growth-oriented stocks combining fundamental strength with positive price momentum',
+    alphashift: 'Sectors and emerging market themes entering a growth phase, held through high-liquidity ETFs',
+  },
+  {
+    k: 'Investment Approach',
+    sankalp: 'Long-Term Fundamental Investing',
+    edge: 'Fundamentum: Fundamental Research + Momentum',
+    alphashift: 'Thematic · Value & Contrarian',
+  },
+  {
+    k: 'Risk Considerations',
+    sankalp: 'Direct equity exposure; risks vary by company and valuation',
+    edge: 'Focused equity exposure; risks vary with growth expectations and market momentum',
+    alphashift: 'Sector-level ETF exposure; risks vary with sector concentration and market conditions',
+  },
+  {
+    k: 'Investment Role',
+    sankalp: 'Long-term wealth creation through considered monthly stock recommendations',
+    edge: 'Tactical equity allocation through a focused stock portfolio',
+    alphashift: 'Thematic sector allocation through ETF-based portfolios',
+  },
+  {
+    k: 'Portfolio Structure',
+    sankalp: 'Individual stock recommendations',
+    edge: 'Model portfolio of up to 15 stocks',
+    alphashift: 'Sector rotation through liquid ETFs',
+  },
+  {
+    k: 'Research & Review',
+    sankalp: 'Research reassessment based on business performance, valuation, and relevant developments',
+    edge: 'Review of fundamentals, market strength, and investment triggers, as relevant',
+    alphashift: 'Review of sector themes, valuations, relative opportunities, and changing market conditions',
+  },
+  {
+    k: 'Implementation',
+    sankalp: 'Investors evaluate and implement recommendations independently',
+    edge: 'Model portfolio research for investors to evaluate and implement independently',
+    alphashift: 'ETF-based model portfolio research for investors to evaluate and implement independently',
+  },
 ]
 
 // "Which product sounds like you?" prompts on the Products page.
@@ -297,53 +470,152 @@ export const QUIZ = [
     id: 'goal',
     question: 'What would you primarily like to achieve through this research product?',
     options: [
-      { key: 'sankalp', label: 'Build long-term wealth through individual businesses', detail: 'Explore fundamentally strong companies with potential for long-term earnings and wealth compounding.' },
-      { key: 'edge', label: 'Participate in growth opportunities', detail: 'Identify businesses demonstrating growth potential, supported by fundamental strength and market momentum.' },
-      { key: 'alphashift', label: 'Explore sectoral themes and overlooked opportunities', detail: 'Identify value and contrarian opportunities across sectors through ETF-based model portfolios.' },
-      { key: 'combo', label: 'Build a more diversified research approach', detail: 'Combine different investment styles and market opportunities within my overall portfolio.' },
+      {
+        key: 'sankalp',
+        label: 'Build long-term wealth through individual businesses',
+        detail: 'Explore fundamentally strong companies with potential for long-term earnings and wealth compounding.',
+      },
+      {
+        key: 'edge',
+        label: 'Participate in growth opportunities',
+        detail:
+          'Identify businesses demonstrating growth potential, supported by fundamental strength and market momentum.',
+      },
+      {
+        key: 'alphashift',
+        label: 'Explore sectoral themes and overlooked opportunities',
+        detail: 'Identify value and contrarian opportunities across sectors through ETF-based model portfolios.',
+      },
+      {
+        key: 'combo',
+        label: 'Build a more diversified research approach',
+        detail: 'Combine different investment styles and market opportunities within my overall portfolio.',
+      },
     ],
   },
   {
     id: 'approach',
     question: 'Which investment approach best reflects your preference?',
     options: [
-      { key: 'sankalp', label: 'Fundamental Investing', detail: 'I prefer understanding business quality, financial strength, growth outlook, and valuation.' },
-      { key: 'edge', label: 'Fundamental + Momentum', detail: 'I prefer fundamentally sound businesses where price momentum supports the investment thesis.' },
-      { key: 'alphashift', label: 'Thematic & Contrarian Investing', detail: 'I prefer identifying sectoral themes, overlooked opportunities, and areas where market expectations may be changing.' },
-      { key: 'combo', label: 'A combination of approaches', detail: 'I prefer combining fundamental stock research, growth-oriented investing, and thematic sector exposure.' },
+      {
+        key: 'sankalp',
+        label: 'Fundamental Investing',
+        detail: 'I prefer understanding business quality, financial strength, growth outlook, and valuation.',
+      },
+      {
+        key: 'edge',
+        label: 'Fundamental + Momentum',
+        detail: 'I prefer fundamentally sound businesses where price momentum supports the investment thesis.',
+      },
+      {
+        key: 'alphashift',
+        label: 'Thematic & Contrarian Investing',
+        detail:
+          'I prefer identifying sectoral themes, overlooked opportunities, and areas where market expectations may be changing.',
+      },
+      {
+        key: 'combo',
+        label: 'A combination of approaches',
+        detail:
+          'I prefer combining fundamental stock research, growth-oriented investing, and thematic sector exposure.',
+      },
     ],
   },
   {
     id: 'usage',
     question: 'How would you prefer to use research within your portfolio?',
     options: [
-      { key: 'sankalp', label: 'Individual Stock Recommendations', detail: 'I prefer reviewing stock recommendations and deciding independently when and how much to invest.' },
-      { key: 'edge', label: 'Focused Equity Model Portfolio', detail: 'I prefer a structured research model portfolio focused on selected growth stocks.' },
-      { key: 'alphashift', label: 'Thematic ETF Model Portfolio', detail: 'I prefer sector-level exposure through ETFs based on identified themes and research views.' },
-      { key: 'combo', label: 'Multiple Portfolio Approaches', detail: 'I prefer combining individual stock recommendations with one or more model portfolio strategies.' },
+      {
+        key: 'sankalp',
+        label: 'Individual Stock Recommendations',
+        detail: 'I prefer reviewing stock recommendations and deciding independently when and how much to invest.',
+      },
+      {
+        key: 'edge',
+        label: 'Focused Equity Model Portfolio',
+        detail: 'I prefer a structured research model portfolio focused on selected growth stocks.',
+      },
+      {
+        key: 'alphashift',
+        label: 'Thematic ETF Model Portfolio',
+        detail: 'I prefer sector-level exposure through ETFs based on identified themes and research views.',
+      },
+      {
+        key: 'combo',
+        label: 'Multiple Portfolio Approaches',
+        detail: 'I prefer combining individual stock recommendations with one or more model portfolio strategies.',
+      },
     ],
   },
 ]
 
 export const QUIZ_RESULTS = {
-  sankalp: { title: 'SANKALP', subtitle: 'Monthly Stock Recommendation Service', text: 'For investors interested in long-term fundamental stock investing through monthly research recommendations.' },
-  edge: { title: 'EDGE', subtitle: 'Fundamentum Model Portfolio', text: 'For investors seeking focused growth-oriented equity exposure combining fundamental research and price momentum.' },
-  alphashift: { title: 'SHIFT', subtitle: 'Thematic ETF Model Portfolio', text: 'For investors interested in sectoral themes, value and contrarian opportunities, and ETF-based allocation.' },
-  'sankalp+edge': { title: 'SANKALP + EDGE', subtitle: 'Product Combination', text: 'Long-term stock recommendations combined with a focused growth model portfolio.' },
-  'edge+alphashift': { title: 'EDGE + SHIFT', subtitle: 'Product Combination', text: 'Growth-oriented equity exposure combined with thematic sector allocation.' },
-  'sankalp+alphashift': { title: 'SANKALP + SHIFT', subtitle: 'Product Combination', text: 'Individual stock research combined with value-oriented thematic ETF exposure.' },
-  all: { title: 'SANKALP + EDGE + SHIFT', subtitle: 'Full Research Suite Combination', text: 'A combination of monthly stock recommendations, focused growth investing, and thematic sector strategies.' },
+  sankalp: {
+    title: 'SANKALP',
+    subtitle: 'Monthly Stock Recommendation Service',
+    text: 'For investors interested in long-term fundamental stock investing through monthly research recommendations.',
+  },
+  edge: {
+    title: 'EDGE',
+    subtitle: 'Fundamentum Model Portfolio',
+    text: 'For investors seeking focused growth-oriented equity exposure combining fundamental research and price momentum.',
+  },
+  alphashift: {
+    title: 'SHIFT',
+    subtitle: 'Thematic ETF Model Portfolio',
+    text: 'For investors interested in sectoral themes, value and contrarian opportunities, and ETF-based allocation.',
+  },
+  'sankalp+edge': {
+    title: 'SANKALP + EDGE',
+    subtitle: 'Product Combination',
+    text: 'Long-term stock recommendations combined with a focused growth model portfolio.',
+  },
+  'edge+alphashift': {
+    title: 'EDGE + SHIFT',
+    subtitle: 'Product Combination',
+    text: 'Growth-oriented equity exposure combined with thematic sector allocation.',
+  },
+  'sankalp+alphashift': {
+    title: 'SANKALP + SHIFT',
+    subtitle: 'Product Combination',
+    text: 'Individual stock research combined with value-oriented thematic ETF exposure.',
+  },
+  all: {
+    title: 'SANKALP + EDGE + SHIFT',
+    subtitle: 'Full Research Suite Combination',
+    text: 'A combination of monthly stock recommendations, focused growth investing, and thematic sector strategies.',
+  },
 }
 
 export const QUIZ_DISCLAIMER =
   'Your result reflects the research approaches that appear closest to your stated preferences. Product combinations are intended to help explore different research styles and do not imply portfolio suitability or a recommended allocation.'
 
 export const DELIVERABLES = [
-  { icon: 'report', title: 'Research Reports', text: 'Research views on selected companies or ETFs, covering FORT-based assessment, investment rationale, key risks, and relevant price levels or review considerations, where applicable.' },
-  { icon: 'refresh', title: 'Periodic Research Updates', text: 'Research reassessments based on quarterly results, material developments, or changes in the investment thesis and relevant financial indicators, as appropriate.' },
-  { icon: 'bell', title: 'Research & View Updates', text: 'Updates on relevant price levels, investment triggers, or research considerations, wherever considered suitable.' },
-  { icon: 'chart', title: 'Market Perspective', text: 'Perspectives on market conditions, sector trends, market leadership, and macroeconomic factors relevant to the research coverage.' },
-  { icon: 'chat', title: 'Analyst Interaction', text: 'Clarifications on published research, methodology, and key risk considerations, subject to availability and applicable policies.' },
+  {
+    icon: 'report',
+    title: 'Research Reports',
+    text: 'Research views on selected companies or ETFs, covering FORT-based assessment, investment rationale, key risks, and relevant price levels or review considerations, where applicable.',
+  },
+  {
+    icon: 'refresh',
+    title: 'Periodic Research Updates',
+    text: 'Research reassessments based on quarterly results, material developments, or changes in the investment thesis and relevant financial indicators, as appropriate.',
+  },
+  {
+    icon: 'bell',
+    title: 'Research & View Updates',
+    text: 'Updates on relevant price levels, investment triggers, or research considerations, wherever considered suitable.',
+  },
+  {
+    icon: 'chart',
+    title: 'Market Perspective',
+    text: 'Perspectives on market conditions, sector trends, market leadership, and macroeconomic factors relevant to the research coverage.',
+  },
+  {
+    icon: 'chat',
+    title: 'Analyst Interaction',
+    text: 'Clarifications on published research, methodology, and key risk considerations, subject to availability and applicable policies.',
+  },
 ]
 
 export const EXPECT = {
@@ -481,8 +753,14 @@ export const DISCLOSURES = [
     label: 'Technology & Tool Disclosure',
     title: 'AI & quantitative tool usage',
     points: [
-      { h: 'Quantitative models with human validation', t: 'We use proprietary quantitative research models and data-processing tools to evaluate and rank equities and ETFs on fundamental, valuation, risk and market-signal parameters. Every output goes through structured analyst validation.' },
-      { h: 'Scope, oversight & confidentiality', t: 'Automated and AI-assisted tools are used only for data aggregation and quantitative scoring. Final research views remain subject to analyst oversight, and client and research data are kept confidential at all times.' },
+      {
+        h: 'Quantitative models with human validation',
+        t: 'We use proprietary quantitative research models and data-processing tools to evaluate and rank equities and ETFs on fundamental, valuation, risk and market-signal parameters. Every output goes through structured analyst validation.',
+      },
+      {
+        h: 'Scope, oversight & confidentiality',
+        t: 'Automated and AI-assisted tools are used only for data aggregation and quantitative scoring. Final research views remain subject to analyst oversight, and client and research data are kept confidential at all times.',
+      },
     ],
   },
   {
@@ -490,8 +768,14 @@ export const DISCLOSURES = [
     label: 'Standard Disclosures',
     title: 'Conflict of interest',
     points: [
-      { h: 'Ownership & holdings', t: 'The Research Analyst, the registered entity or its associates may or may not hold positions in covered securities. Report-level ownership and financial-interest disclosures are stated in every published research report, as SEBI RA regulations require.' },
-      { h: 'Compensation & editorial independence', t: 'We have received no compensation from any company covered in our research in the past 12 months, have no investment banking, merchant banking or brokerage relationship with covered companies, and work with full editorial independence.' },
+      {
+        h: 'Ownership & holdings',
+        t: 'The Research Analyst, the registered entity or its associates may or may not hold positions in covered securities. Report-level ownership and financial-interest disclosures are stated in every published research report, as SEBI RA regulations require.',
+      },
+      {
+        h: 'Compensation & editorial independence',
+        t: 'We have received no compensation from any company covered in our research in the past 12 months, have no investment banking, merchant banking or brokerage relationship with covered companies, and work with full editorial independence.',
+      },
     ],
   },
 ]
@@ -509,4 +793,3 @@ export const COMPLAINT_ANNUAL = [
   { year: 'FY 2024–25 [EDIT]', carried: 0, received: 0, resolved: 0, pending: 0 },
   { year: 'FY 2025–26 (YTD) [EDIT]', carried: 0, received: 0, resolved: 0, pending: 0 },
 ]
-

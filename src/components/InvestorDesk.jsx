@@ -331,7 +331,7 @@ function Disclosures() {
             <dl>
               <div>
                 <dt>Officer</dt>
-                <dd>[Compliance Officer Name]</dd>
+                <dd>{FIRM.complianceOfficerName}</dd>
               </div>
               <div>
                 <dt>Email</dt>

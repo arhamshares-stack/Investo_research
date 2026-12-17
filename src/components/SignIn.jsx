@@ -6,7 +6,7 @@ import Icon from './Icon.jsx'
 /* Sign-in panel used by the login popups and the analyser page.
    With a Google Client ID configured it shows Google's button; otherwise the
    visitor enters their name, email and mobile number. Either way the sign-in is
-   recorded in the "arhamquant_inquiry" Google Sheet, tagged with `source`. */
+   recorded in the "Arham Quant Website Leads" Google Sheet (Sign-ins tab), tagged with `source`. */
 export default function SignIn({ onSignedIn, source = 'Website', cta = 'Continue' }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')

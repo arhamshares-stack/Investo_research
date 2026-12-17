@@ -7,8 +7,8 @@ import { useEffect, useState } from 'react'
 
 export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
-/* Web-app URL of the Google Apps Script attached to the "arhamquant_inquiry" sheet
-   (see google-apps-script/README.md). Every sign-in is appended there as a row. */
+/* Web-app URL of the Google Apps Script attached to the "Arham Quant Website Leads" sheet
+   (see google-apps-script/README.md). Bookings, enquiries and sign-ins are appended there as rows. */
 export const INQUIRY_URL = import.meta.env.VITE_INQUIRY_URL || ''
 
 const KEY = 'ir-google-user'
@@ -91,7 +91,7 @@ export function signInWithEmail(email, name, phone = '') {
   return user
 }
 
-/* Appends the sign-in to the "arhamquant_inquiry" Google Sheet. Fire-and-forget:
+/* Appends the sign-in to the "Arham Quant Website Leads" Google Sheet (Sign-ins tab). Fire-and-forget:
    a failure here never blocks the visitor. Apps Script web apps don't send CORS
    headers, so the request is sent as a "simple" no-cors POST with a text body. */
 export function logInquiry(user, { source = '', method = '' } = {}) {

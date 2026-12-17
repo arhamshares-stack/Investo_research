@@ -19,7 +19,7 @@ const hoursText = () => {
 
 /* "Book a free call": pick a day and an IST time slot, leave details, get a confirmation.
    Slots that are too close to the current IST time, or already booked, can't be picked.
-   Bookings land in the "Call Bookings" tab of the arhamquant_inquiry Google Sheet. */
+   Bookings land in the "Call Bookings" tab of the "Arham Quant Website Leads" Google Sheet; the desk and the client both get an email. */
 export default function BookCall({ delay = 0 }) {
   const [step, setStep] = useState(0)
   const [booked, setBooked] = useState(() => new Set())
@@ -35,11 +35,20 @@ export default function BookCall({ delay = 0 }) {
   const [done, setDone] = useState(null) // the confirmed booking
   const strip = useRef(null)
 
-  // Re-check the clock every 30 s so slots close as IST time moves on; load booked slots once.
+  // Re-check the clock every 30 s so slots close as IST time moves on, and reload the full slots every minute
+  // (and whenever the visitor comes back to the tab), so a slot someone else just booked shows as full.
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 30000)
-    fetchBooked().then(setBooked)
-    return () => clearInterval(id)
+    const refresh = () => fetchBooked().then(setBooked)
+    const onFocus = () => document.visibilityState === 'visible' && refresh()
+    const tick = setInterval(() => setNow(Date.now()), 30000)
+    const poll = setInterval(refresh, 60000)
+    refresh()
+    document.addEventListener('visibilitychange', onFocus)
+    return () => {
+      clearInterval(tick)
+      clearInterval(poll)
+      document.removeEventListener('visibilitychange', onFocus)
+    }
   }, [])
 
   const days = useMemo(() => buildDays(booked, now), [booked, now])
@@ -70,7 +79,11 @@ export default function BookCall({ delay = 0 }) {
     if (!fresh?.open) {
       setStep(0)
       setSlot(null)
-      setNotice('That time is no longer available. Please pick another slot.')
+      setNotice(
+        fresh?.taken
+          ? 'That slot is now full and no longer available. Please pick another time.'
+          : 'That time is no longer available. Please pick another slot.',
+      )
       return
     }
 
@@ -103,14 +116,18 @@ export default function BookCall({ delay = 0 }) {
     const res = await sendLead('call', payload)
     setSending(false)
     if (res.ok) {
-      setBooked((b) => new Set(b).add(fresh.key))
-      setDone({ ...payload, label: fresh.label, day: day.long, min: slot })
+      if (res.full) setBooked((b) => new Set(b).add(fresh.key)) // that booking filled the slot
+      setDone({ ...payload, label: fresh.label, day: day.long, min: slot, emailed: Boolean(res.emailed) })
       setStep(2)
     } else if (res.error === 'taken' || res.error === 'past' || res.error === 'closed') {
       if (res.error === 'taken') setBooked((b) => new Set(b).add(fresh.key))
       setStep(0)
       setSlot(null)
-      setNotice('Sorry, that time was just taken. Please pick another slot.')
+      setNotice(
+        res.error === 'taken'
+          ? 'Sorry, that slot just filled up and is no longer available. Please pick another time.'
+          : 'That time is no longer available. Please pick another slot.',
+      )
     } else {
       setError(`We couldn't book this right now. Please try again, or call us on ${FIRM.phone}.`)
     }
@@ -190,11 +207,19 @@ export default function BookCall({ delay = 0 }) {
                 role="option"
                 aria-selected={chosen?.min === s.min}
                 disabled={!s.open}
-                title={s.taken ? 'Already booked' : !s.open ? 'No longer available' : undefined}
-                className={`bk-time ${chosen?.min === s.min ? 'is-on' : ''}`}
+                title={s.taken ? 'Full: no longer available' : !s.open ? 'No longer available' : undefined}
+                aria-label={s.taken ? `${s.label}, full, no longer available` : undefined}
+                className={`bk-time ${chosen?.min === s.min ? 'is-on' : ''} ${s.taken ? 'is-full' : ''}`}
                 onClick={() => setSlot(s.min)}
               >
-                {s.label}
+                {s.taken ? (
+                  <>
+                    <s>{s.label}</s>
+                    <small>Full</small>
+                  </>
+                ) : (
+                  s.label
+                )}
               </button>
             ))}
           </div>
@@ -304,8 +329,14 @@ export default function BookCall({ delay = 0 }) {
             <Icon name="calendar" size={18} /> <b>{done.day}</b> at <b>{done.label}</b> IST
           </p>
           <p className="bk-sub">
-            Our research desk will call you on <b>{done.phone}</b> at this time. If anything changes, write to{' '}
-            <a href={`mailto:${FIRM.email}`}>{FIRM.email}</a>.
+            Our research desk will call you on <b>{done.phone}</b> at this time.
+            {done.emailed && (
+              <>
+                {' '}
+                A confirmation is on its way to <b>{done.email}</b>.
+              </>
+            )}{' '}
+            If anything changes, write to <a href={`mailto:${FIRM.email}`}>{FIRM.email}</a>.
           </p>
           <div className="bk-done-actions">
             <a

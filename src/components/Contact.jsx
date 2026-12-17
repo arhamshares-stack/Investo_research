@@ -76,7 +76,7 @@ export default function Contact({ service, onService }) {
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
-  const [sent, setSent] = useState('')
+  const [sent, setSent] = useState(null) // { name, email, emailed } once the enquiry is saved
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   // The quiz can pre-select a combination (e.g. "SANKALP + EDGE"), so keep that as an option too.
@@ -104,7 +104,8 @@ export default function Contact({ service, onService }) {
     setSending(true)
     const res = await sendLead('enquiry', { ...form, phone: `+91 ${digits}`, product })
     setSending(false)
-    if (res.ok) setSent(form.name.trim().split(' ')[0])
+    if (res.ok)
+      setSent({ name: form.name.trim().split(' ')[0], email: form.email.trim(), emailed: Boolean(res.emailed) })
     else setError(`We couldn't send this right now. Please try again, or email us at ${FIRM.email}.`)
   }
 
@@ -196,8 +197,9 @@ export default function Contact({ service, onService }) {
             )}
             {sent ? (
               <p className="enq-ok" role="status">
-                <Icon name="checkCircle" size={18} /> Thank you, {sent}. Your enquiry has reached our research desk and
-                we will get back to you shortly.
+                <Icon name="checkCircle" size={18} /> Thank you, {sent.name}. Your enquiry has reached our research desk
+                and we will get back to you shortly.
+                {sent.emailed && ` A copy has been sent to ${sent.email}.`}
               </p>
             ) : (
               <button type="submit" className="btn btn-primary" disabled={sending}>
