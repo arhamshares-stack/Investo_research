@@ -13,7 +13,8 @@ import Contact from './components/Contact.jsx'
 import OurProducts from './components/OurProducts.jsx'
 import Footer from './components/Footer.jsx'
 import Analyser from './components/Analyser.jsx'
-import PortfolioCta from './components/PortfolioCta.jsx'
+// Floating "Member login · Portfolio Rating" button — hidden for now, kept for future use.
+// import PortfolioCta from './components/PortfolioCta.jsx'
 
 /* Tiny hash router.
    #/product/<id>, #/compare, #/matcher, #/desk/<tab> and #/analyser are pages;
@@ -78,7 +79,7 @@ export default function App() {
         )}
       </main>
       {page !== 'analyser' && <Footer />}
-      {page !== 'analyser' && <PortfolioCta />}
+      {/* Member login · Portfolio Rating button — hidden for now: {page !== 'analyser' && <PortfolioCta />} */}
     </>
   )
 }

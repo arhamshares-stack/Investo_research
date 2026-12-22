@@ -1286,11 +1286,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--head); line-height:
   .desk-card, .reg-card { padding: 22px; border-radius: 20px; }
   .copy-row { flex-wrap: nowrap; }
 
-  /* Floating pill: compact, and the footer leaves room for it */
+  /* Floating pill (hidden for now): compact on phones */
   .pcta { right: 12px; bottom: 12px; gap: 8px; padding: 6px 14px 6px 6px; }
   .pcta-text small { display: none; }
   .pcta-text b { font-size: 12.5px; }
-  .footer .container { padding-bottom: 88px; }
   .footer-links { gap: 16px; }
 
   /* Booking widget */
