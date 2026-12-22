@@ -21,6 +21,13 @@ export const FIRM = {
   complianceEmail: 'compliance@arhamquant.com',
   principalOfficer: 'principalofficer@arham.com', // [EDIT]
   principalOfficerEmail: 'principalofficer@arham.com', // [EDIT]
+  // Official social profiles (footer). Plain https links: on a phone with the app installed, iOS and Android
+  // open them straight in the Instagram / Facebook / X app; otherwise they open in the browser.
+  social: [
+    { id: 'instagram', label: 'Instagram', handle: '@arham.quant_official', href: 'https://www.instagram.com/arham.quant_official/' },
+    { id: 'facebook', label: 'Facebook', handle: 'Arham Quant', href: 'https://www.facebook.com/profile.php?id=61597664139400' },
+    { id: 'x', label: 'X (Twitter)', handle: '@Arhamquant', href: 'https://x.com/Arhamquant' },
+  ],
 }
 
 /* "Book a free call" schedule, in IST. Matches FIRM.hours above; edit both together.

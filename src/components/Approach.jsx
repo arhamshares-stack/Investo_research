@@ -2,15 +2,15 @@ import { JOURNEY } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 
-// "How We Research": the approach (data first, then understanding) and the five research stages, on a navy band
+// "How We Research": the approach (data first, then understanding) and the five research stages, on a warm ivory band
 // so it reads as its own section between the hero and the FORT framework.
 export default function Approach() {
   return (
-    <section id="how-we-research" className="band band-navy ap">
+    <section id="how-we-research" className="band band-ap ap">
       <div className="container">
         <div id="research-process" className="ap-process">
           <Reveal className="ap-sub">
-            <span className="badge badge-onnavy">Our Approach</span>
+            <span className="badge badge-gold">Our Approach</span>
             <h2 className="h2">
               Screen with data. <span>Validate with understanding.</span>
             </h2>
