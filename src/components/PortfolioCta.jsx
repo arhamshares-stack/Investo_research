@@ -20,12 +20,26 @@ export default function PortfolioCta() {
     return () => clearTimeout(t)
   }, [])
 
+  // On phones and tablets, step out of the way while the visitor is typing in a form (the keyboard is up).
+  const [typing, setTyping] = useState(false)
+  useEffect(() => {
+    const isField = (el) => el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)
+    const onIn = (e) => setTyping(isField(e.target) && window.matchMedia('(max-width: 1024px)').matches)
+    const onOut = () => setTyping(false)
+    document.addEventListener('focusin', onIn)
+    document.addEventListener('focusout', onOut)
+    return () => {
+      document.removeEventListener('focusin', onIn)
+      document.removeEventListener('focusout', onOut)
+    }
+  }, [])
+
   const close = useCallback(() => setOpen(false), [])
 
   return (
     <>
       <button
-        className={`pcta ${shown ? 'is-shown' : ''}`}
+        className={`pcta ${shown && !typing ? 'is-shown' : ''}`}
         onClick={() => (user ? goAnalyser() : setOpen(true))}
         aria-haspopup="dialog"
       >

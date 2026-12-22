@@ -11,7 +11,7 @@ export const FIRM = {
   hours: 'Mon – Sat, 9:30 AM – 6:00 PM IST',
   registeredName: 'ARHAM QUANT RESEARCH PRIVATE LIMITED',
   sebiReg: 'INH000032832',
-  bseEnlistment: '0000', // [EDIT] BSE enlistment no.
+  bseEnlistment: '7781',
   cin: 'U66190GJ2011PTC066522',
   office: 'U-8, Jolly Plaza, Athwagate, Surat, Gujarat – 395001',
   complianceOfficerName: 'Deval Shah',

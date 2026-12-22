@@ -189,7 +189,7 @@ export function useTheme() {
     const next = theme === 'dark' ? 'light' : 'dark'
     const apply = () => {
       document.documentElement.dataset.theme = next
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0e1a28' : '#ffffff')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0a0f16' : '#ffffff')
       try {
         localStorage.setItem('theme', next)
       } catch {
