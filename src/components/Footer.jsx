@@ -3,11 +3,19 @@ import { Logo } from './Header.jsx'
 
 const YEAR = new Date().getFullYear()
 
-// Brand marks, drawn on a 24 × 24 grid in white on each network's own colour.
+// Brand marks on a 24 × 24 grid, drawn in the footer's own colours (gold on hover).
 function SocialMark({ id }) {
   if (id === 'instagram')
     return (
-      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        aria-hidden="true"
+      >
         <rect x="3" y="3" width="18" height="18" rx="5.2" />
         <circle cx="12" cy="12" r="4.1" />
         <circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none" />
@@ -15,12 +23,12 @@ function SocialMark({ id }) {
     )
   if (id === 'facebook')
     return (
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
         <path d="M13.6 22v-8.2h2.8l.42-3.25H13.6V8.48c0-.94.27-1.58 1.62-1.58h1.72V4a23 23 0 0 0-2.5-.13c-2.48 0-4.18 1.51-4.18 4.3v2.38H7.45v3.25h2.81V22z" />
       </svg>
     )
   return (
-    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
       <path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z" />
     </svg>
   )
@@ -47,22 +55,25 @@ export default function Footer() {
               <span>{FIRM.office}</span>
               <span className="mono">CIN: {FIRM.cin}</span>
             </div>
-            <ul className="footer-social" aria-label="Follow us">
-              {FIRM.social.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`soc soc-${s.id}`}
-                    aria-label={`${FIRM.brand} on ${s.label} (${s.handle})`}
-                    title={`${s.label} · ${s.handle}`}
-                  >
-                    <SocialMark id={s.id} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="footer-follow">
+              <p className="footer-follow-h">Follow us</p>
+              <ul className="footer-social" aria-label="Follow us">
+                {FIRM.social.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`soc soc-${s.id}`}
+                      aria-label={`${FIRM.brand} on ${s.label} (${s.handle})`}
+                      title={`${s.label} · ${s.handle}`}
+                    >
+                      <SocialMark id={s.id} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="footer-right">
