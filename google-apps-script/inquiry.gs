@@ -34,8 +34,10 @@ const CALL_CLOSED = [] // holidays, e.g. ['2026-12-25']
 const SLOT_CAPACITY = 1 // calls that can be booked in the same slot; once reached, the slot shows "Full"
 
 // Emails
-const NOTIFY_EMAIL = 'rachitsurati18@gmail.com' // gets every new booking and enquiry ('' for none)
-const REPLY_TO = 'rachitsurati18@gmail.com' // where a client's reply to their confirmation goes
+// Company inbox(es) that get every new booking and enquiry. Add as many as you like; use [] for none.
+const NOTIFY_EMAILS = ['rachitsurati18@gmail.com', 'second-company-email@example.com'] // TODO: replace both with the company emails
+const NOTIFY_EMAIL = NOTIFY_EMAILS.join(',') // one email is sent to all of them together
+const REPLY_TO = NOTIFY_EMAILS[0] || '' // where a client's reply to their confirmation goes (one address)
 const SEND_CLIENT_EMAIL = true // confirmation email to the client
 const BRAND = 'Arham Quant'
 const DESK_PHONE = '+91 261-6794070'
@@ -49,7 +51,7 @@ const TABS = {
   },
   enquiry: {
     name: 'Enquiries',
-    headers: ['Received at', 'Name', 'Email', 'Mobile', 'Product', 'Horizon', 'Notes', 'Status', 'Page'],
+    headers: ['Received at', 'Name', 'Email', 'Mobile', 'Product', 'Query type', 'Notes', 'Status', 'Page'],
   },
   signin: {
     name: 'Sign-ins',
@@ -155,9 +157,9 @@ function saveEnquiry(d, mails) {
   if (!name || !validEmail(email)) return { ok: false, error: 'invalid details' }
   if (!/^\+91 [6-9]\d{9}$/.test(rawPhone)) return { ok: false, error: 'invalid phone' }
   const product = String(d.product || '').trim().slice(0, 80)
-  const horizon = String(d.horizon || '').trim().slice(0, 40)
+  const horizon = String(d.topic || d.horizon || '').trim().slice(0, 80)
   const notes = String(d.notes || '').trim().slice(0, 2000)
-  sheetFor('enquiry').appendRow([new Date(), name, clean(email, 200), clean(rawPhone, 20), clean(product, 80), clean(horizon, 40), clean(notes, 2000), 'New', clean(d.page, 300)])
+  sheetFor('enquiry').appendRow([new Date(), name, clean(email, 200), clean(rawPhone, 20), clean(product, 80), clean(horizon, 80), clean(notes, 2000), 'New', clean(d.page, 300)])
 
   const first = String(d.name).trim().split(/\s+/)[0]
   if (NOTIFY_EMAIL) {
@@ -170,7 +172,7 @@ function saveEnquiry(d, mails) {
         ['Email', email],
         ['Mobile', rawPhone],
         ['Product', product || '—'],
-        ['Horizon', horizon || '—'],
+        ['Query type', horizon || '—'],
         ['Message', notes || '—'],
       ]),
     })
@@ -186,7 +188,7 @@ function saveEnquiry(d, mails) {
         'Thank you for writing to the ' + BRAND + ' research desk. We have received your enquiry and an analyst will get back to you within one working day.',
         [
           ['Product', product || '—'],
-          ['Investment horizon', horizon || '—'],
+          ['Query type', horizon || '—'],
           ['Your message', notes || '—'],
           ['Mobile', rawPhone],
         ],
