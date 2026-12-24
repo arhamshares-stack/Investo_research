@@ -985,19 +985,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--head); line-height:
 .contact .enq { background: var(--band-soft); box-shadow: none; }
 .contact .reg-card { background: var(--band-soft); box-shadow: none; }
 .enq h3 { font-size: 1.35rem; font-weight: 800; color: var(--head); }
-.enq-who { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid var(--line-3); background: var(--surface-2); }
-.enq-who button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; font-size: 13.5px; font-weight: 700; color: var(--note); cursor: pointer; transition: background 0.2s, color 0.2s; }
-.enq-who button:hover { color: var(--head); background: var(--surface); }
-.enq-who button.is-on { color: #fff; background: var(--royal); }
-:root[data-theme='dark'] .enq-who button.is-on { color: #0d1a29; }
-.enq-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--ink); }
-.enq-topics { display: flex; flex-wrap: wrap; gap: 8px; }
-.enq-topics button { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-3); background: var(--surface); font-size: 13px; font-weight: 600; color: var(--note); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s; }
-.enq-topics button:hover { border-color: var(--royal); color: var(--royal); }
-.enq-topics button.is-on { border-color: var(--btn); background: var(--mint); color: var(--green-dark); }
 .enq-note { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--cream-line); background: var(--cream); font-size: 12.5px; line-height: 1.55; color: var(--gold-dark); }
 .enq-note svg { flex: none; margin-top: 2px; }
-@media (max-width: 560px) { .enq-who { grid-template-columns: 1fr; } }
 
 /* ═══ Investor Desk (#/desk/<tab>) ═══════════════════════════════ */
 .dk-head { padding: 56px 0 0; border-bottom: 1px solid var(--line); }
@@ -1280,7 +1269,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--head); line-height:
 
   /* Enquiry form */
   .enq { gap: 14px; padding: 20px; border-radius: 20px; }
-  .enq-topics button { height: 38px; padding: 0 13px; }
   .enq .btn { width: 100%; justify-self: stretch; }
   .desk { margin-top: 20px; gap: 16px; }
   .desk-card, .reg-card { padding: 22px; border-radius: 20px; }
@@ -1309,7 +1297,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--head); line-height:
   .bk-times { gap: 6px; }
   .bk-time { font-size: 12px; }
   .enq { padding: 16px; }
-  .enq-who button { font-size: 13px; }
   .fc-head { gap: 12px; padding: 20px 16px 16px; }
   .fc-body { padding: 16px; }
   .fort-tabs span { font-size: 10.5px; }

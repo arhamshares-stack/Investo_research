@@ -49,8 +49,8 @@ export function CopyRow({ label, value }) {
 }
 
 // Opens the visitor's email app with the enquiry filled in (shared by this form and the hero quick enquiry).
-export function mailEnquiry(product, { name, email, phone, horizon, notes }) {
-  const subject = encodeURIComponent(`Research enquiry: ${product}`)
+export function mailEnquiry(product, { name, email, phone, horizon, topic, notes }) {
+  const subject = encodeURIComponent(topic ? `Website enquiry: ${topic}` : `Research enquiry: ${product}`)
   const body = encodeURIComponent(
     [
       `Hello ${FIRM.brand} research desk,`,
@@ -60,7 +60,8 @@ export function mailEnquiry(product, { name, email, phone, horizon, notes }) {
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${phone || '-'}`,
-      horizon ? `${horizon.includes('·') ? 'Query type' : 'Investment horizon'}: ${horizon}` : '',
+      topic ? `Subject: ${topic}` : horizon ? `Investment horizon: ${horizon}` : '',
+      topic ? `Product: ${product}` : '',
       '',
       notes ? `Notes / questions:\n${notes}` : '',
     ].join('\n'),
@@ -68,47 +69,31 @@ export function mailEnquiry(product, { name, email, phone, horizon, notes }) {
   window.location.href = `mailto:${FIRM.email}?subject=${subject}&body=${body}`
 }
 
-// Who is writing in, and the topics each of them usually has. New visitors are the default (most traffic).
-const AUDIENCES = {
-  new: {
-    label: "I'm new here",
-    short: 'New visitor',
-    topics: ['Which plan suits me', 'Pricing & fees', 'How the research works', 'Something else'],
-    placeholder: 'Ask us anything: how the research works, what a plan includes, fees, sample reports…',
-  },
-  existing: {
-    label: "I'm already a subscriber",
-    short: 'Subscriber',
-    topics: ['Report or access issue', 'Renewal & billing', 'Complaint', 'Feedback or idea'],
-    placeholder: 'Tell us what happened, with dates or report names if you have them, so we can sort it out quickly.',
-  },
-}
+// What the enquiry is about: kept short, covers newcomers' questions and subscribers' support or complaints.
+const SUBJECTS = [
+  'General question',
+  'Plans & pricing',
+  'Which plan suits me',
+  'Existing subscription / support',
+  'Complaint',
+  'Feedback',
+]
 const NOT_SURE = 'Not sure yet'
 
-// "How can we help?": one box for questions from new visitors and queries or complaints from subscribers (homepage, #contact).
+// "Send us an enquiry": one simple form for questions, support and complaints (homepage, #contact).
 export default function Contact({ service, onService }) {
-  const [who, setWho] = useState('new')
-  const [topic, setTopic] = useState(AUDIENCES.new.topics[0])
+  const [subject, setSubject] = useState(SUBJECTS[0])
   const [form, setForm] = useState({ name: '', email: '', phone: '', notes: '' })
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(null) // { name, email, emailed } once the message is saved
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
-  const aud = AUDIENCES[who]
-  const isNew = who === 'new'
 
   // The quiz can pre-select a combination (e.g. "SANKALP + EDGE"), so keep that as an option too.
-  const products = SERVICES.map((s) => s.name)
-  const base = isNew ? [NOT_SURE, ...products] : products
-  const options = service && !base.includes(service) ? [...base, service] : base
+  const products = [NOT_SURE, ...SERVICES.map((s) => s.name)]
+  const options = service && !products.includes(service) ? [...products, service] : products
   const product = service && options.includes(service) ? service : options[0]
-
-  const pickWho = (w) => {
-    setWho(w)
-    setTopic(AUDIENCES[w].topics[0])
-    setError('')
-  }
 
   const submit = async (e) => {
     e.preventDefault()
@@ -121,17 +106,16 @@ export default function Contact({ service, onService }) {
       setError('Please enter a valid 10-digit mobile number.')
       return
     }
-    if (!isNew && !form.notes.trim()) {
-      setError('Please tell us a little about your query so we can help.')
+    if (!form.notes.trim()) {
+      setError('Please write your message so we know how to help.')
       return
     }
-    if (isNew && !agree) {
-      setError('Please confirm the acknowledgement to continue.')
+    if (!agree) {
+      setError('Please tick the acknowledgement to continue.')
       return
     }
     setError('')
-    const queryType = `${aud.short} · ${topic}`
-    const payload = { ...form, horizon: queryType, topic: queryType }
+    const payload = { ...form, horizon: subject, topic: subject }
     if (!leadsEnabled) return mailEnquiry(product, payload) // sheet not connected yet: email the desk instead
     setSending(true)
     const res = await sendLead('enquiry', { ...payload, phone: `+91 ${digits}`, product })
@@ -145,61 +129,18 @@ export default function Contact({ service, onService }) {
     <section id="contact" className="band band-white contact">
       <div className="container">
         <Reveal className="intro">
-          <span className="badge badge-green">Talk to Us</span>
-          <h2 className="h2">Questions? Just ask.</h2>
+          <span className="badge badge-green">Contact Us</span>
+          <h2 className="h2">Have a question? Write to us.</h2>
           <p className="lead">
-            Exploring {FIRM.brand} for the first time, or already a subscriber with a query or complaint? Write to us
-            and a real person from our research desk will reply.
+            Questions about our research or plans, help with your subscription, or a complaint: send us a message and
+            our research desk will reply within one working day.
           </p>
         </Reveal>
 
         <div className="desk">
           <Reveal as="form" className="enq" onSubmit={submit} noValidate>
-            <h3>How can we help?</h3>
-            <div className="enq-who" role="radiogroup" aria-label="Who is writing">
-              {Object.entries(AUDIENCES).map(([k, a]) => (
-                <button
-                  key={k}
-                  type="button"
-                  role="radio"
-                  aria-checked={who === k}
-                  className={who === k ? 'is-on' : ''}
-                  onClick={() => pickWho(k)}
-                >
-                  <Icon name={k === 'new' ? 'help' : 'user'} size={15} /> {a.label}
-                </button>
-              ))}
-            </div>
-
-            <div>
-              <span className="enq-label">{isNew ? 'What would you like to know?' : 'What is this about?'}</span>
-              <div className="enq-topics" role="radiogroup" aria-label="Topic">
-                {aud.topics.map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    role="radio"
-                    aria-checked={topic === t}
-                    className={topic === t ? 'is-on' : ''}
-                    onClick={() => setTopic(t)}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <label>
-              <span>{isNew ? 'Your question' : 'Describe your query *'}</span>
-              <textarea rows={4} value={form.notes} onChange={set('notes')} placeholder={aud.placeholder} />
-            </label>
-
-            {topic === 'Complaint' && (
-              <p className="enq-note">
-                <Icon name="shield" size={15} /> Complaints are logged and answered within 30 days. If you are not
-                satisfied, you can escalate on SEBI SCORES or the SMART ODR portal.
-              </p>
-            )}
+            <h3>Send us an enquiry</h3>
+            <p className="enq-sub">Fields marked * are required.</p>
 
             <div className="enq-grid">
               <label>
@@ -212,12 +153,12 @@ export default function Contact({ service, onService }) {
                   type="email"
                   value={form.email}
                   onChange={set('email')}
-                  placeholder={isNew ? 'name@example.com' : 'Email used for your subscription'}
+                  placeholder="name@example.com"
                   autoComplete="email"
                 />
               </label>
             </div>
-            <div className="enq-grid">
+            <div className="enq-grid enq-3">
               <label>
                 <span>Mobile *</span>
                 <input
@@ -229,7 +170,15 @@ export default function Contact({ service, onService }) {
                 />
               </label>
               <label>
-                <span>{isNew ? 'Product of interest' : 'Your plan'}</span>
+                <span>Subject</span>
+                <select value={subject} onChange={(e) => setSubject(e.target.value)}>
+                  {SUBJECTS.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span>Product</span>
                 <select value={product} onChange={(e) => onService(e.target.value)}>
                   {options.map((o) => (
                     <option key={o}>{o}</option>
@@ -238,15 +187,30 @@ export default function Contact({ service, onService }) {
               </label>
             </div>
 
-            {isNew && (
-              <label className="enq-check">
-                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-                <span>
-                  I understand {FIRM.brand} provides SEBI-registered research only, with no fund custody and no
-                  guaranteed returns.
-                </span>
-              </label>
+            <label>
+              <span>Message *</span>
+              <textarea
+                rows={4}
+                value={form.notes}
+                onChange={set('notes')}
+                placeholder="How can we help? Tell us your question, or the details of your query."
+              />
+            </label>
+
+            {subject === 'Complaint' && (
+              <p className="enq-note">
+                <Icon name="shield" size={15} /> Complaints are logged and answered within 30 days. If you are not
+                satisfied, you can escalate on SEBI SCORES or the SMART ODR portal.
+              </p>
             )}
+
+            <label className="enq-check">
+              <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+              <span>
+                I understand {FIRM.brand} provides SEBI-registered research only, with no fund custody and no
+                guaranteed returns.
+              </span>
+            </label>
             {error && (
               <p className="enq-err" role="alert">
                 <Icon name="alert" size={15} /> {error}
@@ -260,13 +224,10 @@ export default function Contact({ service, onService }) {
               </p>
             ) : (
               <button type="submit" className="btn btn-primary" disabled={sending}>
-                {sending ? 'Sending…' : isNew ? 'Ask Our Team' : 'Send My Query'} <Icon name="send" size={15} />
+                {sending ? 'Sending…' : 'Send Enquiry'} <Icon name="send" size={15} />
               </button>
             )}
-            <p className="enq-fine">
-              Your details go only to our research desk and are used to reply to this message. No spam, no sales calls
-              you didn't ask for.
-            </p>
+            <p className="enq-fine">Your details go only to our research desk and are used only to reply to you.</p>
           </Reveal>
 
           <div className="desk-side">
