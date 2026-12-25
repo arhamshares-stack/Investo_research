@@ -171,7 +171,7 @@ export default function Header() {
             >
               <Icon name={dark ? 'sun' : 'moon'} size={16} />
             </button>
-            <a href="#contact" className="btn btn-primary btn-sm header-cta" onClick={close}>
+            <a href="#book-call" className="btn btn-primary btn-sm header-cta" onClick={close}>
               Make an Enquiry
             </a>
             <button
@@ -203,7 +203,7 @@ export default function Header() {
                 </a>
               ),
             )}
-            <a href="#contact" className="btn btn-primary" onClick={close}>
+            <a href="#book-call" className="btn btn-primary" onClick={close}>
               Make an Enquiry <Icon name="arrow" size={16} />
             </a>
           </div>

@@ -144,7 +144,7 @@ export default function BookCall({ delay = 0 }) {
   }
 
   return (
-    <Reveal delay={delay} className="bk">
+    <Reveal delay={delay} className="bk" id="book-call">
       <header className="bk-head">
         <span className="bk-ic">
           <Icon name="phone" size={22} />

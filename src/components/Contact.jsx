@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FIRM, SERVICES } from '../data.js'
+import { FIRM } from '../data.js'
 import { Reveal } from '../hooks.jsx'
 import Icon from './Icon.jsx'
 import { leadsEnabled, sendLead } from '../leads.js'
@@ -50,18 +50,20 @@ export function CopyRow({ label, value }) {
 
 // Opens the visitor's email app with the enquiry filled in (shared by this form and the hero quick enquiry).
 export function mailEnquiry(product, { name, email, phone, horizon, topic, notes }) {
-  const subject = encodeURIComponent(topic ? `Website enquiry: ${topic}` : `Research enquiry: ${product}`)
+  const subject = encodeURIComponent(
+    topic ? `Website enquiry${product !== 'General' ? `: ${product}` : ''}` : `Research enquiry: ${product}`,
+  )
   const body = encodeURIComponent(
     [
       `Hello ${FIRM.brand} research desk,`,
       '',
-      product === 'Not sure yet' ? 'I have a question for your team.' : `I would like to know more about ${product}.`,
+      product === 'Not sure yet' || product === 'General' ? 'I have a question for your team.' : `I would like to know more about ${product}.`,
       '',
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${phone || '-'}`,
-      topic ? `Subject: ${topic}` : horizon ? `Investment horizon: ${horizon}` : '',
-      topic ? `Product: ${product}` : '',
+      !topic && horizon ? `Investment horizon: ${horizon}` : '',
+      topic && product !== 'General' ? `Product: ${product}` : '',
       '',
       notes ? `Notes / questions:\n${notes}` : '',
     ].join('\n'),
@@ -69,20 +71,8 @@ export function mailEnquiry(product, { name, email, phone, horizon, topic, notes
   window.location.href = `mailto:${FIRM.email}?subject=${subject}&body=${body}`
 }
 
-// What the enquiry is about: kept short, covers newcomers' questions and subscribers' support or complaints.
-const SUBJECTS = [
-  'General question',
-  'Plans & pricing',
-  'Which plan suits me',
-  'Existing subscription / support',
-  'Complaint',
-  'Feedback',
-]
-const NOT_SURE = 'Not sure yet'
-
 // "Send us an enquiry": one simple form for questions, support and complaints (homepage, #contact).
-export default function Contact({ service, onService }) {
-  const [subject, setSubject] = useState(SUBJECTS[0])
+export default function Contact({ service }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', notes: '' })
   const [agree, setAgree] = useState(false)
   const [error, setError] = useState('')
@@ -90,10 +80,8 @@ export default function Contact({ service, onService }) {
   const [sent, setSent] = useState(null) // { name, email, emailed } once the message is saved
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
-  // The quiz can pre-select a combination (e.g. "SANKALP + EDGE"), so keep that as an option too.
-  const products = [NOT_SURE, ...SERVICES.map((s) => s.name)]
-  const options = service && !products.includes(service) ? [...products, service] : products
-  const product = service && options.includes(service) ? service : options[0]
+  // A product picked elsewhere (product pages, the quiz) still travels with the enquiry, without a field for it.
+  const product = service || 'General'
 
   const submit = async (e) => {
     e.preventDefault()
@@ -115,7 +103,7 @@ export default function Contact({ service, onService }) {
       return
     }
     setError('')
-    const payload = { ...form, horizon: subject, topic: subject }
+    const payload = { ...form, horizon: 'Website enquiry', topic: 'Website enquiry' }
     if (!leadsEnabled) return mailEnquiry(product, payload) // sheet not connected yet: email the desk instead
     setSending(true)
     const res = await sendLead('enquiry', { ...payload, phone: `+91 ${digits}`, product })
@@ -140,25 +128,13 @@ export default function Contact({ service, onService }) {
         <div className="desk">
           <Reveal as="form" className="enq" onSubmit={submit} noValidate>
             <h3>Send us an enquiry</h3>
-            <p className="enq-sub">Fields marked * are required.</p>
+            <p className="enq-sub">Write to our research desk. We reply within one working day.</p>
 
             <div className="enq-grid">
               <label>
                 <span>Full Name *</span>
                 <input value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name" />
               </label>
-              <label>
-                <span>Email Address *</span>
-                <input
-                  type="email"
-                  value={form.email}
-                  onChange={set('email')}
-                  placeholder="name@example.com"
-                  autoComplete="email"
-                />
-              </label>
-            </div>
-            <div className="enq-grid enq-3">
               <label>
                 <span>Mobile *</span>
                 <input
@@ -169,40 +145,26 @@ export default function Contact({ service, onService }) {
                   autoComplete="tel"
                 />
               </label>
-              <label>
-                <span>Subject</span>
-                <select value={subject} onChange={(e) => setSubject(e.target.value)}>
-                  {SUBJECTS.map((t) => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>Product</span>
-                <select value={product} onChange={(e) => onService(e.target.value)}>
-                  {options.map((o) => (
-                    <option key={o}>{o}</option>
-                  ))}
-                </select>
-              </label>
             </div>
-
+            <label>
+              <span>Email Address *</span>
+              <input
+                type="email"
+                value={form.email}
+                onChange={set('email')}
+                placeholder="name@example.com"
+                autoComplete="email"
+              />
+            </label>
             <label>
               <span>Message *</span>
               <textarea
-                rows={4}
+                rows={5}
                 value={form.notes}
                 onChange={set('notes')}
-                placeholder="How can we help? Tell us your question, or the details of your query."
+                placeholder="How can we help? Ask about our research or plans, or tell us about your query or complaint."
               />
             </label>
-
-            {subject === 'Complaint' && (
-              <p className="enq-note">
-                <Icon name="shield" size={15} /> Complaints are logged and answered within 30 days. If you are not
-                satisfied, you can escalate on SEBI SCORES or the SMART ODR portal.
-              </p>
-            )}
 
             <label className="enq-check">
               <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />

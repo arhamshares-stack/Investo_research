@@ -74,7 +74,7 @@ export default function App() {
             <Discipline />
             {/* Stock Score — hidden for now, kept for future use: <Scorecard … /> */}
             <OurProducts />
-            <Contact service={service} onService={setService} />
+            <Contact service={service} />
           </>
         )}
       </main>
